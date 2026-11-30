@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Champion, Shanghai AI Global Contest | 3x ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (69 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (123 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (17 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (62 merged), [deer-flow](https://github.com/bytedance/deer-flow) (26 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (39 merged), [openclaw](https://github.com/openclaw/openclaw) (10 merged), [Google ADK](https://github.com/google/adk-python) (17 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (28 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
+- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (69 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (124 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (17 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (62 merged), [deer-flow](https://github.com/bytedance/deer-flow) (26 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (39 merged), [openclaw](https://github.com/openclaw/openclaw) (10 merged), [Google ADK](https://github.com/google/adk-python) (17 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (28 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -69,7 +69,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 | Project | Merged / landed | What the PRs cover | Highlight fixes |
 |---------|:------:|--------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **123** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **124** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **69** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **17** | Serving correctness: cross-turn API state leaks, CUDA-graph crashes, tool-call parsing | [#59986](https://github.com/vllm-project/vllm/pull/59986) Keep DSV4.1 sparse prefill and mixed batches out of unsafe FULL cudagraphs: five sparse metadata builders now use UNIFORM_BATCH, while uniform varlen decode batches stay graph-eligible up to the speculative width<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Reuse the item ids already streamed in `output_item.*` events when rebuilding the final harmony response, so strict clients stop dropping the stream when `response.completed` arrives with freshly minted ids<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic-compatible streaming now reports the stop_reason when a stop sequence actually fired, instead of leaving clients guessing<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa's in-place `position_ids` accumulation bled into CUDA-graph padding, crashing BGE-M3 after ~4k requests.<br>[#43243](https://github.com/vllm-project/vllm/pull/43243) Qwen3 XML tool-call params now parse as JSON first, so `null`/`false` survive streaming instead of being rejected as Python literals. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **62** | Agent runtime hardening: tool-call adjacency, cancellation, permissions, TUI states | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) Routed `/bug`, `/docs`, and `/insight` browser launches through the secure opener so headless environments stop crashing on raw `open`.<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) Kept assistant tool calls adjacent to their results, so OpenAI-compatible providers stop rejecting repaired histories.<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) Persist CDP reconnect backoff across MV3 service-worker restarts, apply one ladder to live timers and cold starts, and reset it after a quiet window or 30 seconds of healthy connection<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) Retry model calls with backoff and a circuit breaker in release-notes generation, and surface degraded output instead of a silent blank<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Keep reasoning and function_call items adjacent through Responses cleanup |
@@ -132,7 +132,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 |---------|:------:|--------------------|-----------------|
 | [Graphiti](https://github.com/getzep/graphiti) (30.2k★) | **2** | FalkorDB bulk-write crash on NUL bytes, MCP server keeps the URI username |  |
 | [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling response unpacking, docs dark theme, PostgreSQL search_path detection |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **4** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **5** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run |  |
 | [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab-completion fixes |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop-sequence validation |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | Publisher metadata validation |  |
@@ -151,7 +151,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 </details>
 
 <details>
-<summary>All 123 merged or landed Vibe-Trading PRs</summary>
+<summary>All 124 merged or landed Vibe-Trading PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -245,6 +245,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1825](https://github.com/HKUDS/Vibe-Trading/pull/1825) | Let indexed Parquet bars load under a configured date_format instead of failing the parse |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2249](https://github.com/HKUDS/Vibe-Trading/pull/2249) | Restore the full chronological transcript when resuming a session chat. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1314](https://github.com/HKUDS/Vibe-Trading/pull/1314) | Key the shadow result cache by window and journal hash, so a re-render with a different window stops reusing the previous run |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2434](https://github.com/HKUDS/Vibe-Trading/pull/2434) | Carry the saved shared stock quantity through Options Lab strategy comparisons in HTTP, MCP, the frontend and exports, so covered calls keep the same payoff bounds as the single strategy view. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1750](https://github.com/HKUDS/Vibe-Trading/pull/1750) | The options engine built its drawdown peak from recorded equity only, so the drop into the first bar (commission plus mark move) stayed invisible to max_drawdown: a 10% first-bar loss read as 0.0%; the peak is now seeded with initial cash, matching the shared calc_metrics |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1342](https://github.com/HKUDS/Vibe-Trading/pull/1342) | Detect the stooq anti-bot challenge page and flag the source unavailable with operator guidance, instead of parsing HTML as no data and silently sliding down the chain |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1312](https://github.com/HKUDS/Vibe-Trading/pull/1312) | Size buy-limit orders at the worse of quote and limit, so a limit above the book no longer oversizes the fill |
@@ -1168,12 +1169,13 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 4 merged AgentENV PRs</summary>
+<summary>All 5 merged AgentENV PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | Release a drained leader lease during graceful handoff, but leave it to expire on forced stop so in-flight RPC handlers cannot observe an early lease transfer. |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | Stop queued node-snapshot pulls when election recovery is cancelled, without publishing late observations or interrupting callbacks already ingesting. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | Keep the node failure that cancels a strict cluster list ahead of sibling cancellation errors, preserving actionable 4xx responses instead of replacing them with a generic 502. |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | Reject zero or negative gateway request timeouts during configuration validation instead of cancelling ordinary requests immediately. |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | Run tests for shared control plane packages in the Go service CI target, including configuration regression coverage. |
 
@@ -1326,7 +1328,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（69 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（123 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（17 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（62 个）、[deer-flow](https://github.com/bytedance/deer-flow)（26 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（39 个）、[openclaw](https://github.com/openclaw/openclaw)（10 个）、[Google ADK](https://github.com/google/adk-python)（17 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（28 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（69 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（124 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（17 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（62 个）、[deer-flow](https://github.com/bytedance/deer-flow)（26 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（39 个）、[openclaw](https://github.com/openclaw/openclaw)（10 个）、[Google ADK](https://github.com/google/adk-python)（17 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（28 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1375,7 +1377,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 项目 | 已合并 / 落地 | 这些 PR 大概修了什么 | 代表性修复 |
 |------|:-----:|------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **123** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **124** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **69** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **17** | 在线 serving 正确性：跨轮 API 状态泄漏、CUDA graph 崩溃、工具调用解析 | [#59986](https://github.com/vllm-project/vllm/pull/59986) DSV4.1 sparse prefill 与 mixed batch 不再进入不安全的 FULL cudagraph：五个 sparse metadata builder 改用 UNIFORM_BATCH，uniform varlen decode 在投机宽度内仍保留图捕获<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Responses API 流式重建最终 harmony 响应时复用 `output_item.*` 事件里已流出的 item id：此前新铸 id 与流事件对不上，严格客户端直接断流<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic 兼容流式在 stop_sequence 真正命中时回填 stop_reason，客户端不再靠猜<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa 的 `position_ids` 原地累积串进了 CUDA graph 的 padding，BGE-M3 跑到约 4000 请求就崩。<br>[#43243](https://github.com/vllm-project/vllm/pull/43243) Qwen3 XML tool-call 参数先按 JSON 解析，`null`/`false` 这类 literal 在流式解析里不再被当成 Python 字面量拒掉。 |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **62** | agent 运行时加固：工具调用与结果相邻、取消语义、权限、TUI 状态 | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) 让 `/bug`、`/docs`、`/insight` 的浏览器打开走安全 launcher，headless 环境不再因为直接 `open` 崩。<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) 让 assistant 的 tool call 和它的 result 挨着，修复过的历史不再被 OpenAI 兼容 provider 拒。<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) 将 CDP reconnect backoff 持久化到 MV3 service worker 重启之后，live timer 与冷启动共用同一阶梯，并在静默窗口或连接健康 30 秒后复位<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) release-notes 生成的模型调用加退避重试和熔断，降级产出可见化，不再静默空窗<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Responses 清理后仍保持 reasoning 与 function_call 相邻 |
@@ -1438,7 +1440,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 |------|:-----:|------------------|-----------------|
 | [Graphiti](https://github.com/getzep/graphiti) (30.2k★) | **2** | FalkorDB 批量写入遇 NUL 字节崩溃，MCP server 保住 URI 用户名 |  |
 | [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling 响应解包、文档站深色主题、PostgreSQL search_path 探测 |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **4** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **5** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 |  |
 | [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab 补全修复 |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop 序列校验 |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | 发布者元数据校验 |  |
@@ -1457,7 +1459,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 </details>
 
 <details>
-<summary>全部 123 个已合并或落地的 Vibe-Trading PR</summary>
+<summary>全部 124 个已合并或落地的 Vibe-Trading PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1551,6 +1553,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1825](https://github.com/HKUDS/Vibe-Trading/pull/1825) | 带索引的 Parquet bars 尊重配置的 date_format 加载，不再硬性解析失败 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2249](https://github.com/HKUDS/Vibe-Trading/pull/2249) | 恢复会话聊天时完整读取按时间排列的用户与助手消息。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1314](https://github.com/HKUDS/Vibe-Trading/pull/1314) | shadow 结果缓存按窗口和 journal 哈希做键，换窗口重渲染不再复用上一轮的结果 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2434](https://github.com/HKUDS/Vibe-Trading/pull/2434) | Options Lab 策略比较在 HTTP、MCP、前端和导出中保留快照里的共享股票数量，备兑看涨不再丢失单策略视图中的相同盈亏边界。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1750](https://github.com/HKUDS/Vibe-Trading/pull/1750) | 期权引擎只用已记录权益构建回撤峰值，首根 bar 的跌幅（佣金加成交价偏移）对 max_drawdown 完全不可见：首 bar 亏 10% 读成 0.0%；现峰值以初始资金播种，与共享 calc_metrics 一致 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1342](https://github.com/HKUDS/Vibe-Trading/pull/1342) | 识别 stooq 的反爬 challenge 页并把源标记为不可用、给操作指引，不再把 HTML 当无数据静默滑过整条 fallback 链 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1312](https://github.com/HKUDS/Vibe-Trading/pull/1312) | 限价买单按报价与限价中更差的一档定量，限价高于盘口时不再放大成交规模 |
@@ -2474,12 +2477,13 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 4 个已合并的 AgentENV PR</summary>
+<summary>全部 5 个已合并的 AgentENV PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | 优雅交接在 RPC 排干后释放 leader 租约；forced-stop 不证明处理器已返回时改为等待租约过期，避免在途 RPC 观察到提前让渡。 |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | 选举恢复上下文取消时停止派发排队的节点快照拉取，不发布旧任期的迟到观测，也不中断已进入摄取回调的工作。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | 严格集群列表中先保留触发取消的节点错误，避免兄弟请求的取消错误抢先覆盖，让可操作的 4xx 不再被泛化成 502。 |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | 在配置校验时拒绝零或负数的网关请求超时，避免普通请求一启动就被取消。 |
 | [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | 让 Go 服务 CI 的测试目标覆盖共享控制面包，包括配置回归测试。 |
 
