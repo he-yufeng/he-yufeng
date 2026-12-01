@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Champion, Shanghai AI Global Contest | 3x ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (69 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (124 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (17 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (62 merged), [deer-flow](https://github.com/bytedance/deer-flow) (26 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (39 merged), [openclaw](https://github.com/openclaw/openclaw) (10 merged), [Google ADK](https://github.com/google/adk-python) (17 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (28 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
+- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (69 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (127 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (17 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (62 merged), [deer-flow](https://github.com/bytedance/deer-flow) (26 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (40 merged), [openclaw](https://github.com/openclaw/openclaw) (10 merged), [Google ADK](https://github.com/google/adk-python) (17 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -69,19 +69,19 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 | Project | Merged / landed | What the PRs cover | Highlight fixes |
 |---------|:------:|--------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **124** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **127** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **69** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **17** | Serving correctness: cross-turn API state leaks, CUDA-graph crashes, tool-call parsing | [#59986](https://github.com/vllm-project/vllm/pull/59986) Keep DSV4.1 sparse prefill and mixed batches out of unsafe FULL cudagraphs: five sparse metadata builders now use UNIFORM_BATCH, while uniform varlen decode batches stay graph-eligible up to the speculative width<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Reuse the item ids already streamed in `output_item.*` events when rebuilding the final harmony response, so strict clients stop dropping the stream when `response.completed` arrives with freshly minted ids<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic-compatible streaming now reports the stop_reason when a stop sequence actually fired, instead of leaving clients guessing<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa's in-place `position_ids` accumulation bled into CUDA-graph padding, crashing BGE-M3 after ~4k requests.<br>[#43243](https://github.com/vllm-project/vllm/pull/43243) Qwen3 XML tool-call params now parse as JSON first, so `null`/`false` survive streaming instead of being rejected as Python literals. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **62** | Agent runtime hardening: tool-call adjacency, cancellation, permissions, TUI states | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) Routed `/bug`, `/docs`, and `/insight` browser launches through the secure opener so headless environments stop crashing on raw `open`.<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) Kept assistant tool calls adjacent to their results, so OpenAI-compatible providers stop rejecting repaired histories.<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) Persist CDP reconnect backoff across MV3 service-worker restarts, apply one ladder to live timers and cold starts, and reset it after a quiet window or 30 seconds of healthy connection<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) Retry model calls with backoff and a circuit breaker in release-notes generation, and surface degraded output instead of a silent blank<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Keep reasoning and function_call items adjacent through Responses cleanup |
-| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **39** | Release asset freshness, reasoning-turn 400s on strict providers, scheduler and provider failure propagation, retired embedding defaults | [#10437](https://github.com/AstrBotDevs/AstrBot/pull/10437) Merge list-valued custom tools from `custom_extra_body` into Anthropic requests instead of letting `extra_body` replace the registered function tools, so a custom server-tool entry stops silently wiping the tool list |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **40** | Release asset freshness, reasoning-turn 400s on strict providers, scheduler and provider failure propagation, retired embedding defaults | [#10437](https://github.com/AstrBotDevs/AstrBot/pull/10437) Merge list-valued custom tools from `custom_extra_body` into Anthropic requests instead of letting `extra_body` replace the registered function tools, so a custom server-tool entry stops silently wiping the tool list |
 | [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) (14.3k★) | **40** | Agent-loop boundaries: message-role mutation leaks, per-turn hooks, blocking tools | `#9890` Trim Redis history at complete message-group boundaries, preserving reasoning, tool-call and approval declarations so later stateless OpenAI replays stop failing on orphaned results |
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **26** | Concurrency and checkpoint correctness: thread-creation races, session-pool lifecycle, channel protocol limits, batch pause semantics | [#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving<br>[#7667](https://github.com/bytedance/deer-flow/pull/7667) Keep the run alive when a custom summary prompt cannot render. Automatic compaction preserves history and the prior summary; manual compaction still reports the failure.<br>[#3800](https://github.com/bytedance/deer-flow/pull/3800) Keep `create_thread` idempotent when a concurrent insert loses the race, so a chat cannot end up with duplicate threads.<br>[#6621](https://github.com/bytedance/deer-flow/pull/6621) Embedded uploads snapshotted a convertible source into a private temp dir so the saved upload and its Markdown companion always convert the same version: a save landing between the two reads used to leave the pair silently skewed on a success response |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor correctness, CUDA indexing, autograd and native operator safety | [#196943](https://github.com/pytorch/pytorch/pull/196943) Accept equivalent negative dimensions in the cat/split-with-sizes patterns<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) Fix 64-bit indexing in spatial softmax backward |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **10** | Session-store fail-closed sweeps, auth-failure visibility, surrogate-safe text | [#119127](https://github.com/openclaw/openclaw/pull/119127) Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review)<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | Eval scoring correctness: percentile validation, tokenless GLEU, provider edge cases | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API robustness: unbounded calls get timeouts, up-front validation, atomic windows |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth callback bound to IPv4 loopback |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor hub-kwarg passthrough |  |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **28** | Eval scoring correctness: percentile validation, tokenless GLEU, provider edge cases | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **17** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | Settings persistence: keep custom LLM base URLs |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
@@ -151,7 +151,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 </details>
 
 <details>
-<summary>All 124 merged or landed Vibe-Trading PRs</summary>
+<summary>All 127 merged or landed Vibe-Trading PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -222,6 +222,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2264](https://github.com/HKUDS/Vibe-Trading/pull/2264) | Report Omega and tail ratios, return skewness and kurtosis from the existing per-bar return series. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1663](https://github.com/HKUDS/Vibe-Trading/pull/1663) | Parenthesized accounting values in financial reports were extracted as positive, so a loss row could be certified against a profit figure; they now read as negatives |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2335](https://github.com/HKUDS/Vibe-Trading/pull/2335) | Export completed walk-forward OOS returns and compounded equity as a bearer-authenticated CSV download from the existing Research Lab report, without rerunning the study |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2429](https://github.com/HKUDS/Vibe-Trading/pull/2429) | Exclude zero-weight symbols from Risk X-Ray price sampling and report those exclusions explicitly, keeping unheld watchlist entries from distorting or silently disappearing from portfolio risk results |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1232](https://github.com/HKUDS/Vibe-Trading/pull/1232) | Fail closed on broker error envelopes during the halt sweep: a `{"status": "error"}` reply is recorded as an error instead of a compliant-looking cancel/flatten success |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2048](https://github.com/HKUDS/Vibe-Trading/pull/2048) | Recover native claude-cli tool attempts through the existing bounded host-protocol retry loop: refused native calls no longer become successful final answers without executing the requested host tools, and valid structured tool calls still avoid an extra CLI invocation |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2371](https://github.com/HKUDS/Vibe-Trading/pull/2371) | Distinguish a batch replay with missing measurements from an actual failure, without changing individual verdicts. |
@@ -236,6 +237,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1732](https://github.com/HKUDS/Vibe-Trading/pull/1732) | american_waterfall silently dropped a bare-date as_of (which sibling european_waterfall accepts under the same name) and accrued the preferred return to each deal's own latest flow date, returning a plausible wrong number; it now raises TypeError like _validate_deals does one argument earlier |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2298](https://github.com/HKUDS/Vibe-Trading/pull/2298) | Keep indicator warmup outside each trial's scored fit, test and holdout calendar while freezing the source evaluation dates. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2157](https://github.com/HKUDS/Vibe-Trading/pull/2157) | Recover pending background notifications after restart and quarantine malformed records so one bad row cannot block healthy task recovery |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2452](https://github.com/HKUDS/Vibe-Trading/pull/2452) | Restore the newest read-only tool result after microcompaction when an older result for the same call key survives, so stale content no longer suppresses the required replay |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2296](https://github.com/HKUDS/Vibe-Trading/pull/2296) | Replay saved fundamental and event columns in frozen studies instead of fetching them again. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2432](https://github.com/HKUDS/Vibe-Trading/pull/2432) | Recover the benchmark's opening return from the first saved equity row so factor attribution includes the measured first-bar move, while retaining the legacy fallback for older files. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2242](https://github.com/HKUDS/Vibe-Trading/pull/2242) | Plot each successful options payoff alternative on the same price axis with labeled series. |
@@ -244,6 +246,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1253](https://github.com/HKUDS/Vibe-Trading/pull/1253) | Skip market-triggered ticks while the market is closed, so weekend watches no longer queue orders into the Monday open |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1825](https://github.com/HKUDS/Vibe-Trading/pull/1825) | Let indexed Parquet bars load under a configured date_format instead of failing the parse |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2249](https://github.com/HKUDS/Vibe-Trading/pull/2249) | Restore the full chronological transcript when resuming a session chat. |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2415](https://github.com/HKUDS/Vibe-Trading/pull/2415) | Date opening drawdowns from the shared close immediately before the first return, including gapped paths, instead of shifting the initial peak one bar forward |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1314](https://github.com/HKUDS/Vibe-Trading/pull/1314) | Key the shadow result cache by window and journal hash, so a re-render with a different window stops reusing the previous run |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2434](https://github.com/HKUDS/Vibe-Trading/pull/2434) | Carry the saved shared stock quantity through Options Lab strategy comparisons in HTTP, MCP, the frontend and exports, so covered calls keep the same payoff bounds as the single strategy view. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1750](https://github.com/HKUDS/Vibe-Trading/pull/1750) | The options engine built its drawdown peak from recorded equity only, so the drop into the first bar (commission plus mark move) stayed invisible to max_drawdown: a 10% first-bar loss read as 0.0%; the peak is now seeded with initial cash, matching the shared calc_metrics |
@@ -450,7 +453,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 </details>
 <details>
-<summary>All 39 merged AstrBot PRs</summary>
+<summary>All 40 merged AstrBot PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -491,6 +494,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8119](https://github.com/AstrBotDevs/AstrBot/pull/8119) | Pass image inputs through active replies so image-triggered mentions reach the LLM as image URLs |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8768](https://github.com/AstrBotDevs/AstrBot/pull/8768) | Sanitize Lark platform id suffixes so invisible whitespace in configured ids does not break platform matching |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#6527](https://github.com/AstrBotDevs/AstrBot/pull/6527) | Fix LLM tool selection: rewrote ambiguous Upload/Download descriptions |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10965](https://github.com/AstrBotDevs/AstrBot/pull/10965) | Preserve the target conversation identity in synthetic wakeup events by restoring `self_id` and sender `user_id`, preventing scheduled wakeups from breaking plugin role isolation or loop detection |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10330](https://github.com/AstrBotDevs/AstrBot/pull/10330) | Move the OpenAI speech recognition preset off the retiring Whisper model without rewriting saved provider settings. |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10393](https://github.com/AstrBotDevs/AstrBot/pull/10393) | Replace the retired gemini-embedding-exp-03-07 default with gemini-embedding-001, so a fresh deployment that enables the Gemini embedding provider stops 404ing out of the box |
 </details>
@@ -619,6 +623,44 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 31 merged promptfoo PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) | Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11445](https://github.com/promptfoo/promptfoo/pull/11445) | Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11329](https://github.com/promptfoo/promptfoo/pull/11329) | Disclose cache-hit rows in the eval summary, so results served from cache are no longer indistinguishable from fresh runs |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#12735](https://github.com/promptfoo/promptfoo/pull/12735) | Honor explicit JSON and JSONL destinations during replay and retry without overwriting an older report, while finalizing an already-active JSONL stream in place |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10287](https://github.com/promptfoo/promptfoo/pull/10287) | Classify transient WebSocket close codes for bounded retries, preserve caller cancellation and stream cleanup, and keep clean application closes terminal |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10904](https://github.com/promptfoo/promptfoo/pull/10904) | Never invert grader failures on not-classifier / not-search-rubric: a grader that itself errored was inverted into a pass, so a broken rubric read as a pass |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9761](https://github.com/promptfoo/promptfoo/pull/9761) | Preserve quoted commas in contains-any/all assertion values |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9850](https://github.com/promptfoo/promptfoo/pull/9850) | Score tokenless GLEU inputs as zero instead of crashing |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10089](https://github.com/promptfoo/promptfoo/pull/10089) | Reject out-of-range trace-span-duration percentiles instead of silently computing garbage |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11320](https://github.com/promptfoo/promptfoo/pull/11320) | Support comma-separated OR values in `--filter-metadata`, so one flag can match any of several values for the same metadata key |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11004](https://github.com/promptfoo/promptfoo/pull/11004) | Honor an explicitly configured redteamProvider in the iterative, crescendo and iterative:tree attack strategies instead of silently falling back to the default provider |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11739](https://github.com/promptfoo/promptfoo/pull/11739) | Make jks-js an optional peer dependency so installs without JKS needs stop pulling it in |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10793](https://github.com/promptfoo/promptfoo/pull/10793) | Honor disabled caching across separate ESM/CJS package copies: providers and graders loaded through a second package instance now see the cache-off policy, so a disabled run neither reads nor overwrites warmed cached responses |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9867](https://github.com/promptfoo/promptfoo/pull/9867) | Avoid crashing on an empty `choices` array when reading Azure logprobs |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10076](https://github.com/promptfoo/promptfoo/pull/10076) | A tool-call assertion crashed with a TypeError when the tool call was missing its `function` object; return `pass:false` instead. |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10437](https://github.com/promptfoo/promptfoo/pull/10437) | Return a clean `Malformed response data` error when LocalAI chat/completions or OpenAI legacy completions get a successful HTTP response with no first choice, including a null JSON body; valid empty-string completions still work |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9897](https://github.com/promptfoo/promptfoo/pull/9897) | Guard array access in the Bedrock Titan and Cohere providers so an empty response array stops crashing generation. |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10124](https://github.com/promptfoo/promptfoo/pull/10124) | Avoid a crash on an empty completion `choices` array in the Azure provider |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9815](https://github.com/promptfoo/promptfoo/pull/9815) | Reject a malformed `__expected0` CSV header instead of silently dropping its assertion |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9824](https://github.com/promptfoo/promptfoo/pull/9824) | Correct the inverse-JSON assertion failure messages so they no longer read backwards |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10917](https://github.com/promptfoo/promptfoo/pull/10917) | Honor per-call cache overrides in the AI21, Cohere and LocalAI chat/completion providers: `bustCache` now takes precedence over the legacy `debug` fallback, including an explicit `bustCache: false` |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11543](https://github.com/promptfoo/promptfoo/pull/11543) | Explain empty code-scan results instead of printing a bare "No files to scan" |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10978](https://github.com/promptfoo/promptfoo/pull/10978) | Honor an explicitly configured redteamProvider in the custom attack strategy instead of silently falling back to the default provider |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10665](https://github.com/promptfoo/promptfoo/pull/10665) | Recognize OpenAI Responses-API function_call items in the tool-call F1 scorer, so those payloads stop scoring as zero tool calls |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9841](https://github.com/promptfoo/promptfoo/pull/9841) | Return pass:false for empty output instead of throwing |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9757](https://github.com/promptfoo/promptfoo/pull/9757) | Unescape all escaped commas in array metadata values |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#12547](https://github.com/promptfoo/promptfoo/pull/12547) | Persist CLI `--var` overrides in the saved eval config so resumed cases use the same values as completed rows instead of falling back to configured defaults |
+| [promptfoo](https://github.com/promptfoo/promptfoo) | [#12486](https://github.com/promptfoo/promptfoo/pull/12486) | Preserve custom Nunjucks filters when rendering JSON prompt objects, so the JSON engine escapes structured arguments correctly instead of falling back to plain text. |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9840](https://github.com/promptfoo/promptfoo/pull/9840) | Preserve JSONL row description instead of overwriting |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9822](https://github.com/promptfoo/promptfoo/pull/9822) | Keep ellipsize within maxLen when maxLen is below 3 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10634](https://github.com/promptfoo/promptfoo/pull/10634) | Assert the Claude Agent SDK MCP adapters omit `env` entirely when a stdio server has no environment map, instead of emitting `env: undefined` |
+
+</details>
+<details>
 <summary>All 8 merged dify PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -647,41 +689,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` was silently dropping hub kwargs like `revision` and `token`. |
-
-</details>
-<details>
-<summary>All 28 merged promptfoo PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) | Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11445](https://github.com/promptfoo/promptfoo/pull/11445) | Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11329](https://github.com/promptfoo/promptfoo/pull/11329) | Disclose cache-hit rows in the eval summary, so results served from cache are no longer indistinguishable from fresh runs |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10904](https://github.com/promptfoo/promptfoo/pull/10904) | Never invert grader failures on not-classifier / not-search-rubric: a grader that itself errored was inverted into a pass, so a broken rubric read as a pass |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9761](https://github.com/promptfoo/promptfoo/pull/9761) | Preserve quoted commas in contains-any/all assertion values |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9850](https://github.com/promptfoo/promptfoo/pull/9850) | Score tokenless GLEU inputs as zero instead of crashing |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10089](https://github.com/promptfoo/promptfoo/pull/10089) | Reject out-of-range trace-span-duration percentiles instead of silently computing garbage |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11320](https://github.com/promptfoo/promptfoo/pull/11320) | Support comma-separated OR values in `--filter-metadata`, so one flag can match any of several values for the same metadata key |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11004](https://github.com/promptfoo/promptfoo/pull/11004) | Honor an explicitly configured redteamProvider in the iterative, crescendo and iterative:tree attack strategies instead of silently falling back to the default provider |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11739](https://github.com/promptfoo/promptfoo/pull/11739) | Make jks-js an optional peer dependency so installs without JKS needs stop pulling it in |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10793](https://github.com/promptfoo/promptfoo/pull/10793) | Honor disabled caching across separate ESM/CJS package copies: providers and graders loaded through a second package instance now see the cache-off policy, so a disabled run neither reads nor overwrites warmed cached responses |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9867](https://github.com/promptfoo/promptfoo/pull/9867) | Avoid crashing on an empty `choices` array when reading Azure logprobs |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10076](https://github.com/promptfoo/promptfoo/pull/10076) | A tool-call assertion crashed with a TypeError when the tool call was missing its `function` object; return `pass:false` instead. |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10437](https://github.com/promptfoo/promptfoo/pull/10437) | Return a clean `Malformed response data` error when LocalAI chat/completions or OpenAI legacy completions get a successful HTTP response with no first choice, including a null JSON body; valid empty-string completions still work |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9897](https://github.com/promptfoo/promptfoo/pull/9897) | Guard array access in the Bedrock Titan and Cohere providers so an empty response array stops crashing generation. |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10124](https://github.com/promptfoo/promptfoo/pull/10124) | Avoid a crash on an empty completion `choices` array in the Azure provider |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9815](https://github.com/promptfoo/promptfoo/pull/9815) | Reject a malformed `__expected0` CSV header instead of silently dropping its assertion |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9824](https://github.com/promptfoo/promptfoo/pull/9824) | Correct the inverse-JSON assertion failure messages so they no longer read backwards |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10917](https://github.com/promptfoo/promptfoo/pull/10917) | Honor per-call cache overrides in the AI21, Cohere and LocalAI chat/completion providers: `bustCache` now takes precedence over the legacy `debug` fallback, including an explicit `bustCache: false` |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11543](https://github.com/promptfoo/promptfoo/pull/11543) | Explain empty code-scan results instead of printing a bare "No files to scan" |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10978](https://github.com/promptfoo/promptfoo/pull/10978) | Honor an explicitly configured redteamProvider in the custom attack strategy instead of silently falling back to the default provider |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10665](https://github.com/promptfoo/promptfoo/pull/10665) | Recognize OpenAI Responses-API function_call items in the tool-call F1 scorer, so those payloads stop scoring as zero tool calls |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9841](https://github.com/promptfoo/promptfoo/pull/9841) | Return pass:false for empty output instead of throwing |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9757](https://github.com/promptfoo/promptfoo/pull/9757) | Unescape all escaped commas in array metadata values |
-| [promptfoo](https://github.com/promptfoo/promptfoo) | [#12486](https://github.com/promptfoo/promptfoo/pull/12486) | Preserve custom Nunjucks filters when rendering JSON prompt objects, so the JSON engine escapes structured arguments correctly instead of falling back to plain text. |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9840](https://github.com/promptfoo/promptfoo/pull/9840) | Preserve JSONL row description instead of overwriting |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9822](https://github.com/promptfoo/promptfoo/pull/9822) | Keep ellipsize within maxLen when maxLen is below 3 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10634](https://github.com/promptfoo/promptfoo/pull/10634) | Assert the Claude Agent SDK MCP adapters omit `env` entirely when a stdio server has no environment map, instead of emitting `env: undefined` |
 
 </details>
 <details>
@@ -1328,7 +1335,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（69 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（124 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（17 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（62 个）、[deer-flow](https://github.com/bytedance/deer-flow)（26 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（39 个）、[openclaw](https://github.com/openclaw/openclaw)（10 个）、[Google ADK](https://github.com/google/adk-python)（17 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（28 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（69 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（127 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（17 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（62 个）、[deer-flow](https://github.com/bytedance/deer-flow)（26 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（40 个）、[openclaw](https://github.com/openclaw/openclaw)（10 个）、[Google ADK](https://github.com/google/adk-python)（17 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1377,19 +1384,19 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 项目 | 已合并 / 落地 | 这些 PR 大概修了什么 | 代表性修复 |
 |------|:-----:|------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **124** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **127** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **69** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **17** | 在线 serving 正确性：跨轮 API 状态泄漏、CUDA graph 崩溃、工具调用解析 | [#59986](https://github.com/vllm-project/vllm/pull/59986) DSV4.1 sparse prefill 与 mixed batch 不再进入不安全的 FULL cudagraph：五个 sparse metadata builder 改用 UNIFORM_BATCH，uniform varlen decode 在投机宽度内仍保留图捕获<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Responses API 流式重建最终 harmony 响应时复用 `output_item.*` 事件里已流出的 item id：此前新铸 id 与流事件对不上，严格客户端直接断流<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic 兼容流式在 stop_sequence 真正命中时回填 stop_reason，客户端不再靠猜<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa 的 `position_ids` 原地累积串进了 CUDA graph 的 padding，BGE-M3 跑到约 4000 请求就崩。<br>[#43243](https://github.com/vllm-project/vllm/pull/43243) Qwen3 XML tool-call 参数先按 JSON 解析，`null`/`false` 这类 literal 在流式解析里不再被当成 Python 字面量拒掉。 |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **62** | agent 运行时加固：工具调用与结果相邻、取消语义、权限、TUI 状态 | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) 让 `/bug`、`/docs`、`/insight` 的浏览器打开走安全 launcher，headless 环境不再因为直接 `open` 崩。<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) 让 assistant 的 tool call 和它的 result 挨着，修复过的历史不再被 OpenAI 兼容 provider 拒。<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) 将 CDP reconnect backoff 持久化到 MV3 service worker 重启之后，live timer 与冷启动共用同一阶梯，并在静默窗口或连接健康 30 秒后复位<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) release-notes 生成的模型调用加退避重试和熔断，降级产出可见化，不再静默空窗<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Responses 清理后仍保持 reasoning 与 function_call 相邻 |
-| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **39** | 发版资源新鲜度、严格 provider 的 reasoning 回合 400、定时任务与 provider 失败如实上抛、退役 embedding 默认值 | [#10437](https://github.com/AstrBotDevs/AstrBot/pull/10437) Anthropic 请求把 custom_extra_body 里列表形的自定义 tools 合并进已注册 function tools，不再被 extra_body 顶层替换静默清空（DeepSeek 兼容端点的服务端联网搜索就是这种情况） |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **40** | 发版资源新鲜度、严格 provider 的 reasoning 回合 400、定时任务与 provider 失败如实上抛、退役 embedding 默认值 | [#10437](https://github.com/AstrBotDevs/AstrBot/pull/10437) Anthropic 请求把 custom_extra_body 里列表形的自定义 tools 合并进已注册 function tools，不再被 extra_body 顶层替换静默清空（DeepSeek 兼容端点的服务端联网搜索就是这种情况） |
 | [Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/) (14.3k★) | **40** | agent 循环边界：消息 role 原地改泄漏、每轮钩子、阻塞工具 | `#9890` Redis 历史按完整消息组边界裁剪，保留 reasoning、工具调用和 approval 声明，后续 OpenAI 无状态 replay 不再因孤立结果而失败 |
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **26** | 并发与 checkpoint 正确性：建线程竞态、会话池生命周期、fork 恢复、渠道协议上限、批次暂停语义 | [#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错<br>[#7667](https://github.com/bytedance/deer-flow/pull/7667) 自定义摘要提示词无法渲染时，自动压缩保留消息历史和既有摘要，手动压缩仍明确返回失败。<br>[#3800](https://github.com/bytedance/deer-flow/pull/3800) 让 `create_thread` 在并发 insert 输掉竞争时保持幂等，避免一个聊天产生重复 thread。<br>[#6621](https://github.com/bytedance/deer-flow/pull/6621) 嵌入式上传先把可转换源快照进私有临时目录，落盘副本和 Markdown companion 始终出自同一次读取：此前两次读取之间的一次保存会让两者版本错位，而响应仍报成功 |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor 正确性、CUDA 索引、autograd 与原生算子安全 | [#196943](https://github.com/pytorch/pytorch/pull/196943) cat/split-with-sizes pattern 匹配接受等价的负维度<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) 修复 spatial softmax backward 的 64 位索引 |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **10** | 会话存储失败即关的清扫、鉴权失败可见性、代理对安全文本 | [#119127](https://github.com/openclaw/openclaw/pull/119127) 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建）<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | 评测打分正确性：百分位校验、无 token GLEU、provider 边界 | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API 健壮性：无超时调用加边界、前置校验、原子窗口 |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth 回调绑定 IPv4 loopback |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor 丢失 hub 参数透传 |  |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **28** | 评测打分正确性：百分位校验、无 token GLEU、provider 边界 | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **17** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | 设置持久化：保留自定义 LLM base URL |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
@@ -1459,7 +1466,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 </details>
 
 <details>
-<summary>全部 124 个已合并或落地的 Vibe-Trading PR</summary>
+<summary>全部 127 个已合并或落地的 Vibe-Trading PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1530,6 +1537,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2264](https://github.com/HKUDS/Vibe-Trading/pull/2264) | 从已有逐根收益计算 Omega 比率、尾部比率以及收益偏度和峰度。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1663](https://github.com/HKUDS/Vibe-Trading/pull/1663) | 财报里会计括号记负的数值此前被提取为正数，亏损行可能对上盈利数字仍判一致；现在正确读负 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2335](https://github.com/HKUDS/Vibe-Trading/pull/2335) | 将已完成 walk-forward 研究的验证期 OOS 收益与复合权益，通过现有 Research Lab 报告的 Bearer 鉴权下载导出为 CSV，无需重跑研究 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2429](https://github.com/HKUDS/Vibe-Trading/pull/2429) | Risk X-Ray 在取价前排除零持仓符号并显式报告排除项，未持有的观察项不再扭曲收益样本，也不会无说明地从报告中消失 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1232](https://github.com/HKUDS/Vibe-Trading/pull/1232) | halt 清扫对券商错误信封 fail closed：`{"status": "error"}` 响应记为失败，不再被当成合规的撤单/平仓成功 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2048](https://github.com/HKUDS/Vibe-Trading/pull/2048) | claude-cli 拒绝原生工具调用后，现在把 native-attempt 元数据送回既有有界 host-protocol 重试，不再把未执行宿主工具的结果当成成功终答；合法结构化 tool_calls 仍不额外调用 CLI |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2371](https://github.com/HKUDS/Vibe-Trading/pull/2371) | 区分批量回放缺测量与真实失败，保留单条结果的既有判定。 |
@@ -1544,6 +1552,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1732](https://github.com/HKUDS/Vibe-Trading/pull/1732) | american_waterfall 静默吞掉裸日期 as_of（同参数名在兄弟 european_waterfall 里合法），优先回报改按各 deal 自身最新流水日期计提，返回一个看着合理的错数；现与 _validate_deals 一样直接 TypeError 拒绝 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2298](https://github.com/HKUDS/Vibe-Trading/pull/2298) | 指标暖机可读取试验窗前的数据，但 fit、test 和 holdout 只按各自计划日期评分，源评估日历保持冻结。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2157](https://github.com/HKUDS/Vibe-Trading/pull/2157) | 重启后恢复待处理后台通知，隔离畸形记录，避免一条坏数据阻断健康任务恢复 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2452](https://github.com/HKUDS/Vibe-Trading/pull/2452) | 微压缩后即使同参数键的旧读取结果仍保留，也恢复最新一次只读工具结果，不再让旧内容掩盖新结果缺失并触发 duplicate skip |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2296](https://github.com/HKUDS/Vibe-Trading/pull/2296) | 冻结研究重放直接复用已保存的基本面和事件列，不再重新取数。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2432](https://github.com/HKUDS/Vibe-Trading/pull/2432) | 从首行已保存的 benchmark equity 恢复开盘收益，让因子归因包含实际首根价格变动，旧文件仍走原回退。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2242](https://github.com/HKUDS/Vibe-Trading/pull/2242) | 在同一标的价格轴上叠加各个成功方案的期权到期收益曲线。 |
@@ -1552,6 +1561,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1253](https://github.com/HKUDS/Vibe-Trading/pull/1253) | 闭市时段跳过 market 触发器的 tick：周末的监视循环不再把委托排进周一开盘 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1825](https://github.com/HKUDS/Vibe-Trading/pull/1825) | 带索引的 Parquet bars 尊重配置的 date_format 加载，不再硬性解析失败 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2249](https://github.com/HKUDS/Vibe-Trading/pull/2249) | 恢复会话聊天时完整读取按时间排列的用户与助手消息。 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2415](https://github.com/HKUDS/Vibe-Trading/pull/2415) | 开盘回撤从首个收益观测前的共同收盘价开始计日期，含缺口路径也不再把初始峰值错后一根 bar |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1314](https://github.com/HKUDS/Vibe-Trading/pull/1314) | shadow 结果缓存按窗口和 journal 哈希做键，换窗口重渲染不再复用上一轮的结果 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2434](https://github.com/HKUDS/Vibe-Trading/pull/2434) | Options Lab 策略比较在 HTTP、MCP、前端和导出中保留快照里的共享股票数量，备兑看涨不再丢失单策略视图中的相同盈亏边界。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1750](https://github.com/HKUDS/Vibe-Trading/pull/1750) | 期权引擎只用已记录权益构建回撤峰值，首根 bar 的跌幅（佣金加成交价偏移）对 max_drawdown 完全不可见：首 bar 亏 10% 读成 0.0%；现峰值以初始资金播种，与共享 calc_metrics 一致 |
@@ -1758,7 +1768,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 39 个已合并的 AstrBot PR</summary>
+<summary>全部 40 个已合并的 AstrBot PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1799,6 +1809,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8119](https://github.com/AstrBotDevs/AstrBot/pull/8119) | 修复 active reply 图片输入丢失：把图片组件转成 image URLs 传给 LLM，保留原有文本 prompt 行为 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8768](https://github.com/AstrBotDevs/AstrBot/pull/8768) | 清理 Lark platform id 后缀中的不可见空白，避免配置里的尾部空格破坏平台匹配 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#6527](https://github.com/AstrBotDevs/AstrBot/pull/6527) | 修复 LLM 工具选择：重写模糊的 Upload/Download 描述 |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10965](https://github.com/AstrBotDevs/AstrBot/pull/10965) | 恢复唤醒事件的 `self_id` 与发送者 `user_id`，保留目标会话身份，避免定时唤醒破坏插件角色隔离、权限判断或 bot 环路检测 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10330](https://github.com/AstrBotDevs/AstrBot/pull/10330) | 把 OpenAI 语音识别预设从即将退役的 Whisper 模型迁移出去，不改已有 provider 配置。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10393](https://github.com/AstrBotDevs/AstrBot/pull/10393) | 把默认的 gemini-embedding-exp-03-07（已被 Google 下线）换成 gemini-embedding-001，新部署开箱启用 Gemini embedding 不再直接 404 |
 </details>
@@ -1927,6 +1938,44 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 31 个已合并的 promptfoo PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) | OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11445](https://github.com/promptfoo/promptfoo/pull/11445) | redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11329](https://github.com/promptfoo/promptfoo/pull/11329) | 评测摘要标注命中缓存的行，缓存结果与新跑结果不再无法区分 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#12735](https://github.com/promptfoo/promptfoo/pull/12735) | replay 与 retry 尊重显式 JSON、JSONL 输出路径，不再改写旧报告；已在使用的 JSONL 流仍在原地完成最终写入 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10287](https://github.com/promptfoo/promptfoo/pull/10287) | 按 WebSocket 关闭码识别可重试的瞬时断连，保留调用方取消和流清理语义，正常应用关闭仍保持终态 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10904](https://github.com/promptfoo/promptfoo/pull/10904) | not-classifier / not-search-rubric 不再反转评分器失败：评分器自己出错的条目曾被反转为通过，坏 rubric 读起来像通过 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9761](https://github.com/promptfoo/promptfoo/pull/9761) | contains-any/all 断言值里保留引号内的逗号 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9850](https://github.com/promptfoo/promptfoo/pull/9850) | 空 token 输入的 GLEU 评分返回 0 分，不再报错 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10089](https://github.com/promptfoo/promptfoo/pull/10089) | trace-span-duration 越界百分位直接拒绝，不再静默算出无意义结果 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11320](https://github.com/promptfoo/promptfoo/pull/11320) | `--filter-metadata` 支持逗号分隔的 OR 取值，一个 flag 可匹配同一 metadata key 的多个值中的任意一个 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11004](https://github.com/promptfoo/promptfoo/pull/11004) | 显式配置的 redteamProvider 在 iterative、crescendo、iterative:tree 三条攻击策略中生效，不再静默回退到默认 provider |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11739](https://github.com/promptfoo/promptfoo/pull/11739) | jks-js 改为可选 peer 依赖，无 JKS 需求的安装不再被强制拖入 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10793](https://github.com/promptfoo/promptfoo/pull/10793) | 禁用缓存的策略现在能跨 ESM/CJS 包副本生效：经另一份包实例加载的 provider 和 grader 同样遵守关缓存，关缓存的运行不再读取或改写已预热的缓存响应 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9867](https://github.com/promptfoo/promptfoo/pull/9867) | 读取 Azure logprobs 时空 `choices` 数组不再崩溃 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10076](https://github.com/promptfoo/promptfoo/pull/10076) | 工具调用缺 `function` 对象时 tool-call 断言抛 TypeError;改成返回 `pass:false`。 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10437](https://github.com/promptfoo/promptfoo/pull/10437) | LocalAI chat/completions 与 OpenAI 传统 completions 在 HTTP 成功但没有首个 choice（含 null JSON body）时返回干净的 `Malformed response data` 错误；合法的空字符串补全不受影响 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9897](https://github.com/promptfoo/promptfoo/pull/9897) | 给 Bedrock Titan 和 Cohere provider 的数组访问加守卫，空响应数组不再让生成崩掉。 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10124](https://github.com/promptfoo/promptfoo/pull/10124) | Azure provider 空 completion `choices` 数组不再崩溃 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9815](https://github.com/promptfoo/promptfoo/pull/9815) | 拒绝畸形的 `__expected0` CSV 表头,而不是静默丢弃它的断言 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9824](https://github.com/promptfoo/promptfoo/pull/9824) | 修正 inverse JSON 断言的失败信息，不再把方向写反 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10917](https://github.com/promptfoo/promptfoo/pull/10917) | AI21、Cohere、LocalAI 的 chat/completion provider 遵循每次调用的缓存覆盖：`bustCache` 优先于旧的 `debug` 回退，显式 `bustCache: false` 也不再被忽略 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11543](https://github.com/promptfoo/promptfoo/pull/11543) | 代码扫描零结果时给出解释，不再只打印一句干巴巴的 "No files to scan" |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10978](https://github.com/promptfoo/promptfoo/pull/10978) | 显式配置的 redteamProvider 在 custom 攻击策略中同样生效，不再静默回退到默认 provider |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10665](https://github.com/promptfoo/promptfoo/pull/10665) | tool-call-f1 评分器认出 OpenAI Responses API 的 function_call 条目，这类载荷不再被算成零次工具调用 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9841](https://github.com/promptfoo/promptfoo/pull/9841) | 空输出返回 `pass:false` 而不是抛异常 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9757](https://github.com/promptfoo/promptfoo/pull/9757) | array metadata 值里所有转义逗号都还原 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#12547](https://github.com/promptfoo/promptfoo/pull/12547) | 将 CLI `--var` 覆盖保存进 eval 配置，恢复运行时剩余用例与已完成行使用相同取值，不再回退到默认配置 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) | [#12486](https://github.com/promptfoo/promptfoo/pull/12486) | JSON 提示对象保留自定义 Nunjucks 过滤器，由 JSON 渲染器正确转义结构化参数，不再退回纯文本模板。 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9840](https://github.com/promptfoo/promptfoo/pull/9840) | 保留 JSONL 行的 description 而不是覆盖 |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9822](https://github.com/promptfoo/promptfoo/pull/9822) | `maxLen` 小于 3 时 ellipsize 仍不超过 maxLen |
+| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10634](https://github.com/promptfoo/promptfoo/pull/10634) | 断言 Claude Agent SDK 的 MCP 适配器在 stdio server 无环境变量表时整体省略 `env` 字段，而不是发出 `env: undefined` |
+
+</details>
+<details>
 <summary>全部 8 个已合并的 dify PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -1955,41 +2004,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` 静默丢掉了 `revision`、`token` 这些 hub kwargs。 |
-
-</details>
-<details>
-<summary>全部 28 个已合并的 promptfoo PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) | OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11445](https://github.com/promptfoo/promptfoo/pull/11445) | redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11329](https://github.com/promptfoo/promptfoo/pull/11329) | 评测摘要标注命中缓存的行，缓存结果与新跑结果不再无法区分 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10904](https://github.com/promptfoo/promptfoo/pull/10904) | not-classifier / not-search-rubric 不再反转评分器失败：评分器自己出错的条目曾被反转为通过，坏 rubric 读起来像通过 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9761](https://github.com/promptfoo/promptfoo/pull/9761) | contains-any/all 断言值里保留引号内的逗号 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9850](https://github.com/promptfoo/promptfoo/pull/9850) | 空 token 输入的 GLEU 评分返回 0 分，不再报错 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10089](https://github.com/promptfoo/promptfoo/pull/10089) | trace-span-duration 越界百分位直接拒绝，不再静默算出无意义结果 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11320](https://github.com/promptfoo/promptfoo/pull/11320) | `--filter-metadata` 支持逗号分隔的 OR 取值，一个 flag 可匹配同一 metadata key 的多个值中的任意一个 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11004](https://github.com/promptfoo/promptfoo/pull/11004) | 显式配置的 redteamProvider 在 iterative、crescendo、iterative:tree 三条攻击策略中生效，不再静默回退到默认 provider |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11739](https://github.com/promptfoo/promptfoo/pull/11739) | jks-js 改为可选 peer 依赖，无 JKS 需求的安装不再被强制拖入 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10793](https://github.com/promptfoo/promptfoo/pull/10793) | 禁用缓存的策略现在能跨 ESM/CJS 包副本生效：经另一份包实例加载的 provider 和 grader 同样遵守关缓存，关缓存的运行不再读取或改写已预热的缓存响应 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9867](https://github.com/promptfoo/promptfoo/pull/9867) | 读取 Azure logprobs 时空 `choices` 数组不再崩溃 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10076](https://github.com/promptfoo/promptfoo/pull/10076) | 工具调用缺 `function` 对象时 tool-call 断言抛 TypeError;改成返回 `pass:false`。 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10437](https://github.com/promptfoo/promptfoo/pull/10437) | LocalAI chat/completions 与 OpenAI 传统 completions 在 HTTP 成功但没有首个 choice（含 null JSON body）时返回干净的 `Malformed response data` 错误；合法的空字符串补全不受影响 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9897](https://github.com/promptfoo/promptfoo/pull/9897) | 给 Bedrock Titan 和 Cohere provider 的数组访问加守卫，空响应数组不再让生成崩掉。 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10124](https://github.com/promptfoo/promptfoo/pull/10124) | Azure provider 空 completion `choices` 数组不再崩溃 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9815](https://github.com/promptfoo/promptfoo/pull/9815) | 拒绝畸形的 `__expected0` CSV 表头,而不是静默丢弃它的断言 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9824](https://github.com/promptfoo/promptfoo/pull/9824) | 修正 inverse JSON 断言的失败信息，不再把方向写反 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10917](https://github.com/promptfoo/promptfoo/pull/10917) | AI21、Cohere、LocalAI 的 chat/completion provider 遵循每次调用的缓存覆盖：`bustCache` 优先于旧的 `debug` 回退，显式 `bustCache: false` 也不再被忽略 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#11543](https://github.com/promptfoo/promptfoo/pull/11543) | 代码扫描零结果时给出解释，不再只打印一句干巴巴的 "No files to scan" |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10978](https://github.com/promptfoo/promptfoo/pull/10978) | 显式配置的 redteamProvider 在 custom 攻击策略中同样生效，不再静默回退到默认 provider |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10665](https://github.com/promptfoo/promptfoo/pull/10665) | tool-call-f1 评分器认出 OpenAI Responses API 的 function_call 条目，这类载荷不再被算成零次工具调用 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9841](https://github.com/promptfoo/promptfoo/pull/9841) | 空输出返回 `pass:false` 而不是抛异常 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9757](https://github.com/promptfoo/promptfoo/pull/9757) | array metadata 值里所有转义逗号都还原 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) | [#12486](https://github.com/promptfoo/promptfoo/pull/12486) | JSON 提示对象保留自定义 Nunjucks 过滤器，由 JSON 渲染器正确转义结构化参数，不再退回纯文本模板。 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9840](https://github.com/promptfoo/promptfoo/pull/9840) | 保留 JSONL 行的 description 而不是覆盖 |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#9822](https://github.com/promptfoo/promptfoo/pull/9822) | `maxLen` 小于 3 时 ellipsize 仍不超过 maxLen |
-| [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | [#10634](https://github.com/promptfoo/promptfoo/pull/10634) | 断言 Claude Agent SDK 的 MCP 适配器在 stdio server 无环境变量表时整体省略 `env` 字段，而不是发出 `env: undefined` |
 
 </details>
 <details>
