@@ -112,7 +112,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | Agent-flow guards, Docling fallback, GraphRAG edge ranking |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **6** | SSE writer panics, Looker input validation, parameter error reporting |  |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **7** | SSE writer panics, Looker input validation, empty query results |  |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | Non-streaming OpenAI support, Gemini safety metadata, vLLM reasoning chunks |  |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | Autotuner None-input crash and CUTLASS header compile fix |  |
@@ -1041,13 +1041,14 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 6 merged MCP Toolbox PRs</summary>
+<summary>All 7 merged MCP Toolbox PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | Validate the Looker explore_references shape instead of panicking on malformed input |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler rendered a 500 when the writer was no http.Flusher but fell through, leaving a nil flusher that panicked on the first Flush; return right after the error render |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | Report the offending value in array/map parameter type errors |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Return an empty slice instead of nil from Cassandra RunSQL and Neo4j RunQuery, so an empty result serializes as `[]` instead of `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | Return an error instead of panicking when a parameter type field is not a string |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | Keep BigQuery's own error classification in execute_sql, so a 403 from an impersonated service account surfaces as a client error instead of a generic 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | Document execute_sql least-privilege setup |
@@ -1428,7 +1429,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | agent 流守卫、Docling 回退、GraphRAG 边排序 |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **6** | SSE writer panic、Looker 入参校验、参数错误报告 |  |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **7** | SSE writer panic、Looker 入参校验、空查询结果 |  |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | OpenAI 非流式支持、Gemini 安全元数据、vLLM reasoning 块 |  |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | autotuner 空输入崩溃与 CUTLASS 头文件编译修复 |  |
@@ -2357,13 +2358,14 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 6 个已合并的 MCP Toolbox PR</summary>
+<summary>全部 7 个已合并的 MCP Toolbox PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | 校验 Looker explore_references 的结构，非法输入不再 panic |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler 遇到不支持 http.Flusher 的 writer 时渲染 500 却没 return，nil flusher 在第一次 Flush 直接 panic；现在渲染完就返回 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | array/map 参数类型报错时带上导致出错的具体值 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Cassandra 的 RunSQL 和 Neo4j 的 RunQuery 在空结果时返回空切片而不是 nil，序列化为 `[]` 而不是 `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | 参数 type 字段不是字符串时返回错误，而不是 panic |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | execute_sql 保留 BigQuery 原生错误分类，模拟服务账号的 403 按客户端错误上报告别笼统 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | 补充 execute_sql 最小权限配置的文档 |
