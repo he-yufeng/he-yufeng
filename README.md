@@ -93,10 +93,10 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **4** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes<br>[#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **8** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | Telemetry export reliability, skill path display, desktop shortcuts |  |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **3** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes<br>[#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | Dependency hygiene: zod declared where servers import it |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | Team-reviewer resolution and read-only surface hygiene |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
@@ -851,6 +851,16 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 4 merged KTransformers PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
+</details>
+<details>
 <summary>All 10 merged AG-UI PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -891,15 +901,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | Use a blocking OTLP HTTP exporter so telemetry isn't lost when the process exits. |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | Restore new-chat keyboard shortcut navigation in the desktop app |
 
-</details>
-<details>
-<summary>All 3 merged KTransformers PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
 </details>
 <details>
 <summary>All 1 merged MCP Servers PR</summary>
@@ -1414,10 +1415,10 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **4** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引<br>[#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **8** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | 遥测导出可靠性、skill 路径展示、桌面快捷键 |  |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **3** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引<br>[#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | 依赖声明卫生：直接 import zod 的服务补上运行时依赖声明 |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | team reviewer 解析与只读面卫生 |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
@@ -2172,6 +2173,16 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 4 个已合并的 KTransformers PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
+</details>
+<details>
 <summary>全部 10 个已合并的 AG-UI PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2212,15 +2223,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | 改用阻塞式的 OTLP HTTP exporter，进程退出时遥测数据不丢。 |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | 恢复 desktop 应用里 new chat 快捷键的导航 |
 
-</details>
-<details>
-<summary>全部 3 个已合并的 KTransformers PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
 </details>
 <details>
 <summary>全部 1 个已合并的 MCP Servers PR</summary>
