@@ -25,8 +25,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 | Project | Stars | What it is |
 |---------|:-----:|------------|
-| [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | 512K lines of Claude Code distilled to a 1,708-line engine inside 3,820 physical lines of Python (3,206 net): runnable agent architecture, bounded multi-agent dependency waves with read-only research workers, local and remote MCP tools and text resources, line-ending-preserving edits with undo, and offline session search with a current-directory filter. Inspect or branch saved sessions, export retained dialogue as Markdown, and inspect live or saved context usage by dialogue, summary, tool calls and tool results. Runs with your choice of LLM and includes 8 architecture guides. |
-| [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | Open-source DeepWiki alternative: CLI/browser wiki generation with knowledge cards, a searchable and kind-filterable Symbol Index with direct module navigation, grounded multi-turn chat, PageRank file ranking, Mermaid diagrams, and reading guides. Trace static imports across Python subprojects, inspect dependents, and check one or many import-direction rules with a single static scan in CI; empty package markers no longer make complete scans look partial. |
+| [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | A runnable coding-agent harness with 1,865 net lines in the engine and 4,099 physical lines in the Python package (3,466 net). It runs bounded multi-agent task waves, works with local and remote MCP, and preserves line endings on reversible edits. Offline, you can give saved sessions searchable titles, pin or fork them, and export retained dialogue. Context diagnostics separate dialogue, summaries, tool calls and results. Includes architecture guides. |
+| [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | Open-source DeepWiki alternative: generate a repository wiki from the CLI or browser, browse a searchable symbol index, and ask questions grounded in source. PageRank and Mermaid help navigate the codebase. The CLI traces imports and direct Python callers, checks import direction in CI, and finds missing local relative-import targets without executing the repository. |
 | [FindJobs-Agent](https://github.com/he-yufeng/FindJobs-Agent) | 200+ | LLM-powered job toolkit: skill gap analysis, mock interviews, resume optimization, and job structuring. |
 | [ContractGuard](https://github.com/he-yufeng/ContractGuard) | 150+ | AI agent that reviews contracts for red flags before you sign: unfair terms, missing protections, plain-English explanations. |
 | [GitSense](https://github.com/he-yufeng/GitSense) | 50+ | AI-powered contribution finder and repo radar: find matching issues, then check PR merge signals before spending a weekend. |
@@ -37,8 +37,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 | Area | Project | Stars | Notes |
 |------|---------|:-----:|-------|
-| Coding agents / evals | [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | 512K lines of Claude Code distilled to a 1,708-line engine inside 3,820 physical lines of Python (3,206 net): runnable agent architecture, bounded multi-agent dependency waves with read-only research workers, local and remote MCP tools and text resources, line-ending-preserving edits with undo, and offline session search with a current-directory filter. Inspect or branch saved sessions, export retained dialogue as Markdown, and inspect live or saved context usage by dialogue, summary, tool calls and tool results. Runs with your choice of LLM and includes 8 architecture guides. |
-| Codebase maps | [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | Open-source DeepWiki alternative: CLI/browser wiki generation with knowledge cards, a searchable and kind-filterable Symbol Index with direct module navigation, grounded multi-turn chat, PageRank file ranking, Mermaid diagrams, and reading guides. Trace static imports across Python subprojects, inspect dependents, and check one or many import-direction rules with a single static scan in CI; empty package markers no longer make complete scans look partial. |
+| Coding agents / evals | [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | A runnable coding-agent harness with 1,865 net lines in the engine and 4,099 physical lines in the Python package (3,466 net). It runs bounded multi-agent task waves, works with local and remote MCP, and preserves line endings on reversible edits. Offline, you can give saved sessions searchable titles, pin or fork them, and export retained dialogue. Context diagnostics separate dialogue, summaries, tool calls and results. Includes architecture guides. |
+| Codebase maps | [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | Open-source DeepWiki alternative: generate a repository wiki from the CLI or browser, browse a searchable symbol index, and ask questions grounded in source. PageRank and Mermaid help navigate the codebase. The CLI traces imports and direct Python callers, checks import direction in CI, and finds missing local relative-import targets without executing the repository. |
 | Applied agents | [FindJobs-Agent](https://github.com/he-yufeng/FindJobs-Agent) | 200+ | LLM-powered job toolkit: skill gap analysis, mock interviews, resume optimization, and job structuring. |
 | Applied agents | [ContractGuard](https://github.com/he-yufeng/ContractGuard) | 150+ | AI agent that reviews contracts for red flags before you sign: unfair terms, missing protections, and plain-English explanations. |
 | Codebase maps | [GitSense](https://github.com/he-yufeng/GitSense) | 50+ | AI-powered contribution finder and repo radar: find matching issues, then check PR merge signals before spending a weekend. |
@@ -1350,8 +1350,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 项目 | Stars | 简介 |
 |------|:-----:|------|
-| [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | Claude Code 51万行源码蒸馏成 1,708 行引擎、整包 3,820 物理行（3,206 净行）Python，关键架构可运行，支持有界多 agent 依赖波次和只读 research 子代理、本地和远程 MCP 工具、文本资料、保留行尾的编辑与撤销，可离线搜索存档，也能只看从当前目录启动的会话，或查看、分支和导出保留的对话。可按对话、摘要、工具调用和工具结果检查在线或存档的上下文占用。模型可自选，附 8 篇架构导读。 |
-| [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | 开源版 DeepWiki：CLI/浏览器生成代码库 wiki，带知识卡片、可搜索和按类型筛选的符号索引（直达所属模块）、基于源码的多轮问答，PageRank 文件排序、Mermaid 图、阅读导览。能追踪跨 Python 子项目的静态导入链和改动影响，在 CI 通过一次静态扫描检查单条或多条直接导入方向规则，空包标记不再让完整扫描被误报为不完整。 |
+| [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | 可运行的 Python 编码 Agent，核心引擎 1,865 净行，整包 4,099 物理行（3,466 净行）。支持有界多 agent 任务波次、本地和远程 MCP，文件编辑保留行尾并可撤销。离线给会话加可检索标题、置顶或分支，也能导出保留的对话。上下文占用按对话、摘要、工具调用和结果分开显示，附架构导读。 |
+| [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | 开源版 DeepWiki：用 CLI 或浏览器生成代码库 wiki，支持符号检索、基于源码的问答、PageRank 文件排序和 Mermaid 图。CLI 能追踪静态导入和 Python 直接调用者，在 CI 检查导入方向及相对导入缺少的本地模块，不执行被分析的仓库。 |
 | [FindJobs-Agent](https://github.com/he-yufeng/FindJobs-Agent) | 200+ | LLM 求职工具箱：技能差距分析、模拟面试、简历优化、职位结构化。 |
 | [ContractGuard](https://github.com/he-yufeng/ContractGuard) | 150+ | 签合同前让 AI agent 先排雷：不公平条款、缺失保护、人话解释。 |
 | [GitSense](https://github.com/he-yufeng/GitSense) | 50+ | AI 贡献雷达：找匹配 issue，看 PR 合并信号，再决定要不要花这个周末。 |
@@ -1362,8 +1362,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 方向 | 项目 | Stars | 简介 |
 |------|------|:-----:|------|
-| Coding agents / 评测 | [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | Claude Code 51万行源码蒸馏成 1,708 行引擎、整包 3,820 物理行（3,206 净行）Python，关键架构可运行，支持有界多 agent 依赖波次和只读 research 子代理、本地和远程 MCP 工具、文本资料、保留行尾的编辑与撤销，可离线搜索存档，也能只看从当前目录启动的会话，或查看、分支和导出保留的对话。可按对话、摘要、工具调用和工具结果检查在线或存档的上下文占用。模型可自选，附 8 篇架构导读。 |
-| 代码库地图 | [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | 开源版 DeepWiki：CLI/浏览器生成代码库 wiki，带知识卡片、可搜索和按类型筛选的符号索引（直达所属模块）、基于源码的多轮问答，PageRank 文件排序、Mermaid 图、阅读导览。能追踪跨 Python 子项目的静态导入链和改动影响，在 CI 通过一次静态扫描检查单条或多条直接导入方向规则，空包标记不再让完整扫描被误报为不完整。 |
+| Coding agents / 评测 | [CoreCoder](https://github.com/he-yufeng/CoreCoder) | 1.9k+ | 可运行的 Python 编码 Agent，核心引擎 1,865 净行，整包 4,099 物理行（3,466 净行）。支持有界多 agent 任务波次、本地和远程 MCP，文件编辑保留行尾并可撤销。离线给会话加可检索标题、置顶或分支，也能导出保留的对话。上下文占用按对话、摘要、工具调用和结果分开显示，附架构导读。 |
+| 代码库地图 | [RepoWiki](https://github.com/he-yufeng/RepoWiki) | 300+ | 开源版 DeepWiki：用 CLI 或浏览器生成代码库 wiki，支持符号检索、基于源码的问答、PageRank 文件排序和 Mermaid 图。CLI 能追踪静态导入和 Python 直接调用者，在 CI 检查导入方向及相对导入缺少的本地模块，不执行被分析的仓库。 |
 | 应用型 Agent | [FindJobs-Agent](https://github.com/he-yufeng/FindJobs-Agent) | 200+ | LLM 求职工具箱：技能差距分析、模拟面试、简历优化和岗位结构化。 |
 | 应用型 Agent | [ContractGuard](https://github.com/he-yufeng/ContractGuard) | 150+ | AI 合同审查 Agent，签字前帮你找红旗条款、不公平约定和缺失保护。 |
 | 代码库地图 | [GitSense](https://github.com/he-yufeng/GitSense) | 50+ | AI 开源贡献发现器 + 仓库雷达：找匹配 issue，也评估 PR 合入友好度。 |
