@@ -109,7 +109,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **5** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | Streaming error propagation: sync iterator failures no longer vanish |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | Tool-argument whitespace preservation with sentinel normalization |  |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **7** | SSE writer panics, Looker input validation, empty query results |  |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panics, Looker input validation, empty query results, `allowedDatasets` enforcement |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | Agent-flow guards, Docling fallback, GraphRAG edge ranking |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
@@ -1021,7 +1021,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 7 merged MCP Toolbox PRs</summary>
+<summary>All 8 merged MCP Toolbox PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -1032,6 +1032,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Return an empty slice instead of nil from Cassandra RunSQL and Neo4j RunQuery, so an empty result serializes as `[]` instead of `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | Keep BigQuery's own error classification in execute_sql, so a 403 from an impersonated service account surfaces as a client error instead of a generic 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | Document execute_sql least-privilege setup |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | Enforce `allowedDatasets` in the BigQuery search-catalog tool, so catalog metadata for datasets outside the allowlist is no longer returned |
 
 </details>
 <details>
@@ -1432,7 +1433,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **5** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | 流式错误传播：同步迭代器失败不再静默消失 |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | 工具参数空白保留与哨兵值归一化 |  |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **7** | SSE writer panic、Looker 入参校验、空查询结果 |  |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panic、Looker 入参校验、空查询结果、`allowedDatasets` 白名单强制 |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | agent 流守卫、Docling 回退、GraphRAG 边排序 |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
@@ -2344,7 +2345,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 7 个已合并的 MCP Toolbox PR</summary>
+<summary>全部 8 个已合并的 MCP Toolbox PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -2355,6 +2356,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Cassandra 的 RunSQL 和 Neo4j 的 RunQuery 在空结果时返回空切片而不是 nil，序列化为 `[]` 而不是 `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | execute_sql 保留 BigQuery 原生错误分类，模拟服务账号的 403 按客户端错误上报告别笼统 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | 补充 execute_sql 最小权限配置的文档 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | BigQuery search-catalog 工具现在执行 `allowedDatasets` 白名单，白名单外的目录元数据不再随搜索返回 |
 
 </details>
 <details>
