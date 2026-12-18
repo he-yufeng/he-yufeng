@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Champion, Shanghai AI Global Contest | 3x ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (132 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (64 merged), [deer-flow](https://github.com/bytedance/deer-flow) (28 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (41 merged), [openclaw](https://github.com/openclaw/openclaw) (10 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
+- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (132 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (64 merged), [deer-flow](https://github.com/bytedance/deer-flow) (28 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (41 merged), [openclaw](https://github.com/openclaw/openclaw) (11 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -77,7 +77,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **28** | Concurrency and checkpoint correctness: thread-creation races, session-pool lifecycle, channel protocol limits, batch pause semantics | [#7334](https://github.com/bytedance/deer-flow/pull/7334) Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose.<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation<br>[#7667](https://github.com/bytedance/deer-flow/pull/7667) Keep the run alive when a custom summary prompt cannot render. Automatic compaction preserves history and the prior summary; manual compaction still reports the failure. |
 | [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) (14.3k★) | **40** | Agent-loop boundaries: message-role mutation leaks, per-turn hooks, blocking tools | `#9890` Trim Redis history at complete message-group boundaries, preserving reasoning, tool-call and approval declarations so later stateless OpenAI replays stop failing on orphaned results |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor correctness, CUDA indexing, autograd and native operator safety | [#196943](https://github.com/pytorch/pytorch/pull/196943) Accept equivalent negative dimensions in the cat/split-with-sizes patterns<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) Fix 64-bit indexing in spatial softmax backward |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **10** | Session-store fail-closed sweeps, auth-failure visibility, surrogate-safe text | [#119127](https://github.com/openclaw/openclaw/pull/119127) Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review)<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **11** | Session-store fail-closed sweeps, auth-failure visibility, surrogate-safe text | [#119127](https://github.com/openclaw/openclaw/pull/119127) Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review)<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | Eval scoring correctness: percentile validation, tokenless GLEU, provider edge cases | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API robustness: unbounded calls get timeouts, up-front validation, atomic windows |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth callback bound to IPv4 loopback |  |
@@ -103,11 +103,11 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | Colocated weight-sync rank derivation across DP/TP |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | Dataset-prep fail-fast and vLLM special-token preservation |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **8** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panics, Looker input validation, empty query results, `allowedDatasets` enforcement |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **5** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | Streaming error propagation: sync iterator failures no longer vanish |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | Tool-argument whitespace preservation with sentinel normalization |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
@@ -620,7 +620,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 10 merged OpenClaw PRs</summary>
+<summary>All 11 merged OpenClaw PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -634,6 +634,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | Propagate memory directory creation failures instead of continuing after a failed `ensureDir` |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` stopped failing output-schema validation for jobs carrying a schedule-error count (owner-verified on a real Gateway against main) |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | Log auth profile resolution failures instead of swallowing silently |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | Share the existing `runsOnBun` helper between update and Git preparation instead of repeating the active-runtime check, so the two paths cannot drift from preflight on Bun detection |
 
 </details>
 <details>
@@ -976,6 +977,19 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 6 merged vllm-omni PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
+
+</details>
+<details>
 <summary>All 1 merged verl PR</summary>
 
 | Project | PR | What I Fixed |
@@ -1020,18 +1034,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Return an empty slice instead of nil from Cassandra RunSQL and Neo4j RunQuery, so an empty result serializes as `[]` instead of `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | Keep BigQuery's own error classification in execute_sql, so a 403 from an impersonated service account surfaces as a client error instead of a generic 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | Document execute_sql least-privilege setup |
-
-</details>
-<details>
-<summary>All 5 merged vllm-omni PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
 
 </details>
 <details>
@@ -1362,7 +1364,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（132 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（64 个）、[deer-flow](https://github.com/bytedance/deer-flow)（28 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（41 个）、[openclaw](https://github.com/openclaw/openclaw)（10 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（132 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（64 个）、[deer-flow](https://github.com/bytedance/deer-flow)（28 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（41 个）、[openclaw](https://github.com/openclaw/openclaw)（11 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1419,7 +1421,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **28** | 并发与 checkpoint 正确性：建线程竞态、会话池生命周期、fork 恢复、渠道协议上限、批次暂停语义 | [#7334](https://github.com/bytedance/deer-flow/pull/7334) 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义<br>[#7667](https://github.com/bytedance/deer-flow/pull/7667) 自定义摘要提示词无法渲染时，自动压缩保留消息历史和既有摘要，手动压缩仍明确返回失败。 |
 | [Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/) (14.3k★) | **40** | agent 循环边界：消息 role 原地改泄漏、每轮钩子、阻塞工具 | `#9890` Redis 历史按完整消息组边界裁剪，保留 reasoning、工具调用和 approval 声明，后续 OpenAI 无状态 replay 不再因孤立结果而失败 |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor 正确性、CUDA 索引、autograd 与原生算子安全 | [#196943](https://github.com/pytorch/pytorch/pull/196943) cat/split-with-sizes pattern 匹配接受等价的负维度<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) 修复 spatial softmax backward 的 64 位索引 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **10** | 会话存储失败即关的清扫、鉴权失败可见性、代理对安全文本 | [#119127](https://github.com/openclaw/openclaw/pull/119127) 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建）<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **11** | 会话存储失败即关的清扫、鉴权失败可见性、代理对安全文本 | [#119127](https://github.com/openclaw/openclaw/pull/119127) 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建）<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | 评测打分正确性：百分位校验、无 token GLEU、provider 边界 | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API 健壮性：无超时调用加边界、前置校验、原子窗口 |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth 回调绑定 IPv4 loopback |  |
@@ -1445,11 +1447,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | colocated 权重同步的 DP/TP rank 推导 |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | 数据准备快速失败与 vLLM 特殊 token 保留 |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **8** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panic、Looker 入参校验、空查询结果、`allowedDatasets` 白名单强制 |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **5** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | 流式错误传播：同步迭代器失败不再静默消失 |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | 工具参数空白保留与哨兵值归一化 |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
@@ -1962,7 +1964,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 10 个已合并的 OpenClaw PR</summary>
+<summary>全部 11 个已合并的 OpenClaw PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1976,6 +1978,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | 目录创建失败时向上传递错误，避免 memory `ensureDir` 静默失败后继续执行 |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` 不再因任务携带调度错误计数而在输出 schema 校验处失败（owner 在真实 Gateway 上对照 main 亲验） |
 | [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | 认证配置解析失败时记录日志而非静默吞掉 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | 更新与 Git 准备路径改用 `preflight` 已有的 `runsOnBun`，删掉各自重复的 Bun 运行时判断，避免检测逻辑与 preflight 漂移 |
 
 </details>
 <details>
@@ -2318,6 +2321,19 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 6 个已合并的 vllm-omni PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
+
+</details>
+<details>
 <summary>全部 1 个已合并的 verl PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2362,18 +2378,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Cassandra 的 RunSQL 和 Neo4j 的 RunQuery 在空结果时返回空切片而不是 nil，序列化为 `[]` 而不是 `null` |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | execute_sql 保留 BigQuery 原生错误分类，模拟服务账号的 403 按客户端错误上报告别笼统 500 |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | 补充 execute_sql 最小权限配置的文档 |
-
-</details>
-<details>
-<summary>全部 5 个已合并的 vllm-omni PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
 
 </details>
 <details>
