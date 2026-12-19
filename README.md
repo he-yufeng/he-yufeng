@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Champion, Shanghai AI Global Contest | 3x ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (132 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (64 merged), [deer-flow](https://github.com/bytedance/deer-flow) (28 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (41 merged), [openclaw](https://github.com/openclaw/openclaw) (11 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
+- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (64 merged), [deer-flow](https://github.com/bytedance/deer-flow) (28 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (41 merged), [openclaw](https://github.com/openclaw/openclaw) (11 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -69,7 +69,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 | Project | Merged / landed | What the PRs cover | Highlight fixes |
 |---------|:------:|--------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **132** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **135** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **71** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **19** | Serving correctness: cross-turn API state leaks, CUDA-graph crashes, tool-call parsing | [#62333](https://github.com/vllm-project/vllm/pull/62333) Allow opt-in reuse of rendered prompt token IDs without a KV connector, while leaving the default unchanged.<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) Keep DSV4.1 sparse prefill and mixed batches out of unsafe FULL cudagraphs: five sparse metadata builders now use UNIFORM_BATCH, while uniform varlen decode batches stay graph-eligible up to the speculative width<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Reuse the item ids already streamed in `output_item.*` events when rebuilding the final harmony response, so strict clients stop dropping the stream when `response.completed` arrives with freshly minted ids<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic-compatible streaming now reports the stop_reason when a stop sequence actually fired, instead of leaving clients guessing<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa's in-place `position_ids` accumulation bled into CUDA-graph padding, crashing BGE-M3 after ~4k requests. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **64** | Agent runtime hardening: tool-call adjacency, cancellation, permissions, TUI states | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) Routed `/bug`, `/docs`, and `/insight` browser launches through the secure opener so headless environments stop crashing on raw `open`.<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) Kept assistant tool calls adjacent to their results, so OpenAI-compatible providers stop rejecting repaired histories.<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) Persist CDP reconnect backoff across MV3 service-worker restarts, apply one ladder to live timers and cold starts, and reset it after a quiet window or 30 seconds of healthy connection<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) Retry model calls with backoff and a circuit breaker in release-notes generation, and surface degraded output instead of a silent blank<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Keep reasoning and function_call items adjacent through Responses cleanup |
@@ -90,8 +90,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **13** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
@@ -151,7 +151,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 </details>
 
 <details>
-<summary>All 132 merged or landed Vibe-Trading PRs</summary>
+<summary>All 135 merged or landed Vibe-Trading PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -239,6 +239,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1732](https://github.com/HKUDS/Vibe-Trading/pull/1732) | american_waterfall silently dropped a bare-date as_of (which sibling european_waterfall accepts under the same name) and accrued the preferred return to each deal's own latest flow date, returning a plausible wrong number; it now raises TypeError like _validate_deals does one argument earlier |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2298](https://github.com/HKUDS/Vibe-Trading/pull/2298) | Keep indicator warmup outside each trial's scored fit, test and holdout calendar while freezing the source evaluation dates. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2447](https://github.com/HKUDS/Vibe-Trading/pull/2447) | Build Alpha Zoo benchmark and comparison universe options from the readiness response instead of a second hard-coded frontend list. |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2579](https://github.com/HKUDS/Vibe-Trading/pull/2579) | Treat an explicit JSON `null` metric as unavailable in Compare's canonical and alias lookups, so an unannualizable return shows the placeholder without a fake `0.00%` delta or winner; genuine numeric zero stays comparable. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2157](https://github.com/HKUDS/Vibe-Trading/pull/2157) | Recover pending background notifications after restart and quarantine malformed records so one bad row cannot block healthy task recovery |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2452](https://github.com/HKUDS/Vibe-Trading/pull/2452) | Restore the newest read-only tool result after microcompaction when an older result for the same call key survives, so stale content no longer suppresses the required replay |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2459](https://github.com/HKUDS/Vibe-Trading/pull/2459) | Order event-study returns and event dates by parsed observation time instead of raw labels, preserving original labels and model results. |
@@ -267,6 +268,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2255](https://github.com/HKUDS/Vibe-Trading/pull/2255) | Close per-instance default async transports with their owning adapter, without closing shared or caller-owned clients. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1598](https://github.com/HKUDS/Vibe-Trading/pull/1598) | Let backtests attach to the already-running MT5 terminal instead of demanding fresh credentials, unbreaking the sandbox flow for broker-managed terminals |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2064](https://github.com/HKUDS/Vibe-Trading/pull/2064) | Accept ordinary two-turn structured finals in the Claude CLI host: a tool-use turn followed by a normal structured answer no longer gets rejected or triggers a redundant extra invocation |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2574](https://github.com/HKUDS/Vibe-Trading/pull/2574) | Read one shared 20-bench window in both `decay_check` and `scan`, so the same stored history returns the same verdict and recommended transition instead of `healthy` from one and `critical` from the other. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1307](https://github.com/HKUDS/Vibe-Trading/pull/1307) | Settle perpetual funding by bar span on 8h+ intervals instead of once a day on daily bars, restoring the intended carry cost in non-strict runs |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1209](https://github.com/HKUDS/Vibe-Trading/pull/1209) | Sign Alpaca position quantity by side before the mandate gate, so short positions are validated in the right direction instead of passing as bare positive numbers |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2260](https://github.com/HKUDS/Vibe-Trading/pull/2260) | Recover complete Research Lab reports if the worker exits before updating job status. |
@@ -278,6 +280,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2268](https://github.com/HKUDS/Vibe-Trading/pull/2268) | Normalize Tencent kline date bounds before pagination so a valid cursor cannot stop early on a non-padded date. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2474](https://github.com/HKUDS/Vibe-Trading/pull/2474) | Keep analytical barrier option prices finite at low volatility by evaluating power/CDF products and the rebate in log space. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1313](https://github.com/HKUDS/Vibe-Trading/pull/1313) | Cap fastmcp below 4.0.0 to unbreak the repo-wide red CI from its MCPError constructor change, pending the real adaptation |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2573](https://github.com/HKUDS/Vibe-Trading/pull/2573) | Report Sortino as the existing `0.0` undefined sentinel when there are no negative returns and downside deviation is unmeasurable, instead of dividing by a `1e-10` epsilon and producing millions; keep the real-downside formula unchanged. |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2159](https://github.com/HKUDS/Vibe-Trading/pull/2159) | Index research revision fingerprints so repeated artifact lookups no longer rescan every historical revision |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#984](https://github.com/HKUDS/Vibe-Trading/pull/984) | Write hierarchy-routed memory entries with the .md extension so discovery actually sees them (bare-slug files were invisible to list/recall) |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1740](https://github.com/HKUDS/Vibe-Trading/pull/1740) | Main CI went red before pytest even started: a readiness probe read TUSHARE_TOKEN via os.getenv and tripped the env gate, infer_market let the FX classifier claim ETH/USD before the crypto check, and the bench requirement check followed a preexisting report symlink |
@@ -812,19 +815,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 7 merged KTransformers PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
-</details>
-<details>
 <summary>All 30 merged Inspect AI PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -860,6 +850,19 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | [#4282](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4282) | Return 0 from accuracy() on empty scores |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | [#4090](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4090) | Clarify model-graded history prompts so `include_history=True` and final-answer placement match the actual scorer behavior |
 
+</details>
+<details>
+<summary>All 7 merged KTransformers PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
 </details>
 <details>
 <summary>All 1 merged Cline PR</summary>
@@ -1364,7 +1367,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（132 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（64 个）、[deer-flow](https://github.com/bytedance/deer-flow)（28 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（41 个）、[openclaw](https://github.com/openclaw/openclaw)（11 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（64 个）、[deer-flow](https://github.com/bytedance/deer-flow)（28 个）、[Microsoft Agent Framework](https://learn.microsoft.com/zh-cn/agent-framework/overview/)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（41 个）、[openclaw](https://github.com/openclaw/openclaw)（11 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1413,7 +1416,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 项目 | 已合并 / 落地 | 这些 PR 大概修了什么 | 代表性修复 |
 |------|:-----:|------------------|-----------------|
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **132** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **135** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **71** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **19** | 在线 serving 正确性：跨轮 API 状态泄漏、CUDA graph 崩溃、工具调用解析 | [#62333](https://github.com/vllm-project/vllm/pull/62333) 没有配置 KV 连接器时也可显式启用已渲染的提示词 token ID 复用，默认行为不变。<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) DSV4.1 sparse prefill 与 mixed batch 不再进入不安全的 FULL cudagraph：五个 sparse metadata builder 改用 UNIFORM_BATCH，uniform varlen decode 在投机宽度内仍保留图捕获<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Responses API 流式重建最终 harmony 响应时复用 `output_item.*` 事件里已流出的 item id：此前新铸 id 与流事件对不上，严格客户端直接断流<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic 兼容流式在 stop_sequence 真正命中时回填 stop_reason，客户端不再靠猜<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa 的 `position_ids` 原地累积串进了 CUDA graph 的 padding，BGE-M3 跑到约 4000 请求就崩。 |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **64** | agent 运行时加固：工具调用与结果相邻、取消语义、权限、TUI 状态 | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) 让 `/bug`、`/docs`、`/insight` 的浏览器打开走安全 launcher，headless 环境不再因为直接 `open` 崩。<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) 让 assistant 的 tool call 和它的 result 挨着，修复过的历史不再被 OpenAI 兼容 provider 拒。<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) 将 CDP reconnect backoff 持久化到 MV3 service worker 重启之后，live timer 与冷启动共用同一阶梯，并在静默窗口或连接健康 30 秒后复位<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) release-notes 生成的模型调用加退避重试和熔断，降级产出可见化，不再静默空窗<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Responses 清理后仍保持 reasoning 与 function_call 相邻 |
@@ -1434,8 +1437,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **13** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
@@ -1495,7 +1498,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 </details>
 
 <details>
-<summary>全部 132 个已合并或落地的 Vibe-Trading PR</summary>
+<summary>全部 135 个已合并或落地的 Vibe-Trading PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1583,6 +1586,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1732](https://github.com/HKUDS/Vibe-Trading/pull/1732) | american_waterfall 静默吞掉裸日期 as_of（同参数名在兄弟 european_waterfall 里合法），优先回报改按各 deal 自身最新流水日期计提，返回一个看着合理的错数；现与 _validate_deals 一样直接 TypeError 拒绝 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2298](https://github.com/HKUDS/Vibe-Trading/pull/2298) | 指标暖机可读取试验窗前的数据，但 fit、test 和 holdout 只按各自计划日期评分，源评估日历保持冻结。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2447](https://github.com/HKUDS/Vibe-Trading/pull/2447) | Alpha Zoo 回测与比较的 universe 选项改为读取 readiness 响应，不再维护第二份前端硬编码列表。 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2579](https://github.com/HKUDS/Vibe-Trading/pull/2579) | Compare 的规范键与别名查找都把显式 JSON `null` 指标当作不可用，无法年化的收益显示占位符，不再产生虚假的 `0.00%` 差值和赢家判定；真实数字 0 仍可正常比较。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2157](https://github.com/HKUDS/Vibe-Trading/pull/2157) | 重启后恢复待处理后台通知，隔离畸形记录，避免一条坏数据阻断健康任务恢复 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2452](https://github.com/HKUDS/Vibe-Trading/pull/2452) | 微压缩后即使同参数键的旧读取结果仍保留，也恢复最新一次只读工具结果，不再让旧内容掩盖新结果缺失并触发 duplicate skip |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2459](https://github.com/HKUDS/Vibe-Trading/pull/2459) | 按解析后的观察时间而非原始标签排序事件研究收益率与事件日期，保留原始标签和模型结果。 |
@@ -1611,6 +1615,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2255](https://github.com/HKUDS/Vibe-Trading/pull/2255) | 关闭适配器时释放实例自有的默认异步 transport，不关闭共享或由调用方持有的客户端。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1598](https://github.com/HKUDS/Vibe-Trading/pull/1598) | 回测改为可附着到已在运行的 MT5 终端，不再每次索要新凭证；券商托管终端的 sandbox 流程恢复可用 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2064](https://github.com/HKUDS/Vibe-Trading/pull/2064) | 兼容 Claude CLI 常见的两段式 structured final：工具调用后接普通结构化回答也能完成，不再误拒或触发额外重试 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2574](https://github.com/HKUDS/Vibe-Trading/pull/2574) | `decay_check` 与 `scan` 共用同一个 20 次 bench 窗口，同一份历史在两个入口返回一致的判定与建议迁移，不再一边 `healthy` 一边 `critical`。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1307](https://github.com/HKUDS/Vibe-Trading/pull/1307) | 永续资金费在 8 小时以上周期按 bar 跨度结算，不再日线一天一次，非 strict 模式恢复应有的资金成本 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1209](https://github.com/HKUDS/Vibe-Trading/pull/1209) | Alpaca 持仓数量按方向带上符号再进 mandate gate，空头持仓按正确方向校验，不再以正数蒙混 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | [#2260](https://github.com/HKUDS/Vibe-Trading/pull/2260) | 研究工作进程在更新状态前退出时，仍可取回已完成的报告。 |
@@ -1622,6 +1627,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2268](https://github.com/HKUDS/Vibe-Trading/pull/2268) | 腾讯 K 线分页前统一日期边界格式，避免未补零的日期使合法游标提前停止。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2474](https://github.com/HKUDS/Vibe-Trading/pull/2474) | 低波动率下改用对数域计算障碍期权价格中的幂、CDF 乘积和 rebate，避免溢出。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1313](https://github.com/HKUDS/Vibe-Trading/pull/1313) | fastmcp 钉在 4.0.0 以下，先解掉它 MCPError 构造器变更搞红的全仓 CI，真正的适配后续再做 |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2573](https://github.com/HKUDS/Vibe-Trading/pull/2573) | 无负收益且下行偏差不可测时，Sortino 返回既有的 `0.0` 未定义哨兵，不再除以 `1e-10` 得到数百万的假高值；有真实下行时公式不变。 |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#2159](https://github.com/HKUDS/Vibe-Trading/pull/2159) | 为研究 revision 指纹建索引，重复 artifact 查询不再每次扫描全部历史 revision |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#984](https://github.com/HKUDS/Vibe-Trading/pull/984) | 层级路由写入的记忆条目补上 .md 扩展名，修复写入即隐形（裸 slug 文件对所有发现路径不可见） |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1740](https://github.com/HKUDS/Vibe-Trading/pull/1740) | main CI 一个提交三处红、pytest 还没跑就失败：readiness 探针直接 os.getenv 读 TUSHARE_TOKEN 触发 env 门禁，infer_market 让 FX 分类器在 crypto 检查之前认领 ETH/USD，bench 需求校验跟随了已有报告符号链接 |
@@ -2156,19 +2162,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 7 个已合并的 KTransformers PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
-</details>
-<details>
 <summary>全部 30 个已合并的 Inspect AI PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2204,6 +2197,19 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | [#4282](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4282) | 空 scores 时 `accuracy()` 返回 0 |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | [#4090](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4090) | 澄清 model-graded history prompt：`include_history=True` 和最终答案字段的位置与实际 scorer 行为保持一致 |
 
+</details>
+<details>
+<summary>全部 7 个已合并的 KTransformers PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
 </details>
 <details>
 <summary>全部 1 个已合并的 Cline PR</summary>
