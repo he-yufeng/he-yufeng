@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Champion, Shanghai AI Global Contest | 3x ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [deer-flow](https://github.com/bytedance/deer-flow) (30 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42 merged), [openclaw](https://github.com/openclaw/openclaw) (11 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
+- 650+ merged or landed upstream PRs, with fixes in [Mooncake](https://github.com/kvcache-ai/Mooncake) (71 merged · maintainer), [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [vLLM](https://github.com/vllm-project/vllm) (19 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [deer-flow](https://github.com/bytedance/deer-flow) (30 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (43 merged), [openclaw](https://github.com/openclaw/openclaw) (11 merged), [Google ADK](https://github.com/google/adk-python) (18 landed), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), and [Triton](https://github.com/triton-lang/triton) (8 merged).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -73,7 +73,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **71** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **19** | Serving correctness: cross-turn API state leaks, CUDA-graph crashes, tool-call parsing | [#62333](https://github.com/vllm-project/vllm/pull/62333) Allow opt-in reuse of rendered prompt token IDs without a KV connector, while leaving the default unchanged.<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) Keep DSV4.1 sparse prefill and mixed batches out of unsafe FULL cudagraphs: five sparse metadata builders now use UNIFORM_BATCH, while uniform varlen decode batches stay graph-eligible up to the speculative width<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Reuse the item ids already streamed in `output_item.*` events when rebuilding the final harmony response, so strict clients stop dropping the stream when `response.completed` arrives with freshly minted ids<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic-compatible streaming now reports the stop_reason when a stop sequence actually fired, instead of leaving clients guessing<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa's in-place `position_ids` accumulation bled into CUDA-graph padding, crashing BGE-M3 after ~4k requests. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **65** | Agent runtime hardening: tool-call adjacency, cancellation, permissions, TUI states | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) Routed `/bug`, `/docs`, and `/insight` browser launches through the secure opener so headless environments stop crashing on raw `open`.<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) Kept assistant tool calls adjacent to their results, so OpenAI-compatible providers stop rejecting repaired histories.<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) Persist CDP reconnect backoff across MV3 service-worker restarts, apply one ladder to live timers and cold starts, and reset it after a quiet window or 30 seconds of healthy connection<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) Retry model calls with backoff and a circuit breaker in release-notes generation, and surface degraded output instead of a silent blank<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Keep reasoning and function_call items adjacent through Responses cleanup |
-| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **42** | Release asset freshness, reasoning-turn 400s on strict providers, scheduler and provider failure propagation, retired embedding defaults |  |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **43** | Release asset freshness, reasoning-turn 400s on strict providers, scheduler and provider failure propagation, retired embedding defaults |  |
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **30** | Concurrency and checkpoint correctness: thread-creation races, session-pool lifecycle, channel protocol limits, batch pause semantics | [#7334](https://github.com/bytedance/deer-flow/pull/7334) Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose.<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) Keep Codex Responses refusals visible: a refusal carries `finish_reason=refusal` and a non-empty `additional_kwargs.refusal`, but the stream path treated it as an empty answer and retried. `CodexRefusalDetector` now surfaces the refusal text as the final answer while keeping it out of the audit event, and the config example still includes it in explicit detector lists. |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (14.3k★) | **40** | Agent-loop boundaries: message-role mutation leaks, per-turn hooks, blocking tools | [#9890](https://github.com/microsoft/agent-framework/pull/9890) Trim Redis history at complete message-group boundaries, preserving reasoning, tool-call and approval declarations so later stateless OpenAI replays stop failing on orphaned results |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor correctness, CUDA indexing, autograd and native operator safety | [#196943](https://github.com/pytorch/pytorch/pull/196943) Accept equivalent negative dimensions in the cat/split-with-sizes patterns<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) Fix 64-bit indexing in spatial softmax backward |
@@ -87,23 +87,23 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **13** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **14** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **9** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **8** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | Telemetry export reliability, skill path display, desktop shortcuts |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | Dependency hygiene: zod declared where servers import it |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | Team-reviewer resolution and read-only surface hygiene |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | Colocated weight-sync rank derivation across DP/TP |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **8** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | Dataset-prep fail-fast and vLLM special-token preservation |  |
@@ -113,8 +113,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | Agent-flow guards, Docling fallback, GraphRAG edge ranking |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | Non-streaming OpenAI support, Gemini safety metadata, vLLM reasoning chunks |  |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | Autotuner None-input crash and CUTLASS header compile fix |  |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI dynamic-tool part acceptance, completions penalties forwarding |  |
 | [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | Observability UI state: prompt-diff expiry, cursor monotonicity, startup races |  |
@@ -468,7 +468,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 
 </details>
 <details>
-<summary>All 42 merged AstrBot PRs</summary>
+<summary>All 43 merged AstrBot PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -476,6 +476,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10591](https://github.com/AstrBotDevs/AstrBot/pull/10591) | Keep one unreadable skill directory from failing the whole request: skip it and load the rest |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8172](https://github.com/AstrBotDevs/AstrBot/pull/8172) | Prefer bundled dashboard assets over a stale data dist, so a release stops serving an outdated WebUI. |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#7758](https://github.com/AstrBotDevs/AstrBot/pull/7758) | Apply empty-assistant message filter to streaming OpenAI path: strict providers no longer 400 on reasoning-only turns |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10428](https://github.com/AstrBotDevs/AstrBot/pull/10428) | Keep the marketplace fallback session open across sources: create one ClientSession outside the per-source loop so a working mirror no longer fails with Session is closed after the primary source errors. |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#9987](https://github.com/AstrBotDevs/AstrBot/pull/9987) | Propagate the cron agent runner's ERROR terminal state so a failed scheduled run is recorded failed with its error instead of completed-with-null |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#6581](https://github.com/AstrBotDevs/AstrBot/pull/6581) | Context truncation dropping the only user message: causes 400 from Zhipu/Gemini |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10069](https://github.com/AstrBotDevs/AstrBot/pull/10069) | Always send the state=10 closing frame in QQ C2C streaming, so a finished answer stops rolling back to its first packet when the tail buffer is empty |
@@ -775,13 +776,14 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 13 merged AgentScope PRs</summary>
+<summary>All 14 merged AgentScope PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | Reject non-completed OpenAI Responses before output parsing: preserve length and content-filter handling, and let cancelled responses enter the existing fallback instead of producing a partial success. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | Add workspace roots to the permission context, so a chat run authorizes files against the workspace the agent can actually see. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | Pull skills from every active tool group, so prompt instructions and the Skill viewer match the enabled tools. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | Refresh Redis message-list TTL on append and streaming replace, so the configured storage TTL actually bounds chat history. |
@@ -884,6 +886,22 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 9 merged cherry-studio PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | Preserve surrogate pairs at truncation boundaries so a multi-byte character isn't split into invalid halves. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | Keep formula copy working in release builds: the markdown styles entry was tree-shaken out of the production bundle, taking KaTeX's copy listener with it. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | Derive Goal Mode turn origin from durable history: locate the latest user or marker entry instead of trusting the nextOrigin side channel, so the first goal round is no longer mislabeled background-work. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | Keep bare-URL markdown reference lines in citations instead of dropping them |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | Count images nested in `tool_result` blocks when estimating API-gateway token usage, so multimodal tool results are no longer under-counted |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
+
+</details>
+<details>
 <summary>All 10 merged AG-UI PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -898,21 +916,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1832](https://github.com/ag-ui-protocol/ag-ui/pull/1832) | Preserve AG-UI input metadata when LangGraph converts text and media blocks into LangChain multimodal content |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1769](https://github.com/ag-ui-protocol/ag-ui/pull/1769) | Make proto generation cross-platform: replace Unix-only `mkdir -p` with a Node script and Windows `.CMD` plugin shim |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1730](https://github.com/ag-ui-protocol/ag-ui/pull/1730) | Allow CopilotKit 1.x runtime peer |
-
-</details>
-<details>
-<summary>All 8 merged cherry-studio PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | Preserve surrogate pairs at truncation boundaries so a multi-byte character isn't split into invalid halves. |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | Keep formula copy working in release builds: the markdown styles entry was tree-shaken out of the production bundle, taking KaTeX's copy listener with it. |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | Keep bare-URL markdown reference lines in citations instead of dropping them |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | Count images nested in `tool_result` blocks when estimating API-gateway token usage, so multimodal tool results are no longer under-counted |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
 
 </details>
 <details>
@@ -973,16 +976,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 3 merged Mem0 PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | Use valid S3 Vectors entity index names so agent memory writes no longer hit AWS index-name validation failures |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | Skip OpenClaw runtime setup during CLI metadata registration, so plugin discovery stops double-registering runtime side effects. |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | Expose Qdrant's `https` option so a self-hosted HTTP cluster can use API-key auth without being forced into TLS client mode. |
-
-</details>
-<details>
 <summary>All 6 merged vllm-omni PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -993,6 +986,16 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
+
+</details>
+<details>
+<summary>All 3 merged Mem0 PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | Use valid S3 Vectors entity index names so agent memory writes no longer hit AWS index-name validation failures |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | Skip OpenClaw runtime setup during CLI metadata registration, so plugin discovery stops double-registering runtime side effects. |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | Expose Qdrant's `https` option so a self-hosted HTTP cluster can use API-key auth without being forced into TLS client mode. |
 
 </details>
 <details>
@@ -1085,15 +1088,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 2 merged LMCache PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | Retain producer-side CUDA IPC events across MP store/retrieve so daemon IPC handles don't dereference collected events. |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | Handle HND GPU KV layouts in MP KV transfer, which previously mishandled that tensor format. |
-
-</details>
-<details>
 <summary>All 9 merged Strands Agents SDK PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -1107,6 +1101,15 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | Handle empty Bedrock content blocks |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | Pass structured output request params |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | Map webp images explicitly |
+
+</details>
+<details>
+<summary>All 2 merged LMCache PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | Retain producer-side CUDA IPC events across MP store/retrieve so daemon IPC handles don't dereference collected events. |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | Handle HND GPU KV layouts in MP KV transfer, which previously mishandled that tensor format. |
 
 </details>
 <details>
@@ -1370,7 +1373,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[deer-flow](https://github.com/bytedance/deer-flow)（30 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（42 个）、[openclaw](https://github.com/openclaw/openclaw)（11 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Mooncake](https://github.com/kvcache-ai/Mooncake)（71 个 · maintainer）、[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[vLLM](https://github.com/vllm-project/vllm)（19 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[deer-flow](https://github.com/bytedance/deer-flow)（30 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（43 个）、[openclaw](https://github.com/openclaw/openclaw)（11 个）、[Google ADK](https://github.com/google/adk-python)（18 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Triton](https://github.com/triton-lang/triton)（8 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1423,7 +1426,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **71** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **19** | 在线 serving 正确性：跨轮 API 状态泄漏、CUDA graph 崩溃、工具调用解析 | [#62333](https://github.com/vllm-project/vllm/pull/62333) 没有配置 KV 连接器时也可显式启用已渲染的提示词 token ID 复用，默认行为不变。<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) DSV4.1 sparse prefill 与 mixed batch 不再进入不安全的 FULL cudagraph：五个 sparse metadata builder 改用 UNIFORM_BATCH，uniform varlen decode 在投机宽度内仍保留图捕获<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Responses API 流式重建最终 harmony 响应时复用 `output_item.*` 事件里已流出的 item id：此前新铸 id 与流事件对不上，严格客户端直接断流<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic 兼容流式在 stop_sequence 真正命中时回填 stop_reason，客户端不再靠猜<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa 的 `position_ids` 原地累积串进了 CUDA graph 的 padding，BGE-M3 跑到约 4000 请求就崩。 |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **65** | agent 运行时加固：工具调用与结果相邻、取消语义、权限、TUI 状态 | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) 让 `/bug`、`/docs`、`/insight` 的浏览器打开走安全 launcher，headless 环境不再因为直接 `open` 崩。<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) 让 assistant 的 tool call 和它的 result 挨着，修复过的历史不再被 OpenAI 兼容 provider 拒。<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) 将 CDP reconnect backoff 持久化到 MV3 service worker 重启之后，live timer 与冷启动共用同一阶梯，并在静默窗口或连接健康 30 秒后复位<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) release-notes 生成的模型调用加退避重试和熔断，降级产出可见化，不再静默空窗<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Responses 清理后仍保持 reasoning 与 function_call 相邻 |
-| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **42** | 发版资源新鲜度、严格 provider 的 reasoning 回合 400、定时任务与 provider 失败如实上抛、退役 embedding 默认值 |  |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **43** | 发版资源新鲜度、严格 provider 的 reasoning 回合 400、定时任务与 provider 失败如实上抛、退役 embedding 默认值 |  |
 | [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **30** | 并发与 checkpoint 正确性：建线程竞态、会话池生命周期、fork 恢复、渠道协议上限、批次暂停语义 | [#7334](https://github.com/bytedance/deer-flow/pull/7334) 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) 保留 Codex Responses 的可见拒绝：拒绝响应带 `finish_reason=refusal` 与非空 `additional_kwargs.refusal`，流式路径此前把它当空答案并重试。`CodexRefusalDetector` 现在把拒绝文本作为最终回答展示，审计事件不记录拒绝原文，config 示例的显式 detector 列表也保留它。 |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (14.3k★) | **40** | agent 循环边界：消息 role 原地改泄漏、每轮钩子、阻塞工具 | [#9890](https://github.com/microsoft/agent-framework/pull/9890) Redis 历史按完整消息组边界裁剪，保留 reasoning、工具调用和 approval 声明，后续 OpenAI 无状态 replay 不再因孤立结果而失败 |
 | [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor 正确性、CUDA 索引、autograd 与原生算子安全 | [#196943](https://github.com/pytorch/pytorch/pull/196943) cat/split-with-sizes pattern 匹配接受等价的负维度<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) 修复 spatial softmax backward 的 64 位索引 |
@@ -1437,23 +1440,23 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **13** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **14** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **9** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **8** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | 遥测导出可靠性、skill 路径展示、桌面快捷键 |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | 依赖声明卫生：直接 import zod 的服务补上运行时依赖声明 |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | team reviewer 解析与只读面卫生 |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | colocated 权重同步的 DP/TP rank 推导 |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **8** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | 数据准备快速失败与 vLLM 特殊 token 保留 |  |
@@ -1463,8 +1466,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | agent 流守卫、Docling 回退、GraphRAG 边排序 |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | OpenAI 非流式支持、Gemini 安全元数据、vLLM reasoning 块 |  |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | autotuner 空输入崩溃与 CUTLASS 头文件编译修复 |  |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI 动态工具部件接纳、completions penalty 透传 |  |
 | [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | 可观测 UI 状态：prompt diff 过期、游标单调性、启动竞态 |  |
@@ -1818,7 +1821,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 42 个已合并的 AstrBot PR</summary>
+<summary>全部 43 个已合并的 AstrBot PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1826,6 +1829,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10591](https://github.com/AstrBotDevs/AstrBot/pull/10591) | 单个不可读的 skill 目录不再拖垮整个请求：跳过它、其余照常加载 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#8172](https://github.com/AstrBotDevs/AstrBot/pull/8172) | 优先用打包进去的 dashboard 资产，而不是过期的 data dist，发版后不再展示旧前端。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#7758](https://github.com/AstrBotDevs/AstrBot/pull/7758) | 修复 OpenAI streaming 路径复用 empty-assistant 过滤：reasoning-only 历史不再让严格 provider 返回 400 |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10428](https://github.com/AstrBotDevs/AstrBot/pull/10428) | 插件市场主源失败后备用源仍可使用同一会话：把 ClientSession 提出逐源循环，避免首个源退出时关闭 connector 后备用源报 Session is closed。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#9987](https://github.com/AstrBotDevs/AstrBot/pull/9987) | 把 cron agent runner 的 ERROR 终态传上去：定时任务失败如实记 failed 带错误信息，不再记成 completed 且 last_error 为空 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#6581](https://github.com/AstrBotDevs/AstrBot/pull/6581) | 修复截断器丢失唯一 user 消息导致智谱/Gemini 返回 400 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10069](https://github.com/AstrBotDevs/AstrBot/pull/10069) | QQ C2C 流式永远补发 state=10 收尾帧：尾 buffer 为空也不再让整段回滚到首包只显示几个字 |
@@ -2125,13 +2129,14 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 13 个已合并的 AgentScope PR</summary>
+<summary>全部 14 个已合并的 AgentScope PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | 在 output 解析前拒绝非 completed 的 OpenAI Responses：保留 length 与 content-filter 处理，让 cancelled 响应进入既有 fallback，不再产生部分成功。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | 把 workspace root 加进 permission context，chat run 按 agent 真正能看到的 workspace 去授权文件。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | 汇总所有启用的 tool group 的 skill，prompt instructions 和 Skill viewer 跟当前启用的工具对得上。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | append 和 streaming replace 时刷新 Redis message list 的 TTL，配置的存储 TTL 才真正约束聊天历史。 |
@@ -2234,6 +2239,22 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 9 个已合并的 cherry-studio PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | 在截断边界保住 surrogate pair，多字节字符不会被切成半个非法字符。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | 让正式构建的公式复制重新可用：markdown styles 入口被生产构建 tree-shake 掉，连带丢了 KaTeX 的复制监听器。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | 从 durable history 推导 Goal Mode 回合来源：定位最近的 user 或 marker 记录，不再信任 nextOrigin 旁路，避免首个 goal round 被误标为 background-work。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | 保留 citations 里的纯 URL markdown 引用行,不再丢弃 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | 估算 API 网关 token 用量时把嵌套在 `tool_result` 里的图片计入，多模态工具结果不再被少算 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
+
+</details>
+<details>
 <summary>全部 10 个已合并的 AG-UI PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2248,21 +2269,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1832](https://github.com/ag-ui-protocol/ag-ui/pull/1832) | LangGraph 转换文本和媒体 block 时保留 AG-UI `InputContent.metadata` |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1769](https://github.com/ag-ui-protocol/ag-ui/pull/1769) | 将 proto generation 从 Unix-only `mkdir -p` 改为跨平台 Node 脚本，兼容 Windows `.CMD` plugin shim |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | [#1730](https://github.com/ag-ui-protocol/ag-ui/pull/1730) | 允许 CopilotKit 1.x 的 runtime peer 依赖 |
-
-</details>
-<details>
-<summary>全部 8 个已合并的 cherry-studio PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | 在截断边界保住 surrogate pair，多字节字符不会被切成半个非法字符。 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | 让正式构建的公式复制重新可用：markdown styles 入口被生产构建 tree-shake 掉，连带丢了 KaTeX 的复制监听器。 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | 保留 citations 里的纯 URL markdown 引用行,不再丢弃 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | 估算 API 网关 token 用量时把嵌套在 `tool_result` 里的图片计入，多模态工具结果不再被少算 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
 
 </details>
 <details>
@@ -2323,16 +2329,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 3 个已合并的 Mem0 PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | 修复 S3 Vectors entity index 命名，避免 agent memory 写入因 AWS index-name 校验失败 |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | OpenClaw CLI metadata 注册时跳过 runtime setup，插件发现阶段不再重复注册运行时副作用。 |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | 暴露 Qdrant 的 `https` 选项，自托管的 HTTP 集群用 API key 认证就行，不用被逼进 TLS client 模式。 |
-
-</details>
-<details>
 <summary>全部 6 个已合并的 vllm-omni PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2343,6 +2339,16 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
+
+</details>
+<details>
+<summary>全部 3 个已合并的 Mem0 PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | 修复 S3 Vectors entity index 命名，避免 agent memory 写入因 AWS index-name 校验失败 |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | OpenClaw CLI metadata 注册时跳过 runtime setup，插件发现阶段不再重复注册运行时副作用。 |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | 暴露 Qdrant 的 `https` 选项，自托管的 HTTP 集群用 API key 认证就行，不用被逼进 TLS client 模式。 |
 
 </details>
 <details>
@@ -2435,15 +2441,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 2 个已合并的 LMCache PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | MP store/retrieve 期间留住 producer 侧的 CUDA IPC event，别让 daemon 拿着已回收的 handle 去恢复。 |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | MP KV transfer 处理 HND 这种 GPU KV layout，之前这种排布会被算错。 |
-
-</details>
-<details>
 <summary>全部 9 个已合并的 Strands Agents SDK PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2457,6 +2454,15 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | 处理空的 Bedrock content block |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | 传递 structured output 的请求参数 |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | 显式映射 webp 图片 |
+
+</details>
+<details>
+<summary>全部 2 个已合并的 LMCache PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | MP store/retrieve 期间留住 producer 侧的 CUDA IPC event，别让 daemon 拿着已回收的 handle 去恢复。 |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | MP KV transfer 处理 HND 这种 GPU KV layout，之前这种排布会被算错。 |
 
 </details>
 <details>
