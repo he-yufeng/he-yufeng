@@ -142,7 +142,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) (19.7k★) | **1** | Sandbox execution opt-in |  |
 | [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | API-key hygiene: secrets out of websocket URLs |  |
 | [yfinance](https://github.com/ranaroussi/yfinance) (25.0k★) | **1** | Equity-screener EPS field merge |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **4** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **5** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
 | [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | Serialization correctness: preserve compatible fields across variadic RPC calls |  |
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | **1** | Model download safety: tar extraction rejects unsafe paths |  |
 | [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | Concurrency-safe LiteLLM params, git workspace validation, UTF-8 logs |  |
@@ -1312,7 +1312,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 4 merged OSWorld PRs</summary>
+<summary>All 5 merged OSWorld PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -1320,6 +1320,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | Keep PDF evaluator errors separate from bad submissions: malformed or missing candidate PDFs score zero while unreadable references and rule errors still raise |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | Score unreadable conference city workbooks zero instead of retrying them as evaluator errors, while expected rule errors still raise |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | Score malformed VLC status and vlcrc submissions zero: empty, truncated, non-UTF-8 or `<state>`-less status files and non-UTF-8 vlcrc return 0, while local cache I/O errors and bad rules still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | Score malformed embedded DOCX images zero: corrupt candidate embedded images return 0 while corrupt reference embedded images still raise ValueError, leaving valid image comparisons and resizing unchanged |
 
 </details>
 <details>
@@ -1512,7 +1513,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) (19.7k★) | **1** | 沙箱执行改为显式开启 |  |
 | [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | 密钥卫生：websocket URL 不再带 secret |  |
 | [yfinance](https://github.com/ranaroussi/yfinance) (25.0k★) | **1** | 股票筛选器 EPS 字段粘连 |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **4** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **5** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
 | [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | 序列化正确性：变参 RPC 调用不再丢失 compatible 字段 |  |
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | **1** | 模型下载安全：tar 解包拒绝不安全路径 |  |
 | [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | 并发安全的 LiteLLM 参数、git 工作区校验、UTF-8 日志 |  |
@@ -2682,7 +2683,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 4 个已合并的 OSWorld PR</summary>
+<summary>全部 5 个已合并的 OSWorld PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -2690,6 +2691,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | PDF 评测把坏提交与评测错误分开：候选 PDF 缺失或损坏记 0 分，参考文件不可读与规则错误仍然抛出 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | 会议城市工作簿不可读时记 0 分而不是进入可重试评测错误，预期规则错误仍然抛出 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | 畸形 VLC 状态与 vlcrc 提交记 0 分：空、截断、非 UTF-8 或缺 `<state>` 的状态文件与非 UTF-8 vlcrc 返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | 畸形嵌入 DOCX 图片提交记 0 分：候选内损坏图片返回 0，参考图损坏仍抛出 ValueError，正常图片比较与缩放路径不变 |
 
 </details>
 <details>
