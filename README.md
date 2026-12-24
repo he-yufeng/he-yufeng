@@ -93,8 +93,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **10** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **9** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | Telemetry export reliability, skill path display, desktop shortcuts |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | Dependency hygiene: zod declared where servers import it |  |
@@ -887,19 +887,12 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 1 merged LiteLLM PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | Fix `LITELLM_LOG=INFO` missing `verbose_logger`: proxy INFO logs now include all verbose logger sources |
-
-</details>
-<details>
-<summary>All 9 merged cherry-studio PRs</summary>
+<summary>All 10 merged cherry-studio PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | Track a monotonic draft revision per session so a stale tab's final unmount flush only writes while the cache still holds that composer's expected revision, instead of overwriting a newer draft saved from another tab |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | Preserve surrogate pairs at truncation boundaries so a multi-byte character isn't split into invalid halves. |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | Keep formula copy working in release builds: the markdown styles entry was tree-shaken out of the production bundle, taking KaTeX's copy listener with it. |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | Derive Goal Mode turn origin from durable history: locate the latest user or marker entry instead of trusting the nextOrigin side channel, so the first goal round is no longer mislabeled background-work. |
@@ -908,6 +901,14 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
+
+</details>
+<details>
+<summary>All 1 merged LiteLLM PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | Fix `LITELLM_LOG=INFO` missing `verbose_logger`: proxy INFO logs now include all verbose logger sources |
 
 </details>
 <details>
@@ -1469,8 +1470,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **10** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **9** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | 遥测导出可靠性、skill 路径展示、桌面快捷键 |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | 依赖声明卫生：直接 import zod 的服务补上运行时依赖声明 |  |
@@ -2263,19 +2264,12 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 1 个已合并的 LiteLLM PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | 修复 `LITELLM_LOG=INFO` 漏设 `verbose_logger`：proxy INFO 日志不再静默丢失 |
-
-</details>
-<details>
-<summary>全部 9 个已合并的 cherry-studio PR</summary>
+<summary>全部 10 个已合并的 cherry-studio PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | 按会话记录单调递增的草稿修订号，旧标签页的卸载收尾只在缓存仍持有该页预期修订号时写回，不再覆盖同一会话另一标签页保存的更新草稿 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | 在截断边界保住 surrogate pair，多字节字符不会被切成半个非法字符。 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | 让正式构建的公式复制重新可用：markdown styles 入口被生产构建 tree-shake 掉，连带丢了 KaTeX 的复制监听器。 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | 从 durable history 推导 Goal Mode 回合来源：定位最近的 user 或 marker 记录，不再信任 nextOrigin 旁路，避免首个 goal round 被误标为 background-work。 |
@@ -2284,6 +2278,14 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 LiteLLM PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | 修复 `LITELLM_LOG=INFO` 漏设 `verbose_logger`：proxy INFO 日志不再静默丢失 |
 
 </details>
 <details>
