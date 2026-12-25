@@ -85,9 +85,9 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | Settings persistence: keep custom LLM base URLs |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **14** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
@@ -764,6 +764,28 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 15 merged AgentScope PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | Copy the normalized tool input from RequireExternalExecutionEvent into the replayed tool call when rebuilding messages, so rebuilt messages match the validated JSON sent for external execution instead of the raw streamed input |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | Reject non-completed OpenAI Responses before output parsing: preserve length and content-filter handling, and let cancelled responses enter the existing fallback instead of producing a partial success. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | Add workspace roots to the permission context, so a chat run authorizes files against the workspace the agent can actually see. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | Pull skills from every active tool group, so prompt instructions and the Skill viewer match the enabled tools. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | Refresh Redis message-list TTL on append and streaming replace, so the configured storage TTL actually bounds chat history. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | Handle Gemini function calls without an id |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | Add a cwd option to the built-in Bash tool so shell commands can run in the intended workspace directory |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | Forward explicitly configured Qwen `thinking_enable` into OpenAI-compatible `extra_body` without polluting normal OpenAI requests |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | Keep a caller-provided Redis session id on create, so later get/update/list hit the same session instead of a fresh UUID. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | Keep literal example annotations when flattening tool schemas, including nested keys that look like JSON Schema references. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Hide Bash tool subprocess windows on Windows with `CREATE_NO_WINDOW`, while leaving non-Windows process creation unchanged |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | Reset each TeamPipeline member's context and summary before yielding the leader's completed reply, so a client stopping at ReplyEndEvent cannot leave previous history for the next assignment. |
+
+</details>
+<details>
 <summary>All 4 merged SGLang PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -782,27 +804,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | Reject self-hosted scrape interact actions with a clear error instead of failing opaquely |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | Keep the auth chunk in the self-host bypass path so authenticated self-hosted scrapes don't get dropped. |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Handle the async v1 batch-scrape response returned as a dict in the Python SDK |
-
-</details>
-<details>
-<summary>All 14 merged AgentScope PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | Reject non-completed OpenAI Responses before output parsing: preserve length and content-filter handling, and let cancelled responses enter the existing fallback instead of producing a partial success. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | Add workspace roots to the permission context, so a chat run authorizes files against the workspace the agent can actually see. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | Pull skills from every active tool group, so prompt instructions and the Skill viewer match the enabled tools. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | Refresh Redis message-list TTL on append and streaming replace, so the configured storage TTL actually bounds chat history. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | Handle Gemini function calls without an id |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | Add a cwd option to the built-in Bash tool so shell commands can run in the intended workspace directory |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | Forward explicitly configured Qwen `thinking_enable` into OpenAI-compatible `extra_body` without polluting normal OpenAI requests |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | Keep a caller-provided Redis session id on create, so later get/update/list hit the same session instead of a fresh UUID. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | Keep literal example annotations when flattening tool schemas, including nested keys that look like JSON Schema references. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Hide Bash tool subprocess windows on Windows with `CREATE_NO_WINDOW`, while leaving non-Windows process creation unchanged |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | Reset each TeamPipeline member's context and summary before yielding the leader's completed reply, so a client stopping at ReplyEndEvent cannot leave previous history for the next assignment. |
 
 </details>
 <details>
@@ -1462,9 +1463,9 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | 设置持久化：保留自定义 LLM base URL |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **14** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
@@ -2141,6 +2142,28 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 15 个已合并的 AgentScope PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | 重建消息并重放 RequireExternalExecutionEvent 时，把事件中已规范化的工具输入写回回放的工具调用，让重建消息与外部执行使用同一份已验证 JSON，而不是原始流式输入 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | 在 output 解析前拒绝非 completed 的 OpenAI Responses：保留 length 与 content-filter 处理，让 cancelled 响应进入既有 fallback，不再产生部分成功。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | 把 workspace root 加进 permission context，chat run 按 agent 真正能看到的 workspace 去授权文件。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | 汇总所有启用的 tool group 的 skill，prompt instructions 和 Skill viewer 跟当前启用的工具对得上。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | append 和 streaming replace 时刷新 Redis message list 的 TTL，配置的存储 TTL 才真正约束聊天历史。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | 处理没有 id 的 Gemini function call |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | 给内置 Bash tool 增加 cwd 选项，让 shell 命令能在指定 workspace 目录执行 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | 显式设置 Qwen `thinking_enable` 时转发到 OpenAI-compatible `extra_body`，同时不污染普通 OpenAI 请求 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | 创建 Redis session 时保留调用方给的 id，后面的 get/update/list 命中同一个 session，而不是新生成的 UUID。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | 展平工具 schema 时保留字面 example，包括形似 schema 引用的嵌套键。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Windows 上启动 Bash tool 子进程时使用 `CREATE_NO_WINDOW`，避免工具执行弹出控制台窗口 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | 在发出 leader 完成回复事件前重置 TeamPipeline 成员的上下文与摘要，客户端收到 ReplyEndEvent 就停流时下一轮也不再带着旧历史。 |
+
+</details>
+<details>
 <summary>全部 4 个已合并的 SGLang PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2159,27 +2182,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | self-host 抓取的 interact 动作明确报错拒绝，而不是隐晦地失败 |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | self-host bypass 路径保留 auth chunk，已认证的 self-host 抓取不再被丢掉。 |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Python SDK 正确处理 async v1 batch scrape 以 dict 形式返回的响应 |
-
-</details>
-<details>
-<summary>全部 14 个已合并的 AgentScope PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | 在 output 解析前拒绝非 completed 的 OpenAI Responses：保留 length 与 content-filter 处理，让 cancelled 响应进入既有 fallback，不再产生部分成功。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | 把 workspace root 加进 permission context，chat run 按 agent 真正能看到的 workspace 去授权文件。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | 汇总所有启用的 tool group 的 skill，prompt instructions 和 Skill viewer 跟当前启用的工具对得上。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | append 和 streaming replace 时刷新 Redis message list 的 TTL，配置的存储 TTL 才真正约束聊天历史。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | 处理没有 id 的 Gemini function call |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | 给内置 Bash tool 增加 cwd 选项，让 shell 命令能在指定 workspace 目录执行 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | 显式设置 Qwen `thinking_enable` 时转发到 OpenAI-compatible `extra_body`，同时不污染普通 OpenAI 请求 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | 创建 Redis session 时保留调用方给的 id，后面的 get/update/list 命中同一个 session，而不是新生成的 UUID。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | 展平工具 schema 时保留字面 example，包括形似 schema 引用的嵌套键。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Windows 上启动 Bash tool 子进程时使用 `CREATE_NO_WINDOW`，避免工具执行弹出控制台窗口 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | 在发出 leader 完成回复事件前重置 TeamPipeline 成员的上下文与摘要，客户端收到 ReplyEndEvent 就停流时下一轮也不再带着旧历史。 |
 
 </details>
 <details>
