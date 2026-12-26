@@ -21,8 +21,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
   <img height="140" src="https://streak-stats.demolab.com/?user=he-yufeng&theme=github-dark-blue&hide_border=true" alt="Contribution streak"/>
   <a href="https://ghfind.com/u/he-yufeng?ref=badge">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/he-yufeng?theme=dark" />
-      <img height="140" src="https://ghfind.com/api/card/mini/he-yufeng?theme=light" alt="GitHub Roast 评分卡" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/he-yufeng?variant=strip&theme=dark&v=1797937669481" />
+      <img width="420" src="https://ghfind.com/api/card/mini/he-yufeng?variant=strip&theme=light&v=1797937669481" alt="GitHub Roast 评分卡" />
     </picture>
   </a>
 </p>
