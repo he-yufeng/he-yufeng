@@ -95,8 +95,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **10** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
@@ -880,20 +880,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 7 merged KTransformers PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
-</details>
-<details>
-<summary>All 10 merged cherry-studio PRs</summary>
+<summary>All 11 merged cherry-studio PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -905,9 +892,23 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | Keep bare-URL markdown reference lines in citations instead of dropping them |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | Count images nested in `tool_result` blocks when estimating API-gateway token usage, so multimodal tool results are no longer under-counted |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | Expose Delete local files for paused or partially downloaded local models with retained files or pending installs, reusing the existing confirmed removal flow |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
 
+</details>
+<details>
+<summary>All 7 merged KTransformers PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
 </details>
 <details>
 <summary>All 1 merged Cline PR</summary>
@@ -1475,8 +1476,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **10** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
 | [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
@@ -2260,20 +2261,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 7 个已合并的 KTransformers PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
-</details>
-<details>
-<summary>全部 10 个已合并的 cherry-studio PR</summary>
+<summary>全部 11 个已合并的 cherry-studio PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -2285,9 +2273,23 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | 保留 citations 里的纯 URL markdown 引用行,不再丢弃 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | 估算 API 网关 token 用量时把嵌套在 `tool_result` 里的图片计入，多模态工具结果不再被少算 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | 暂停或部分下载的本地模型保留残留文件或处于 pending 安装时，也在 More 菜单提供删除本地文件，复用现有确认删除流程 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
 
+</details>
+<details>
+<summary>全部 7 个已合并的 KTransformers PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
 </details>
 <details>
 <summary>全部 1 个已合并的 Cline PR</summary>
