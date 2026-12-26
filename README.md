@@ -11,7 +11,7 @@
 <a id="en"></a>
 ## Hey, I'm Yufeng He 👋
 
-AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng @ BUPT | Champion, Shanghai AI Global Contest | ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
+AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng Telecom Eng @ BUPT | Champion, Shanghai AI Global Contest | ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
 - 650+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (72 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (33 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (15 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (18 landed).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
