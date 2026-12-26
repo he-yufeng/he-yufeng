@@ -17,8 +17,14 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | Cham
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
-  <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=he-yufeng&theme=github_dark" alt="GitHub stats"/>
-  <img height="165" src="https://streak-stats.demolab.com/?user=he-yufeng&theme=github-dark-blue&hide_border=true" alt="Contribution streak"/>
+  <img height="140" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=he-yufeng&theme=github_dark" alt="GitHub stats"/>
+  <img height="140" src="https://streak-stats.demolab.com/?user=he-yufeng&theme=github-dark-blue&hide_border=true" alt="Contribution streak"/>
+  <a href="https://ghfind.com/u/he-yufeng?ref=badge">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/he-yufeng?theme=dark" />
+      <img height="140" src="https://ghfind.com/api/card/mini/he-yufeng?theme=light" alt="GitHub Roast 评分卡" />
+    </picture>
+  </a>
 </p>
 
 ### Projects
