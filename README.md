@@ -139,7 +139,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab-completion fixes |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop-sequence validation |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | Publisher metadata validation |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **9** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **10** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
 | [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) (5.0k★) | **2** | MCP protocol state: duplicate initialize rejection, description metadata |  |
 | [ClawTeam](https://github.com/HKUDS/ClawTeam) (5.5k★) | **4** | Founding PRs: tests/CI/templates, pluggable TaskStore, Gemini CLI support |  |
 | [Microsoft Recommenders](https://github.com/recommenders-team/recommenders) (21.8k★) | **5** | GPU discovery without a CUDA context, benchmark top-k honoring |  |
@@ -1271,7 +1271,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 9 merged OSWorld PRs</summary>
+<summary>All 10 merged OSWorld PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -1282,6 +1282,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | Score unreadable conference city workbooks zero instead of retrying them as evaluator errors, while expected rule errors still raise |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1000](https://github.com/xlang-ai/OSWorld/pull/1000) | Score malformed Thunderbird submissions zero: invalid UTF-8, malformed preference JSON, type mismatches, and filter fields outside a record return 0 while missing local files still raise |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1016](https://github.com/xlang-ai/OSWorld/pull/1016) | Separate EvoCUA forced and parse failures from explicit infeasible decisions: tag S2 budget stops as `forced_max_steps`, return no action from unparsable S1 replies, and accept structured terminal actions in the runner |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1020](https://github.com/xlang-ai/OSWorld/pull/1020) | Remove the unsupported DART `press` action branch so press predictions are ignored instead of raising `UnboundLocalError` and returning `FAIL`; keep `hotkey` conversion and run the regression in `uitars-check` |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | Score malformed VLC status and vlcrc submissions zero: empty, truncated, non-UTF-8 or `<state>`-less status files and non-UTF-8 vlcrc return 0, while local cache I/O errors and bad rules still raise |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | Score malformed embedded DOCX images zero: corrupt candidate embedded images return 0 while corrupt reference embedded images still raise ValueError, leaving valid image comparisons and resizing unchanged |
 
@@ -1526,7 +1527,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab 补全修复 |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop 序列校验 |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | 发布者元数据校验 |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **9** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **10** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
 | [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) (5.0k★) | **2** | MCP 协议状态：拒绝重复 initialize、description 元数据 |  |
 | [ClawTeam](https://github.com/HKUDS/ClawTeam) (5.5k★) | **4** | 奠基 PR：测试/CI/模板、可插拔 TaskStore、Gemini CLI 支持 |  |
 | [Microsoft Recommenders](https://github.com/recommenders-team/recommenders) (21.8k★) | **5** | 无 CUDA 上下文下的 GPU 探测、基准脚本 top-k 生效 |  |
@@ -2658,7 +2659,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 9 个已合并的 OSWorld PR</summary>
+<summary>全部 10 个已合并的 OSWorld PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -2669,6 +2670,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | 会议城市工作簿不可读时记 0 分而不是进入可重试评测错误，预期规则错误仍然抛出 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1000](https://github.com/xlang-ai/OSWorld/pull/1000) | 畸形 Thunderbird 提交记 0 分：非法 UTF-8、畸形偏好 JSON、类型不匹配以及记录外的 filter 字段返回 0，本地文件缺失仍然抛出 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1016](https://github.com/xlang-ai/OSWorld/pull/1016) | 把 EvoCUA 的强制停止与解析失败和显式 infeasible 决定分开：S2 预算停止带 `forced_max_steps` 标记，S1 无代码块时不再生成动作，runner 接受结构化终止动作 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1020](https://github.com/xlang-ai/OSWorld/pull/1020) | 移除 DART 不受支持的 `press` 动作分支：遇到 `press` 预测时忽略，不再抛出 `UnboundLocalError` 或返回 `FAIL`；保留 `hotkey` 转换并让回归在 `uitars-check` 中运行 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | 畸形 VLC 状态与 vlcrc 提交记 0 分：空、截断、非 UTF-8 或缺 `<state>` 的状态文件与非 UTF-8 vlcrc 返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | 畸形嵌入 DOCX 图片提交记 0 分：候选内损坏图片返回 0，参考图损坏仍抛出 ValueError，正常图片比较与缩放路径不变 |
 
