@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng Telecom Eng @ BUPT | Champion, Shanghai AI Global Contest | ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (72 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (33 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (15 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (18 landed).
+- 650+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (73 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (34 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (15 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (18 landed).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -73,60 +73,60 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | Project | Merged / landed | What the PRs cover | Highlight fixes |
 |---------|:------:|--------------------|-----------------|
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **135** | Portfolio analytics and monitor-verdict pipeline; fail-closed live-trading gates; backtest accounting correctness (shorts, corporate actions, T+1) | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) Schedule cancellations in the five-minute research replay without changing earlier fills or fees. The schedule is part of the replay fingerprint and legacy inputs keep their original results.<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) Add versioned research artifacts so a run's inputs, evidence, and result documents can be replayed against an explicit revision<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) Diagnose observed implied-volatility slices with spread-bound and butterfly-convexity checks, explicit assumptions, coverage and numerical availability<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) Persist background task outcomes and reconcile interrupted work after restart, reporting uncertain crash windows instead of inventing results<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) Add an independent paper-trading ledger reconciler that replays fills, fees, cash and positions from account and result snapshots, checking accounting and NAV continuity without placing orders |
-| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **72** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
+| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **73** | KV-cache store and transfer-engine correctness: hangs, goroutine leaks, races, overflow | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) Add a unified Master/Store/Classic TE Grafana dashboard with 43 data panels, preserving completed-transfer byte and latency metrics, terminal outcomes, and missing-heartbeat semantics<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) Restore the standby index tolerantly: ambiguous overlapping replicas are discarded with durable repair instead of failing the whole promotion<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) Self-heal dangling LOCAL_DISK replicas on the read path: a batch_get onto a key whose SSD backing file vanished probes the offload file, evicts the dead replica master-side through a conditional race-safe RPC, and retries once, completing the heal pair that #3711 started on the Put path<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) Batch reads with a duplicate key handed back the first occurrence's never-written buffer as success; each unique key now transfers once and its verified bytes fan out to every duplicate with device-aware copies<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) Retry transient JIT process, version-probe, and cubin I/O failures without poisoning the persistent compile cache; retain caching for normal compiler errors and retry ambiguous legacy markers once |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **20** | Serving correctness: cross-turn API state leaks, CUDA-graph crashes, tool-call parsing | [#62333](https://github.com/vllm-project/vllm/pull/62333) Allow opt-in reuse of rendered prompt token IDs without a KV connector, while leaving the default unchanged.<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) Keep DSV4.1 sparse prefill and mixed batches out of unsafe FULL cudagraphs: five sparse metadata builders now use UNIFORM_BATCH, while uniform varlen decode batches stay graph-eligible up to the speculative width<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Reuse the item ids already streamed in `output_item.*` events when rebuilding the final harmony response, so strict clients stop dropping the stream when `response.completed` arrives with freshly minted ids<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic-compatible streaming now reports the stop_reason when a stop sequence actually fired, instead of leaving clients guessing<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa's in-place `position_ids` accumulation bled into CUDA-graph padding, crashing BGE-M3 after ~4k requests. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **65** | Agent runtime hardening: tool-call adjacency, cancellation, permissions, TUI states | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) Routed `/bug`, `/docs`, and `/insight` browser launches through the secure opener so headless environments stop crashing on raw `open`.<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) Kept assistant tool calls adjacent to their results, so OpenAI-compatible providers stop rejecting repaired histories.<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) Persist CDP reconnect backoff across MV3 service-worker restarts, apply one ladder to live timers and cold starts, and reset it after a quiet window or 30 seconds of healthy connection<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) Retry model calls with backoff and a circuit breaker in release-notes generation, and surface degraded output instead of a silent blank<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Keep reasoning and function_call items adjacent through Responses cleanup |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **34** | Concurrency and checkpoint correctness: thread-creation races, session-pool lifecycle, channel protocol limits, batch pause semantics | [#7334](https://github.com/bytedance/deer-flow/pull/7334) Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose.<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) Keep Codex Responses refusals visible: a refusal carries `finish_reason=refusal` and a non-empty `additional_kwargs.refusal`, but the stream path treated it as an empty answer and retried. `CodexRefusalDetector` now surfaces the refusal text as the final answer while keeping it out of the audit event, and the config example still includes it in explicit detector lists. |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **44** | Release asset freshness, reasoning-turn 400s on strict providers, scheduler and provider failure propagation, retired embedding defaults |  |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **33** | Concurrency and checkpoint correctness: thread-creation races, session-pool lifecycle, channel protocol limits, batch pause semantics | [#7334](https://github.com/bytedance/deer-flow/pull/7334) Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose.<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) Keep Codex Responses refusals visible: a refusal carries `finish_reason=refusal` and a non-empty `additional_kwargs.refusal`, but the stream path treated it as an empty answer and retried. `CodexRefusalDetector` now surfaces the refusal text as the final answer while keeping it out of the audit event, and the config example still includes it in explicit detector lists. |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor correctness, CUDA indexing, autograd and native operator safety | [#196943](https://github.com/pytorch/pytorch/pull/196943) Accept equivalent negative dimensions in the cat/split-with-sizes patterns<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) Fix 64-bit indexing in spatial softmax backward |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **15** | Session-store fail-closed sweeps, auth-failure visibility, surrogate-safe text | [#119127](https://github.com/openclaw/openclaw/pull/119127) Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review)<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | **40** | Agent-loop boundaries: message-role mutation leaks, per-turn hooks, blocking tools | [#9890](https://github.com/microsoft/agent-framework/pull/9890) Trim Redis history at complete message-group boundaries, preserving reasoning, tool-call and approval declarations so later stateless OpenAI replays stop failing on orphaned results |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **15** | Session-store fail-closed sweeps, auth-failure visibility, surrogate-safe text | [#119127](https://github.com/openclaw/openclaw/pull/119127) Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review)<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor correctness, CUDA indexing, autograd and native operator safety | [#196943](https://github.com/pytorch/pytorch/pull/196943) Accept equivalent negative dimensions in the cat/split-with-sizes patterns<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) Fix 64-bit indexing in spatial softmax backward |
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | Eval scoring correctness: percentile validation, tokenless GLEU, provider edge cases | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API robustness: unbounded calls get timeouts, up-front validation, atomic windows |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth callback bound to IPv4 loopback |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor hub-kwarg passthrough |  |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | Settings persistence: keep custom LLM base URLs |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
-| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
+| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
-| [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | Telemetry export reliability, skill path display, desktop shortcuts |  |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | Team-reviewer resolution and read-only surface hygiene |  |
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | Autotuner None-input crash and CUTLASS header compile fix |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | Dependency hygiene: zod declared where servers import it |  |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | Team-reviewer resolution and read-only surface hygiene |  |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
+| [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | Colocated weight-sync rank derivation across DP/TP |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | Dataset-prep fail-fast and vLLM special-token preservation |  |
-| [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
-| [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | Observability UI state: prompt-diff expiry, cursor monotonicity, startup races |  |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | Non-streaming OpenAI support, Gemini safety metadata, vLLM reasoning chunks |  |
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panics, Looker input validation, empty query results, `allowedDatasets` enforcement |  |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI dynamic-tool part acceptance, completions penalties forwarding |  |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
-| [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | **1** | Registry entry for the dsh-tool-reading-map and dsh-tool-radar plugins |  |
-| [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | Tool-argument whitespace preservation with sentinel normalization |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | Streaming error propagation: sync iterator failures no longer vanish |  |
-| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
+| [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | Tool-argument whitespace preservation with sentinel normalization |  |
+| [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | Agent-flow guards, Docling fallback, GraphRAG edge ranking |  |
-| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | **1** | TUI footer status-line customization | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) Customize the TUI footer status line via `status_line` config, codex / claude code style |
+| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | Non-streaming OpenAI support, Gemini safety metadata, vLLM reasoning chunks |  |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | Autotuner None-input crash and CUTLASS header compile fix |  |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI dynamic-tool part acceptance, completions penalties forwarding |  |
+| [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | Observability UI state: prompt-diff expiry, cursor monotonicity, startup races |  |
 | [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | **1** | Schema building keeps required union discriminator tags |  |
+| [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | **1** | Registry entry for the dsh-tool-reading-map and dsh-tool-radar plugins |  |
 | [Pipecat](https://github.com/pipecat-ai/pipecat) (14.6k★) | **2** | Realtime voice: DTMF cache keying, interruption frame serialization |  |
 | [langfuse](https://github.com/langfuse/langfuse) (35.2k★) | **1** | OTel trace export: int64 fields serialized as strings per protobuf JSON |  |
+| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | **1** | TUI footer status-line customization | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) Customize the TUI footer status line via `status_line` config, codex / claude code style |
 
 <details>
 <!-- profile-main-overflow -->
@@ -134,22 +134,22 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 
 | Project | Merged / landed | What the PRs cover | Highlight fixes |
 |---------|:------:|--------------------|-----------------|
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling response unpacking, docs dark theme, PostgreSQL search_path detection |  |
 | [Graphiti](https://github.com/getzep/graphiti) (30.2k★) | **2** | FalkorDB bulk-write crash on NUL bytes, MCP server keeps the URI username |  |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | Concurrency-safe LiteLLM params, git workspace validation, UTF-8 logs |  |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling response unpacking, docs dark theme, PostgreSQL search_path detection |  |
+| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab-completion fixes |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop-sequence validation |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | Publisher metadata validation |  |
-| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab-completion fixes |  |
-| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | API-key hygiene: secrets out of websocket URLs |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **9** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
 | [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) (5.0k★) | **2** | MCP protocol state: duplicate initialize rejection, description metadata |  |
 | [ClawTeam](https://github.com/HKUDS/ClawTeam) (5.5k★) | **4** | Founding PRs: tests/CI/templates, pluggable TaskStore, Gemini CLI support |  |
 | [Microsoft Recommenders](https://github.com/recommenders-team/recommenders) (21.8k★) | **5** | GPU discovery without a CUDA context, benchmark top-k honoring |  |
 | [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) (19.7k★) | **1** | Sandbox execution opt-in |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **5** | Evaluator correctness: malformed or missing submissions score zero while reference and rule errors still raise |  |
-| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | Serialization correctness: preserve compatible fields across variadic RPC calls |  |
+| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | API-key hygiene: secrets out of websocket URLs |  |
 | [yfinance](https://github.com/ranaroussi/yfinance) (25.0k★) | **1** | Equity-screener EPS field merge |  |
-| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | **1** | SciCode answer extraction from content blocks |  |
+| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | Serialization correctness: preserve compatible fields across variadic RPC calls |  |
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | **1** | Model download safety: tar extraction rejects unsafe paths |  |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | Concurrency-safe LiteLLM params, git workspace validation, UTF-8 logs |  |
+| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | **1** | SciCode answer extraction from content blocks |  |
 | [RecBole](https://github.com/RUCAIBox/RecBole) (4.6k★) | **1** | Negative sampling: no infinite loop when a user history covers every item |  |
 | [Virtual Embryo Community Kit](https://github.com/cadentann/virtual-embryo-community-kit) | **2** | Report retention and CLI exit status for the offline inspector |  |
 </details>
@@ -296,7 +296,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1831](https://github.com/HKUDS/Vibe-Trading/pull/1831) | Wait out the model-list fetch before narrowing effort levels, removing a frontend test flake |
 </details>
 <details>
-<summary>All 72 merged Mooncake PRs</summary>
+<summary>All 73 merged Mooncake PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
@@ -332,6 +332,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#5113](https://github.com/kvcache-ai/Mooncake/pull/5113) | Warn when a DMA-BUF registration's alignment and length can wrap RDMA offsets, naming the 4 GiB MR cap and nvidia-peermem workarounds instead of leaving silent data corruption unreported |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2570](https://github.com/kvcache-ai/Mooncake/pull/2570) | Integer overflow in `BatchOffload` for >4 GiB objects: sum slice sizes in `uint64_t` and reject objects exceeding the `uint32_t` record `value_len`, instead of silently truncating |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#3146](https://github.com/kvcache-ai/Mooncake/pull/3146) | Fix double free of UB/Barex slices on device-selection failure: queued slices were deallocated into the cache while `TransferTask` still owned them (sibling of the RDMA fix #3125) |
+| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#6762](https://github.com/kvcache-ai/Mooncake/pull/6762) | Discard the empty Conductor context after the last subscriber unsubscribes so a later registration can change its hash profile, while preserving contexts that still own engines, blocks, or shared data |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2617](https://github.com/kvcache-ai/Mooncake/pull/2617) | Associate task.request in EFA/Kunpeng submitTransfer |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2500](https://github.com/kvcache-ai/Mooncake/pull/2500) | Don't fail bundle cleanup when per-key remove retry succeeds |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2527](https://github.com/kvcache-ai/Mooncake/pull/2527) | The Python HTTP metadata server 400-rejected every duplicate rpc_meta key, so a node re-publishing its own unchanged metadata on reconnect failed; republish is now an idempotent no-op, matching the C++ server |
@@ -474,6 +475,47 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 
 </details>
 <details>
+<summary>All 34 merged deer-flow PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7334](https://github.com/bytedance/deer-flow/pull/7334) | Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6208](https://github.com/bytedance/deer-flow/pull/6208) | MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5148](https://github.com/bytedance/deer-flow/pull/5148) | Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9335](https://github.com/bytedance/deer-flow/pull/9335) | Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9473](https://github.com/bytedance/deer-flow/pull/9473) | Keep Codex Responses refusals visible: a refusal carries `finish_reason=refusal` and a non-empty `additional_kwargs.refusal`, but the stream path treated it as an empty answer and retried. `CodexRefusalDetector` now surfaces the refusal text as the final answer while keeping it out of the audit event, and the config example still includes it in explicit detector lists. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7667](https://github.com/bytedance/deer-flow/pull/7667) | Keep the run alive when a custom summary prompt cannot render. Automatic compaction preserves history and the prior summary; manual compaction still reports the failure. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3800](https://github.com/bytedance/deer-flow/pull/3800) | Keep `create_thread` idempotent when a concurrent insert loses the race, so a chat cannot end up with duplicate threads. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6621](https://github.com/bytedance/deer-flow/pull/6621) | Embedded uploads snapshotted a convertible source into a private temp dir so the saved upload and its Markdown companion always convert the same version: a save landing between the two reads used to leave the pair silently skewed on a success response |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4429](https://github.com/bytedance/deer-flow/pull/4429) | Fork-restored checkpoints deliver the sandbox channel still wrapped in langgraph `Overwrite`; unified one unwrap helper across the sync/async init paths and the sibling readers |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6533](https://github.com/bytedance/deer-flow/pull/6533) | Skip upload entries that vanish mid-scan: a concurrent delete or the staging sweep reclaiming a stale `.part` turned into a `FileNotFoundError` that 500'd the whole listing; entries that disappear between the scandir sweep and their stat are now skipped (ENOENT/ENOTDIR/ELOOP only) |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9608](https://github.com/bytedance/deer-flow/pull/9608) | Move the generic knowledge tool's config-file fallback through `asyncio.to_thread`, keeping blocking stats and hashes off the Gateway event loop while preserving explicit snapshots and provider behavior |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6158](https://github.com/bytedance/deer-flow/pull/6158) | Make localhost the single loopback origin across all three nginx configs: a session created at localhost:2026 was invisible at 127.0.0.1:2026 (cookies are host-scoped), stranding new admins on /login |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3778](https://github.com/bytedance/deer-flow/pull/3778) | Synchronize skill storage singleton lifecycle |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3797](https://github.com/bytedance/deer-flow/pull/3797) | Synchronize the MCP session-pool singleton lifecycle so concurrent first-use cannot create duplicate pools |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3799](https://github.com/bytedance/deer-flow/pull/3799) | Serialize per-chat thread creation so concurrent messages stop spawning duplicate threads for one chat. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4839](https://github.com/bytedance/deer-flow/pull/4839) | Sanitize MCP-sourced tool results through the same trust pipeline as other external content: a hostile tool server can no longer smuggle instructions into the model's context |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6417](https://github.com/bytedance/deer-flow/pull/6417) | Retrying one failed item in a paused durable subagent batch used to flip the whole batch back to queued, so the scheduler claimed the untouched siblings too; now the item resets to pending and the batch stays paused until an explicit resume |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4216](https://github.com/bytedance/deer-flow/pull/4216) | `get_memory_config()` only refreshed as a side effect of `get_app_config()`, so readers like the agent factory saw a stale `memory.mode` after a config.yaml edit; resolve through `get_app_config()` with a FileNotFoundError fallback |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6848](https://github.com/bytedance/deer-flow/pull/6848) | E2B and BoxLite reported a timed-out sandbox bash command as a bare `Error:` with no exit marker (BoxLite's bridge timeout stringified to an empty message), breaking the truncation and acceptance tooling that parses `Exit Code: 124`; both adapters now catch the timeout ahead of the generic handler and append the marker, same as local/Tenki |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4157](https://github.com/bytedance/deer-flow/pull/4157) | A subagent's `description` is agent-editable (setup_agent / update_agent) yet was rendered raw into the `<subagent_system>` block, so a crafted first line could break out and forge framework tags. Escaped it, matching the `<soul>` fix. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4137](https://github.com/bytedance/deer-flow/pull/4137) | HTML-escape `SOUL.md` before it enters the `<soul>` system-prompt block so an agent-editable personality cannot forge framework tags and break out of its trust zone |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4253](https://github.com/bytedance/deer-flow/pull/4253) | A tool result containing a literal `</tool_response>` could close the MindIE framing early and inject trailing text; escaped the tool-response content, matching the tool-call name/arg escaping already in the same function. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9647](https://github.com/bytedance/deer-flow/pull/9647) | Capture remote media and document URLs in the persistent artifact registry by expanding the path suffix pattern to modern image, audio, video, document, and macro-enabled Office files |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4381](https://github.com/bytedance/deer-flow/pull/4381) | Unwrap Overwrite-wrapped sandbox state in after_agent so hook consumers read the real state instead of the wrapper |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3631](https://github.com/bytedance/deer-flow/pull/3631) | Strip base64 image data from streamed values events |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9607](https://github.com/bytedance/deer-flow/pull/9607) | Admit catalog short IDs for prewarm via `supports_prewarm`: registered providers use descriptor capabilities instead of a suffix opt-in, while unregistered custom providers keep the legacy class-name opt-in; `aio` and `vefaas` short IDs are no longer skipped silently |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3674](https://github.com/bytedance/deer-flow/pull/3674) | Let UI runtime channel config win over config.yaml |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4130](https://github.com/bytedance/deer-flow/pull/4130) | Recognize remaining requests/httpx HTTP methods as network sinks |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9466](https://github.com/bytedance/deer-flow/pull/9466) | Recheck SQLite batch capacity inside the lease UPDATE with a running-count scalar subquery, so a competing claimer cannot lease another item past `max_running_items`; cover the interleaved claim with a regression. |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9643](https://github.com/bytedance/deer-flow/pull/9643) | Register remote `.ppt` and `.pptx` download URLs returned in tool results as persistent file artifacts, preserving query strings and fragments while rejecting file-like prefixes inside longer paths |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6770](https://github.com/bytedance/deer-flow/pull/6770) | Honor a custom `skills.container_path` in user-scoped skill storage: the factory now seeds the resolved configured root while an explicit caller override still wins, so custom, legacy, and integration skills register and activate at paths that actually exist in the sandbox |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3719](https://github.com/bytedance/deer-flow/pull/3719) | Skip whitespace-only facts in `_apply_updates` so blank memory entries do not accumulate |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3709](https://github.com/bytedance/deer-flow/pull/3709) | Fix positional fallback consuming unrelated todo when same-content list is exhausted |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5476](https://github.com/bytedance/deer-flow/pull/5476) | Trim restated rationale out of the subagent acceptance guidance (~1 KB), keeping every contract token, so the agent-guidance budget carries more room for real rules |
+
+</details>
+<details>
 <summary>All 44 merged AstrBot PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -524,93 +566,6 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10393](https://github.com/AstrBotDevs/AstrBot/pull/10393) | Replace the retired gemini-embedding-exp-03-07 default with gemini-embedding-001, so a fresh deployment that enables the Gemini embedding provider stops 404ing out of the box |
 </details>
 <details>
-<summary>All 33 merged deer-flow PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7334](https://github.com/bytedance/deer-flow/pull/7334) | Bind the prompt-cache anchor to server-owned durable context so later replays and summaries keep a stable prefix after the authority contract is established, without changing checkpoint bytes or message identities; summary-owned task-note headings also keep their prose. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6208](https://github.com/bytedance/deer-flow/pull/6208) | MindIE structured tool results were dropped between the tool and the model turn; they are now preserved and counted against the token budget so long structured payloads cannot blow the context silently |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5148](https://github.com/bytedance/deer-flow/pull/5148) | Cap WeCom outbound content at the 20480-byte protocol limit: proactive pushes split into ordered chunks with a refcounted per-chat send lock, so long pushes stop being rejected and concurrent sends stop interleaving |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9335](https://github.com/bytedance/deer-flow/pull/9335) | Re-read changed text between the final workspace snapshots so late edits keep a real diff instead of an empty modified event; retry only eligible paths and preserve binary/sensitive exclusions and cancellation |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9473](https://github.com/bytedance/deer-flow/pull/9473) | Keep Codex Responses refusals visible: a refusal carries `finish_reason=refusal` and a non-empty `additional_kwargs.refusal`, but the stream path treated it as an empty answer and retried. `CodexRefusalDetector` now surfaces the refusal text as the final answer while keeping it out of the audit event, and the config example still includes it in explicit detector lists. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7667](https://github.com/bytedance/deer-flow/pull/7667) | Keep the run alive when a custom summary prompt cannot render. Automatic compaction preserves history and the prior summary; manual compaction still reports the failure. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3800](https://github.com/bytedance/deer-flow/pull/3800) | Keep `create_thread` idempotent when a concurrent insert loses the race, so a chat cannot end up with duplicate threads. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6621](https://github.com/bytedance/deer-flow/pull/6621) | Embedded uploads snapshotted a convertible source into a private temp dir so the saved upload and its Markdown companion always convert the same version: a save landing between the two reads used to leave the pair silently skewed on a success response |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4429](https://github.com/bytedance/deer-flow/pull/4429) | Fork-restored checkpoints deliver the sandbox channel still wrapped in langgraph `Overwrite`; unified one unwrap helper across the sync/async init paths and the sibling readers |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6533](https://github.com/bytedance/deer-flow/pull/6533) | Skip upload entries that vanish mid-scan: a concurrent delete or the staging sweep reclaiming a stale `.part` turned into a `FileNotFoundError` that 500'd the whole listing; entries that disappear between the scandir sweep and their stat are now skipped (ENOENT/ENOTDIR/ELOOP only) |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9608](https://github.com/bytedance/deer-flow/pull/9608) | Move the generic knowledge tool's config-file fallback through `asyncio.to_thread`, keeping blocking stats and hashes off the Gateway event loop while preserving explicit snapshots and provider behavior |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6158](https://github.com/bytedance/deer-flow/pull/6158) | Make localhost the single loopback origin across all three nginx configs: a session created at localhost:2026 was invisible at 127.0.0.1:2026 (cookies are host-scoped), stranding new admins on /login |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3778](https://github.com/bytedance/deer-flow/pull/3778) | Synchronize skill storage singleton lifecycle |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3797](https://github.com/bytedance/deer-flow/pull/3797) | Synchronize the MCP session-pool singleton lifecycle so concurrent first-use cannot create duplicate pools |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3799](https://github.com/bytedance/deer-flow/pull/3799) | Serialize per-chat thread creation so concurrent messages stop spawning duplicate threads for one chat. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4839](https://github.com/bytedance/deer-flow/pull/4839) | Sanitize MCP-sourced tool results through the same trust pipeline as other external content: a hostile tool server can no longer smuggle instructions into the model's context |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6417](https://github.com/bytedance/deer-flow/pull/6417) | Retrying one failed item in a paused durable subagent batch used to flip the whole batch back to queued, so the scheduler claimed the untouched siblings too; now the item resets to pending and the batch stays paused until an explicit resume |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4216](https://github.com/bytedance/deer-flow/pull/4216) | `get_memory_config()` only refreshed as a side effect of `get_app_config()`, so readers like the agent factory saw a stale `memory.mode` after a config.yaml edit; resolve through `get_app_config()` with a FileNotFoundError fallback |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6848](https://github.com/bytedance/deer-flow/pull/6848) | E2B and BoxLite reported a timed-out sandbox bash command as a bare `Error:` with no exit marker (BoxLite's bridge timeout stringified to an empty message), breaking the truncation and acceptance tooling that parses `Exit Code: 124`; both adapters now catch the timeout ahead of the generic handler and append the marker, same as local/Tenki |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4157](https://github.com/bytedance/deer-flow/pull/4157) | A subagent's `description` is agent-editable (setup_agent / update_agent) yet was rendered raw into the `<subagent_system>` block, so a crafted first line could break out and forge framework tags. Escaped it, matching the `<soul>` fix. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4137](https://github.com/bytedance/deer-flow/pull/4137) | HTML-escape `SOUL.md` before it enters the `<soul>` system-prompt block so an agent-editable personality cannot forge framework tags and break out of its trust zone |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4253](https://github.com/bytedance/deer-flow/pull/4253) | A tool result containing a literal `</tool_response>` could close the MindIE framing early and inject trailing text; escaped the tool-response content, matching the tool-call name/arg escaping already in the same function. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4381](https://github.com/bytedance/deer-flow/pull/4381) | Unwrap Overwrite-wrapped sandbox state in after_agent so hook consumers read the real state instead of the wrapper |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3631](https://github.com/bytedance/deer-flow/pull/3631) | Strip base64 image data from streamed values events |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9607](https://github.com/bytedance/deer-flow/pull/9607) | Admit catalog short IDs for prewarm via `supports_prewarm`: registered providers use descriptor capabilities instead of a suffix opt-in, while unregistered custom providers keep the legacy class-name opt-in; `aio` and `vefaas` short IDs are no longer skipped silently |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3674](https://github.com/bytedance/deer-flow/pull/3674) | Let UI runtime channel config win over config.yaml |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4130](https://github.com/bytedance/deer-flow/pull/4130) | Recognize remaining requests/httpx HTTP methods as network sinks |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9466](https://github.com/bytedance/deer-flow/pull/9466) | Recheck SQLite batch capacity inside the lease UPDATE with a running-count scalar subquery, so a competing claimer cannot lease another item past `max_running_items`; cover the interleaved claim with a regression. |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9643](https://github.com/bytedance/deer-flow/pull/9643) | Register remote `.ppt` and `.pptx` download URLs returned in tool results as persistent file artifacts, preserving query strings and fragments while rejecting file-like prefixes inside longer paths |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6770](https://github.com/bytedance/deer-flow/pull/6770) | Honor a custom `skills.container_path` in user-scoped skill storage: the factory now seeds the resolved configured root while an explicit caller override still wins, so custom, legacy, and integration skills register and activate at paths that actually exist in the sandbox |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3719](https://github.com/bytedance/deer-flow/pull/3719) | Skip whitespace-only facts in `_apply_updates` so blank memory entries do not accumulate |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3709](https://github.com/bytedance/deer-flow/pull/3709) | Fix positional fallback consuming unrelated todo when same-content list is exhausted |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5476](https://github.com/bytedance/deer-flow/pull/5476) | Trim restated rationale out of the subagent acceptance guidance (~1 KB), keeping every contract token, so the agent-guidance budget carries more room for real rules |
-
-</details>
-<details>
-<summary>All 16 landed PyTorch PRs</summary>
-
-Landed through pytorchmergebot; GitHub displays these PRs as Closed.
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#196943](https://github.com/pytorch/pytorch/pull/196943) | Accept equivalent negative dimensions in the cat/split-with-sizes patterns |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188031](https://github.com/pytorch/pytorch/pull/188031) | Fix 64-bit indexing in spatial softmax backward |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#176100](https://github.com/pytorch/pytorch/pull/176100) | Fix user-defined Triton kernel name mangling in Inductor codegen |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188022](https://github.com/pytorch/pytorch/pull/188022) | Guard the CuTeDSL topk override against a non-current CUDA device |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#192025](https://github.com/pytorch/pytorch/pull/192025) | Keep padded tail divisors nonzero in vectorized integer remainder |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#191324](https://github.com/pytorch/pytorch/pull/191324) | Preserve input dtype in the CPU `bmm` multiply-and-sum decomposition |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187720](https://github.com/pytorch/pytorch/pull/187720) | Stop stale-issue year cutoffs from clamping every month's day to 28 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#201631](https://github.com/pytorch/pytorch/pull/201631) | Raise on mixed-dtype linalg.cross on MPS instead of silently reinterpreting the second operand under the output dtype |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188229](https://github.com/pytorch/pytorch/pull/188229) | Fix 64-bit indexing in the `avg_pool3d` backward atomic kernel |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#194031](https://github.com/pytorch/pytorch/pull/194031) | Fix `native_batch_norm` crashes in eval mode without running statistics |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#186779](https://github.com/pytorch/pytorch/pull/186779) | Report unsupported batch-normalization third derivatives explicitly |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187731](https://github.com/pytorch/pytorch/pull/187731) | Fix step-index zero padding in `extract_scripts` |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187860](https://github.com/pytorch/pytorch/pull/187860) | Fix the DDE in `meta__transformer_encoder_layer_fwd` |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187643](https://github.com/pytorch/pytorch/pull/187643) | Handle non-leap February in stale-issue date parsing |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188027](https://github.com/pytorch/pytorch/pull/188027) | Initialize Laguerre and Legendre polynomial return values instead of returning uninitialized data |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187262](https://github.com/pytorch/pytorch/pull/187262) | Remove the setuptools upper bound |
-
-</details>
-<details>
-<summary>All 15 merged OpenClaw PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#119127](https://github.com/openclaw/openclaw/pull/119127) | Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review) |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#166720](https://github.com/openclaw/openclaw/pull/166720) | Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#171388](https://github.com/openclaw/openclaw/pull/171388) | doctor falsely rejected imported legacy sessions with media: the SQLite transcript writer already canonicalizes legacy `MediaPath`/`MediaType` fields into `__openclaw.media`, but verification staged the raw legacy JSON; the verifier now runs the same canonicalizer before the exact-match comparison, so equivalent media pass while genuine differences still conflict |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#191669](https://github.com/openclaw/openclaw/pull/191669) | Separate the session observer's preparation timeout from model call timeouts so a fallback can run after the primary times out. |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#203804](https://github.com/openclaw/openclaw/pull/203804) | Keep model identity in warm session reads: use one artifact predicate at all three navigation-cache sites so automation results and delivery mirrors no longer displace the inference model, while cold reads of the same transcript stay identical |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#106603](https://github.com/openclaw/openclaw/pull/106603) | Use the canonical `shortenHomePath` in the sandbox-root escape error so the reported path matches the rest of the UI. |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96456](https://github.com/openclaw/openclaw/pull/96456) | Clip progress text on code-point boundaries to avoid lone surrogates |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96562](https://github.com/openclaw/openclaw/pull/96562) | Keep sibling dirs that share the home prefix unshortened in tool path display |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | Propagate memory directory creation failures instead of continuing after a failed `ensureDir` |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#230094](https://github.com/openclaw/openclaw/pull/230094) | Count short Han, Hiragana and Katakana query words wherever they occur during any-word fallback, and load short-word matches alongside indexed matches before ranking, so a note holding more of the query is not crowded out by a frequent longer word |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` stopped failing output-schema validation for jobs carrying a schedule-error count (owner-verified on a real Gateway against main) |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#232504](https://github.com/openclaw/openclaw/pull/232504) | Purge the current account's saved chat snapshots when forgetting a saved device sign-in, so transcripts do not remain readable in a shared browser profile while other accounts on the same Gateway keep their records |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | Log auth profile resolution failures instead of swallowing silently |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | Share the existing `runsOnBun` helper between update and Git preparation instead of repeating the active-runtime check, so the two paths cannot drift from preflight on Bun detection |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#209969](https://github.com/openclaw/openclaw/pull/209969) | Distinguish SQLite reclamation paths: only Doctor in update mode converts databases to `auto_vacuum=INCREMENTAL`; updates started by 2026.12.1 or later only migrate state at Gateway startup, so the maintenance page no longer implies every update shrinks the file |
-
-</details>
-<details>
 <summary>All 40 merged Microsoft Agent Framework PRs</summary>
 
 
@@ -656,6 +611,53 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#7130](https://github.com/microsoft/agent-framework/pull/7130) | Python: extract keywords from non-English text for topic selection, so CJK and other non-latin queries stop coming back empty |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#7124](https://github.com/microsoft/agent-framework/pull/7124) | Python: compaction token counting serialized messages with `ensure_ascii=True`, so the tokenizer counted `\uXXXX` escapes instead of real characters (~1.6x inflation on CJK); serialize the real text |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#6037](https://github.com/microsoft/agent-framework/pull/6037) | Keep Foundry citation `get_url` metadata through response conversion so source links survive in chat responses |
+
+</details>
+<details>
+<summary>All 15 merged OpenClaw PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#119127](https://github.com/openclaw/openclaw/pull/119127) | Keep the mtime media sweep out of the managed-outgoing tree and fail closed when the session store is unreadable, so global GC can never delete live user originals (co-built with the project owner after his P0 review) |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#166720](https://github.com/openclaw/openclaw/pull/166720) | Preserve completed tool history as plain text when settled-turn finalization disables tools, so Bedrock no longer rejects the summary request for carrying toolUse/toolResult blocks without toolConfig |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#171388](https://github.com/openclaw/openclaw/pull/171388) | doctor falsely rejected imported legacy sessions with media: the SQLite transcript writer already canonicalizes legacy `MediaPath`/`MediaType` fields into `__openclaw.media`, but verification staged the raw legacy JSON; the verifier now runs the same canonicalizer before the exact-match comparison, so equivalent media pass while genuine differences still conflict |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#191669](https://github.com/openclaw/openclaw/pull/191669) | Separate the session observer's preparation timeout from model call timeouts so a fallback can run after the primary times out. |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#203804](https://github.com/openclaw/openclaw/pull/203804) | Keep model identity in warm session reads: use one artifact predicate at all three navigation-cache sites so automation results and delivery mirrors no longer displace the inference model, while cold reads of the same transcript stay identical |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#106603](https://github.com/openclaw/openclaw/pull/106603) | Use the canonical `shortenHomePath` in the sandbox-root escape error so the reported path matches the rest of the UI. |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96456](https://github.com/openclaw/openclaw/pull/96456) | Clip progress text on code-point boundaries to avoid lone surrogates |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96562](https://github.com/openclaw/openclaw/pull/96562) | Keep sibling dirs that share the home prefix unshortened in tool path display |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | Propagate memory directory creation failures instead of continuing after a failed `ensureDir` |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#230094](https://github.com/openclaw/openclaw/pull/230094) | Count short Han, Hiragana and Katakana query words wherever they occur during any-word fallback, and load short-word matches alongside indexed matches before ranking, so a note holding more of the query is not crowded out by a frequent longer word |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` stopped failing output-schema validation for jobs carrying a schedule-error count (owner-verified on a real Gateway against main) |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#232504](https://github.com/openclaw/openclaw/pull/232504) | Purge the current account's saved chat snapshots when forgetting a saved device sign-in, so transcripts do not remain readable in a shared browser profile while other accounts on the same Gateway keep their records |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | Log auth profile resolution failures instead of swallowing silently |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | Share the existing `runsOnBun` helper between update and Git preparation instead of repeating the active-runtime check, so the two paths cannot drift from preflight on Bun detection |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#209969](https://github.com/openclaw/openclaw/pull/209969) | Distinguish SQLite reclamation paths: only Doctor in update mode converts databases to `auto_vacuum=INCREMENTAL`; updates started by 2026.12.1 or later only migrate state at Gateway startup, so the maintenance page no longer implies every update shrinks the file |
+
+</details>
+<details>
+<summary>All 16 landed PyTorch PRs</summary>
+
+Landed through pytorchmergebot; GitHub displays these PRs as Closed.
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#196943](https://github.com/pytorch/pytorch/pull/196943) | Accept equivalent negative dimensions in the cat/split-with-sizes patterns |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188031](https://github.com/pytorch/pytorch/pull/188031) | Fix 64-bit indexing in spatial softmax backward |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#176100](https://github.com/pytorch/pytorch/pull/176100) | Fix user-defined Triton kernel name mangling in Inductor codegen |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188022](https://github.com/pytorch/pytorch/pull/188022) | Guard the CuTeDSL topk override against a non-current CUDA device |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#192025](https://github.com/pytorch/pytorch/pull/192025) | Keep padded tail divisors nonzero in vectorized integer remainder |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#191324](https://github.com/pytorch/pytorch/pull/191324) | Preserve input dtype in the CPU `bmm` multiply-and-sum decomposition |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187720](https://github.com/pytorch/pytorch/pull/187720) | Stop stale-issue year cutoffs from clamping every month's day to 28 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#201631](https://github.com/pytorch/pytorch/pull/201631) | Raise on mixed-dtype linalg.cross on MPS instead of silently reinterpreting the second operand under the output dtype |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188229](https://github.com/pytorch/pytorch/pull/188229) | Fix 64-bit indexing in the `avg_pool3d` backward atomic kernel |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#194031](https://github.com/pytorch/pytorch/pull/194031) | Fix `native_batch_norm` crashes in eval mode without running statistics |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#186779](https://github.com/pytorch/pytorch/pull/186779) | Report unsupported batch-normalization third derivatives explicitly |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187731](https://github.com/pytorch/pytorch/pull/187731) | Fix step-index zero padding in `extract_scripts` |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187860](https://github.com/pytorch/pytorch/pull/187860) | Fix the DDE in `meta__transformer_encoder_layer_fwd` |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187643](https://github.com/pytorch/pytorch/pull/187643) | Handle non-leap February in stale-issue date parsing |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188027](https://github.com/pytorch/pytorch/pull/188027) | Initialize Laguerre and Legendre polynomial return values instead of returning uninitialized data |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187262](https://github.com/pytorch/pytorch/pull/187262) | Remove the setuptools upper bound |
 
 </details>
 <details>
@@ -753,17 +755,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 4 merged SGLang PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#21472](https://github.com/sgl-project/sglang/pull/21472) | Fix PicklingError with --backend diffusers on non-T2I models |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#43544](https://github.com/sgl-project/sglang/pull/43544) | Match the first buffered tool call in DeepSeek V3/V3.1 streaming, so two complete calls in one chunk are emitted in order instead of dropping the first or merging their names |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#41872](https://github.com/sgl-project/sglang/pull/41872) | Stop latching `batch_is_full` when the running batch is empty and nothing can be scheduled, so a momentarily dry memory pool no longer wedges every later prefill on an idle engine |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#20739](https://github.com/sgl-project/sglang/pull/20739) | Fix hybrid_linear_attn_backend crash when used with ngram speculative decoding |
-
-</details>
-<details>
 <summary>All 1 merged OpenHands PR</summary>
 
 | Project | PR | What I Fixed |
@@ -777,6 +768,72 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | Reject partial media truncation in server ingestion instead of letting a cut-off image or audio segment reach the model as if it were whole |
+
+</details>
+<details>
+<summary>All 15 merged AgentScope PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | Copy the normalized tool input from RequireExternalExecutionEvent into the replayed tool call when rebuilding messages, so rebuilt messages match the validated JSON sent for external execution instead of the raw streamed input |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | Reject non-completed OpenAI Responses before output parsing: preserve length and content-filter handling, and let cancelled responses enter the existing fallback instead of producing a partial success. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | Add workspace roots to the permission context, so a chat run authorizes files against the workspace the agent can actually see. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | Pull skills from every active tool group, so prompt instructions and the Skill viewer match the enabled tools. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | Refresh Redis message-list TTL on append and streaming replace, so the configured storage TTL actually bounds chat history. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | Handle Gemini function calls without an id |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | Add a cwd option to the built-in Bash tool so shell commands can run in the intended workspace directory |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | Forward explicitly configured Qwen `thinking_enable` into OpenAI-compatible `extra_body` without polluting normal OpenAI requests |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | Keep a caller-provided Redis session id on create, so later get/update/list hit the same session instead of a fresh UUID. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | Keep literal example annotations when flattening tool schemas, including nested keys that look like JSON Schema references. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Hide Bash tool subprocess windows on Windows with `CREATE_NO_WINDOW`, while leaving non-Windows process creation unchanged |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | Reset each TeamPipeline member's context and summary before yielding the leader's completed reply, so a client stopping at ReplyEndEvent cannot leave previous history for the next assignment. |
+
+</details>
+<details>
+<summary>All 4 merged SGLang PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#21472](https://github.com/sgl-project/sglang/pull/21472) | Fix PicklingError with --backend diffusers on non-T2I models |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#43544](https://github.com/sgl-project/sglang/pull/43544) | Match the first buffered tool call in DeepSeek V3/V3.1 streaming, so two complete calls in one chunk are emitted in order instead of dropping the first or merging their names |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#41872](https://github.com/sgl-project/sglang/pull/41872) | Stop latching `batch_is_full` when the running batch is empty and nothing can be scheduled, so a momentarily dry memory pool no longer wedges every later prefill on an idle engine |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#20739](https://github.com/sgl-project/sglang/pull/20739) | Fix hybrid_linear_attn_backend crash when used with ngram speculative decoding |
+
+</details>
+<details>
+<summary>All 3 merged Firecrawl PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | Reject self-hosted scrape interact actions with a clear error instead of failing opaquely |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | Keep the auth chunk in the self-host bypass path so authenticated self-hosted scrapes don't get dropped. |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Handle the async v1 batch-scrape response returned as a dict in the Python SDK |
+
+</details>
+<details>
+<summary>All 8 merged Triton PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11842](https://github.com/triton-lang/triton/pull/11842) | Skip the thread-locality rewrite when the accumulator is read in-loop, so the layout contract stops breaking on that path |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10689](https://github.com/triton-lang/triton/pull/10689) | Keep at least one config when a fractional top_k rounds to zero |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#9613](https://github.com/triton-lang/triton/pull/9613) | Fix AxisInfo correctness: signed constants, unknown shift divisibility, and shift UB guards |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#12341](https://github.com/triton-lang/triton/pull/12341) | Reject Gluon async copies between mismatched element types at the ODS verifier level, instead of miscompiling them downstream |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10883](https://github.com/triton-lang/triton/pull/10883) | Promote fp8 operands before division and modulo instead of evaluating them in fp8 precision (BC breaking) |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10687](https://github.com/triton-lang/triton/pull/10687) | `is_power_of_two(0)` was returning True. |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11756](https://github.com/triton-lang/triton/pull/11756) | Mark the recursion path in CallGraph::doWalk's visited set so a cyclic call graph reports the cycle instead of recursing until the stack gives out |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10930](https://github.com/triton-lang/triton/pull/10930) | Spell out the constexpr floor-division semantics in the docs, so users stop reverse-engineering rounding behavior from the compiler |
+
+</details>
+<details>
+<summary>All 1 merged DeepSpeed PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | [#8049](https://github.com/deepspeedai/DeepSpeed/pull/8049) | Eigenvalue monitor values were computed but never logged; wired them through so they actually land in the record. |
 
 </details>
 <details>
@@ -817,67 +874,17 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 8 merged Triton PRs</summary>
+<summary>All 7 merged KTransformers PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11842](https://github.com/triton-lang/triton/pull/11842) | Skip the thread-locality rewrite when the accumulator is read in-loop, so the layout contract stops breaking on that path |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10689](https://github.com/triton-lang/triton/pull/10689) | Keep at least one config when a fractional top_k rounds to zero |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#9613](https://github.com/triton-lang/triton/pull/9613) | Fix AxisInfo correctness: signed constants, unknown shift divisibility, and shift UB guards |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#12341](https://github.com/triton-lang/triton/pull/12341) | Reject Gluon async copies between mismatched element types at the ODS verifier level, instead of miscompiling them downstream |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10883](https://github.com/triton-lang/triton/pull/10883) | Promote fp8 operands before division and modulo instead of evaluating them in fp8 precision (BC breaking) |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10687](https://github.com/triton-lang/triton/pull/10687) | `is_power_of_two(0)` was returning True. |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11756](https://github.com/triton-lang/triton/pull/11756) | Mark the recursion path in CallGraph::doWalk's visited set so a cyclic call graph reports the cycle instead of recursing until the stack gives out |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10930](https://github.com/triton-lang/triton/pull/10930) | Spell out the constexpr floor-division semantics in the docs, so users stop reverse-engineering rounding behavior from the compiler |
-
-</details>
-<details>
-<summary>All 15 merged AgentScope PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | Copy the normalized tool input from RequireExternalExecutionEvent into the replayed tool call when rebuilding messages, so rebuilt messages match the validated JSON sent for external execution instead of the raw streamed input |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | Reject non-completed OpenAI Responses before output parsing: preserve length and content-filter handling, and let cancelled responses enter the existing fallback instead of producing a partial success. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | Add workspace roots to the permission context, so a chat run authorizes files against the workspace the agent can actually see. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | Pull skills from every active tool group, so prompt instructions and the Skill viewer match the enabled tools. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | Refresh Redis message-list TTL on append and streaming replace, so the configured storage TTL actually bounds chat history. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | Handle Gemini function calls without an id |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | Add a cwd option to the built-in Bash tool so shell commands can run in the intended workspace directory |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | Forward explicitly configured Qwen `thinking_enable` into OpenAI-compatible `extra_body` without polluting normal OpenAI requests |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | Keep a caller-provided Redis session id on create, so later get/update/list hit the same session instead of a fresh UUID. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | Keep literal example annotations when flattening tool schemas, including nested keys that look like JSON Schema references. |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Hide Bash tool subprocess windows on Windows with `CREATE_NO_WINDOW`, while leaving non-Windows process creation unchanged |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | Reset each TeamPipeline member's context and summary before yielding the leader's completed reply, so a client stopping at ReplyEndEvent cannot leave previous history for the next assignment. |
-
-</details>
-<details>
-<summary>All 3 merged Firecrawl PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | Reject self-hosted scrape interact actions with a clear error instead of failing opaquely |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | Keep the auth chunk in the self-host bypass path so authenticated self-hosted scrapes don't get dropped. |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Handle the async v1 batch-scrape response returned as a dict in the Python SDK |
-
-</details>
-<details>
-<summary>All 1 merged LiteLLM PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | Fix `LITELLM_LOG=INFO` missing `verbose_logger`: proxy INFO logs now include all verbose logger sources |
-
-</details>
-<details>
-<summary>All 1 merged DeepSpeed PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | [#8049](https://github.com/deepspeedai/DeepSpeed/pull/8049) | Eigenvalue monitor values were computed but never logged; wired them through so they actually land in the record. |
-
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
 </details>
 <details>
 <summary>All 11 merged cherry-studio PRs</summary>
@@ -898,19 +905,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 7 merged KTransformers PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | Keep standalone `kt-kernel` from installing SGLang runtime files; move coordinated runtime payloads to `sglang-kt` and validate installed ownership across package roots and wheel `.data` schemes |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | Run registered pytest files through pytest when no standalone entrypoint exists, so test bodies, failures, and empty collection are handled correctly. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | Verify standalone serving dependency resolution before release so the two extras selection paths cannot silently select different packages. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
-</details>
-<details>
 <summary>All 1 merged Cline PR</summary>
 
 | Project | PR | What I Fixed |
@@ -919,29 +913,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 6 merged vllm-omni PRs</summary>
+<summary>All 1 merged LiteLLM PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
-
-</details>
-<details>
-<summary>All 6 merged ms-swift PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9816](https://github.com/modelscope/ms-swift/pull/9816) | `swift sample` crashed engine construction when `engine_kwargs` carried `torch_dtype` (the workaround while the flag was ignored); pop it before the splat so the flag always wins |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9642](https://github.com/modelscope/ms-swift/pull/9642) | Empty `rejected_messages` now fail fast in dataset prep instead of crashing DPO mid-training. |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9750](https://github.com/modelscope/ms-swift/pull/9750) | A 0-fps `get_avg_fps()` on broken video metadata made `range(0, len(vr), 0)` raise before any frame was read in MiniCPM-V / mPLUG-Owl3 sampling; guard the sample step |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | Different-format images collided in the temp image cache; folded mode and size into the key. |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` was flattening non-string prefix elements, stripping the structured content out of templated system prompts. |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | Refresh wandb in the CUDA test container setup, unbreaking the repo-wide CI an old baked wandb had poisoned against protobuf 7.x |
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | Fix `LITELLM_LOG=INFO` missing `verbose_logger`: proxy INFO logs now include all verbose logger sources |
 
 </details>
 <details>
@@ -962,6 +938,63 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 3 merged goose PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9584](https://github.com/aaif-goose/goose/pull/9584) | Show resolved skill supporting-file paths instead of unresolved placeholders |
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | Use a blocking OTLP HTTP exporter so telemetry isn't lost when the process exits. |
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | Restore new-chat keyboard shortcut navigation in the desktop app |
+
+</details>
+<details>
+<summary>All 1 merged MCP Servers PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | [#4289](https://github.com/modelcontextprotocol/servers/pull/4289) | Declare zod as a runtime dependency for the servers that import it directly, so strict installs stop hitting ERR_MODULE_NOT_FOUND at startup |
+
+</details>
+<details>
+<summary>All 2 merged GitHub MCP Server PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2514](https://github.com/github/github-mcp-server/pull/2514) | Support team reviewers in PR review requests by resolving team slugs to review subjects instead of dropping them. |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2612](https://github.com/github/github-mcp-server/pull/2612) | Hide write-side UI resources when the MCP server runs read-only, while keeping safe read-only resources registered |
+
+</details>
+<details>
+<summary>All 1 merged OpenAI Agents SDK PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | [#3643](https://github.com/openai/openai-agents-python/pull/3643) | Report the effective Blaxel timeouts instead of the unconfigured defaults |
+
+</details>
+<details>
+<summary>All 2 merged MarkItDown PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2017](https://github.com/microsoft/markitdown/pull/2017) | Preserve underlined runs in DOCX conversion: add the default `u` style-map entry and keep underline markup in the Markdown output |
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2064](https://github.com/microsoft/markitdown/pull/2064) | Tolerate the legacy `showZeroes` sheet-view attribute that openpyxl 3.1+ rejects, so older XLSX files still convert instead of raising TypeError |
+
+</details>
+<details>
+<summary>All 6 merged ms-swift PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9816](https://github.com/modelscope/ms-swift/pull/9816) | `swift sample` crashed engine construction when `engine_kwargs` carried `torch_dtype` (the workaround while the flag was ignored); pop it before the splat so the flag always wins |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9642](https://github.com/modelscope/ms-swift/pull/9642) | Empty `rejected_messages` now fail fast in dataset prep instead of crashing DPO mid-training. |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9750](https://github.com/modelscope/ms-swift/pull/9750) | A 0-fps `get_avg_fps()` on broken video metadata made `range(0, len(vr), 0)` raise before any frame was read in MiniCPM-V / mPLUG-Owl3 sampling; guard the sample step |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | Different-format images collided in the temp image cache; folded mode and size into the key. |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` was flattening non-string prefix elements, stripping the structured content out of templated system prompts. |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | Refresh wandb in the CUDA test container setup, unbreaking the repo-wide CI an old baked wandb had poisoned against protobuf 7.x |
+
+</details>
+<details>
 <summary>All 9 merged LiveKit Agents PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -978,47 +1011,26 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 3 merged goose PRs</summary>
+<summary>All 6 merged vllm-omni PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9584](https://github.com/aaif-goose/goose/pull/9584) | Show resolved skill supporting-file paths instead of unresolved placeholders |
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | Use a blocking OTLP HTTP exporter so telemetry isn't lost when the process exits. |
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | Restore new-chat keyboard shortcut navigation in the desktop app |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
 
 </details>
 <details>
-<summary>All 1 merged OpenAI Agents SDK PR</summary>
+<summary>All 3 merged Mem0 PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | [#3643](https://github.com/openai/openai-agents-python/pull/3643) | Report the effective Blaxel timeouts instead of the unconfigured defaults |
-
-</details>
-<details>
-<summary>All 2 merged GitHub MCP Server PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2514](https://github.com/github/github-mcp-server/pull/2514) | Support team reviewers in PR review requests by resolving team slugs to review subjects instead of dropping them. |
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2612](https://github.com/github/github-mcp-server/pull/2612) | Hide write-side UI resources when the MCP server runs read-only, while keeping safe read-only resources registered |
-
-</details>
-<details>
-<summary>All 2 merged FlashInfer PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2756](https://github.com/flashinfer-ai/flashinfer/pull/2756) | Fix autotuner crash when input tensor is `None`: proper None-checking for optional inputs (fixes #2749) |
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2772](https://github.com/flashinfer-ai/flashinfer/pull/2772) | Fix compilation error: add missing `<optional>` header for `std::optional` usage in CUTLASS headers |
-
-</details>
-<details>
-<summary>All 1 merged MCP Servers PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | [#4289](https://github.com/modelcontextprotocol/servers/pull/4289) | Declare zod as a runtime dependency for the servers that import it directly, so strict installs stop hitting ERR_MODULE_NOT_FOUND at startup |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | Use valid S3 Vectors entity index names so agent memory writes no longer hit AWS index-name validation failures |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | Skip OpenClaw runtime setup during CLI metadata registration, so plugin discovery stops double-registering runtime side effects. |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | Expose Qdrant's `https` option so a self-hosted HTTP cluster can use API-key auth without being forced into TLS client mode. |
 
 </details>
 <details>
@@ -1039,11 +1051,120 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 8 merged MCP Toolbox PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | Enforce `allowedDatasets` in the BigQuery search-catalog tool, so catalog metadata for datasets outside the allowlist is no longer returned |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | Validate the Looker explore_references shape instead of panicking on malformed input |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler rendered a 500 when the writer was no http.Flusher but fell through, leaving a nil flusher that panicked on the first Flush; return right after the error render |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | Report the offending value in array/map parameter type errors |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | Return an error instead of panicking when a parameter type field is not a string |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Return an empty slice instead of nil from Cassandra RunSQL and Neo4j RunQuery, so an empty result serializes as `[]` instead of `null` |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | Keep BigQuery's own error classification in execute_sql, so a 403 from an impersonated service account surfaces as a client error instead of a generic 500 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | Document execute_sql least-privilege setup |
+
+</details>
+<details>
+<summary>All 1 merged DSPy PR</summary>
+
+| Project | PR | What it fixed |
+| --- | --- | --- |
+| [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | [#9864](https://github.com/stanfordnlp/dspy/pull/9864) | Propagate sync streaming errors: exceptions raised inside a synchronous streaming iterator were swallowed instead of surfacing to the caller. |
+
+</details>
+<details>
+<summary>All 1 merged Agno PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Agno](https://github.com/agno-agi/agno) (41.8k★) | [#8131](https://github.com/agno-agi/agno/pull/8131) | Preserve non-sentinel tool argument whitespace while keeping string-to-None/True/False normalization for exact sentinels |
+
+</details>
+<details>
 <summary>All 1 merged milvus PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | [#50858](https://github.com/milvus-io/milvus/pull/50858) | `broadcastTaskManager.Close` shut the broadcast scheduler before the ack scheduler, so an in-flight promote goroutine could still call `AddTask` and hit the panic branch; return the on-shutdown error instead, matching the broadcast_manager.go precedent, with a regression test. |
+
+</details>
+<details>
+<summary>All 3 merged RAGFlow PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15691](https://github.com/infiniflow/ragflow/pull/15691) | Skip empty agent-switch conditions so a blank branch guard can't crash or block valid downstream flows. |
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15601](https://github.com/infiniflow/ragflow/pull/15601) | Fall back when Docling native parsing returns no chunks, so a document still produces usable content instead of an empty parse. |
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15696](https://github.com/infiniflow/ragflow/pull/15696) | Keep the strongest PageRank score for repeated n-hop GraphRAG edges, so path order can't overwrite the ranking. |
+
+</details>
+<details>
+<summary>All 1 merged OpenAI Python SDK PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | [#3401](https://github.com/openai/openai-python/pull/3401) | Bound vector-store file polling so a stuck upload stops spinning the client forever |
+
+</details>
+<details>
+<summary>All 9 merged Strands Agents SDK PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2400](https://github.com/strands-agents/harness-sdk/pull/2400) | Support non-streaming OpenAI chat completions |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2340](https://github.com/strands-agents/harness-sdk/pull/2340) | Keep concurrent tool results in request order, so parallel execution doesn't scramble what the model sees. |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2353](https://github.com/strands-agents/harness-sdk/pull/2353) | Handle Gemini safety-blocked metadata by defaulting missing usage counts and mapping safety stops to guardrail intervention |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2823](https://github.com/strands-agents/harness-sdk/pull/2823) | Avoid UnboundLocalError on empty model stream |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2354](https://github.com/strands-agents/harness-sdk/pull/2354) | Read vLLM `delta.reasoning` chunks in OpenAI-compatible streams so reasoning output survives provider conversion. |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2306](https://github.com/strands-agents/harness-sdk/pull/2306) | Normalize 3gp video format |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | Handle empty Bedrock content blocks |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | Pass structured output request params |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | Map webp images explicitly |
+
+</details>
+<details>
+<summary>All 2 merged LMCache PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | Retain producer-side CUDA IPC events across MP store/retrieve so daemon IPC handles don't dereference collected events. |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | Handle HND GPU KV layouts in MP KV transfer, which previously mishandled that tensor format. |
+
+</details>
+<details>
+<summary>All 9 merged AgentENV PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | Release a drained leader lease during graceful handoff, but leave it to expire on forced stop so in-flight RPC handlers cannot observe an early lease transfer. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | Replay stdin buffered after compose-go resolves the effective Compose file paths, so a `-` entry selected through `COMPOSE_FILE` reaches the unresolved project loader instead of being dropped |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | Classify shared template, volume, and image catalog requests as sandbox-agnostic, so gateway scheduling does not pin them to one sandbox's capacity. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | Stop queued node-snapshot pulls when election recovery is cancelled, without publishing late observations or interrupting callbacks already ingesting. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | Keep the node failure that cancels a strict cluster list ahead of sibling cancellation errors, preserving actionable 4xx responses instead of replacing them with a generic 502. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | Reject zero or negative gateway request timeouts during configuration validation instead of cancelling ordinary requests immediately. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | Filter v2 sandboxes and count X-Total-Running by the public state each sandbox reports, including transitional running and paused states. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | Run tests for shared control plane packages in the Go service CI target, including configuration regression coverage. |
+
+</details>
+<details>
+<summary>All 2 merged FlashInfer PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2756](https://github.com/flashinfer-ai/flashinfer/pull/2756) | Fix autotuner crash when input tensor is `None`: proper None-checking for optional inputs (fixes #2749) |
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2772](https://github.com/flashinfer-ai/flashinfer/pull/2772) | Fix compilation error: add missing `<optional>` header for `std::optional` usage in CUTLASS headers |
+
+</details>
+<details>
+<summary>All 3 merged Pydantic AI PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5474](https://github.com/pydantic/pydantic-ai/pull/5474) | Accept `providerExecuted` and `title` on Vercel AI dynamic-tool parts, so strict validation keeps the provider metadata. |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5694](https://github.com/pydantic/pydantic-ai/pull/5694) | Fix `MCPToolset(http_client=...)` with FastMCP by keeping `follow_redirects` out of caller-provided HTTP client factories |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5695](https://github.com/pydantic/pydantic-ai/pull/5695) | Forward penalties in completions |
 
 </details>
 <details>
@@ -1065,72 +1186,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 9 merged Strands Agents SDK PRs</summary>
+<summary>All 1 merged FastMCP PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2400](https://github.com/strands-agents/harness-sdk/pull/2400) | Support non-streaming OpenAI chat completions |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2340](https://github.com/strands-agents/harness-sdk/pull/2340) | Keep concurrent tool results in request order, so parallel execution doesn't scramble what the model sees. |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2353](https://github.com/strands-agents/harness-sdk/pull/2353) | Handle Gemini safety-blocked metadata by defaulting missing usage counts and mapping safety stops to guardrail intervention |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2823](https://github.com/strands-agents/harness-sdk/pull/2823) | Avoid UnboundLocalError on empty model stream |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2354](https://github.com/strands-agents/harness-sdk/pull/2354) | Read vLLM `delta.reasoning` chunks in OpenAI-compatible streams so reasoning output survives provider conversion. |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2306](https://github.com/strands-agents/harness-sdk/pull/2306) | Normalize 3gp video format |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | Handle empty Bedrock content blocks |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | Pass structured output request params |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | Map webp images explicitly |
-
-</details>
-<details>
-<summary>All 2 merged MarkItDown PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2017](https://github.com/microsoft/markitdown/pull/2017) | Preserve underlined runs in DOCX conversion: add the default `u` style-map entry and keep underline markup in the Markdown output |
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2064](https://github.com/microsoft/markitdown/pull/2064) | Tolerate the legacy `showZeroes` sheet-view attribute that openpyxl 3.1+ rejects, so older XLSX files still convert instead of raising TypeError |
-
-</details>
-<details>
-<summary>All 8 merged MCP Toolbox PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | Enforce `allowedDatasets` in the BigQuery search-catalog tool, so catalog metadata for datasets outside the allowlist is no longer returned |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | Validate the Looker explore_references shape instead of panicking on malformed input |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler rendered a 500 when the writer was no http.Flusher but fell through, leaving a nil flusher that panicked on the first Flush; return right after the error render |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | Report the offending value in array/map parameter type errors |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | Return an error instead of panicking when a parameter type field is not a string |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Return an empty slice instead of nil from Cassandra RunSQL and Neo4j RunQuery, so an empty result serializes as `[]` instead of `null` |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | Keep BigQuery's own error classification in execute_sql, so a 403 from an impersonated service account surfaces as a client error instead of a generic 500 |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | Document execute_sql least-privilege setup |
-
-</details>
-<details>
-<summary>All 2 merged LMCache PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | Retain producer-side CUDA IPC events across MP store/retrieve so daemon IPC handles don't dereference collected events. |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | Handle HND GPU KV layouts in MP KV transfer, which previously mishandled that tensor format. |
-
-</details>
-<details>
-<summary>All 3 merged Pydantic AI PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5474](https://github.com/pydantic/pydantic-ai/pull/5474) | Accept `providerExecuted` and `title` on Vercel AI dynamic-tool parts, so strict validation keeps the provider metadata. |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5694](https://github.com/pydantic/pydantic-ai/pull/5694) | Fix `MCPToolset(http_client=...)` with FastMCP by keeping `follow_redirects` out of caller-provided HTTP client factories |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5695](https://github.com/pydantic/pydantic-ai/pull/5695) | Forward penalties in completions |
-
-</details>
-<details>
-<summary>All 3 merged Mem0 PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | Use valid S3 Vectors entity index names so agent memory writes no longer hit AWS index-name validation failures |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | Skip OpenClaw runtime setup during CLI metadata registration, so plugin discovery stops double-registering runtime side effects. |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | Expose Qdrant's `https` option so a self-hosted HTTP cluster can use API-key auth without being forced into TLS client mode. |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297) | Keep required discriminator tags when building tool schemas, so union arguments stay valid. |
 
 </details>
 <details>
@@ -1139,72 +1199,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | [#5109](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5109) | Add dsh-tool-reading-map and dsh-tool-radar to the DeepSeek Harness plugin index |
-
-</details>
-<details>
-<summary>All 1 merged Agno PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Agno](https://github.com/agno-agi/agno) (41.8k★) | [#8131](https://github.com/agno-agi/agno/pull/8131) | Preserve non-sentinel tool argument whitespace while keeping string-to-None/True/False normalization for exact sentinels |
-
-</details>
-<details>
-<summary>All 1 merged DSPy PR</summary>
-
-| Project | PR | What it fixed |
-| --- | --- | --- |
-| [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | [#9864](https://github.com/stanfordnlp/dspy/pull/9864) | Propagate sync streaming errors: exceptions raised inside a synchronous streaming iterator were swallowed instead of surfacing to the caller. |
-
-</details>
-<details>
-<summary>All 1 merged OpenAI Python SDK PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | [#3401](https://github.com/openai/openai-python/pull/3401) | Bound vector-store file polling so a stuck upload stops spinning the client forever |
-
-</details>
-<details>
-<summary>All 9 merged AgentENV PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | Release a drained leader lease during graceful handoff, but leave it to expire on forced stop so in-flight RPC handlers cannot observe an early lease transfer. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | Replay stdin buffered after compose-go resolves the effective Compose file paths, so a `-` entry selected through `COMPOSE_FILE` reaches the unresolved project loader instead of being dropped |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | Classify shared template, volume, and image catalog requests as sandbox-agnostic, so gateway scheduling does not pin them to one sandbox's capacity. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | Stop queued node-snapshot pulls when election recovery is cancelled, without publishing late observations or interrupting callbacks already ingesting. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | Keep the node failure that cancels a strict cluster list ahead of sibling cancellation errors, preserving actionable 4xx responses instead of replacing them with a generic 502. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | Reject zero or negative gateway request timeouts during configuration validation instead of cancelling ordinary requests immediately. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | Filter v2 sandboxes and count X-Total-Running by the public state each sandbox reports, including transitional running and paused states. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | Run tests for shared control plane packages in the Go service CI target, including configuration regression coverage. |
-
-</details>
-<details>
-<summary>All 3 merged RAGFlow PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15691](https://github.com/infiniflow/ragflow/pull/15691) | Skip empty agent-switch conditions so a blank branch guard can't crash or block valid downstream flows. |
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15601](https://github.com/infiniflow/ragflow/pull/15601) | Fall back when Docling native parsing returns no chunks, so a document still produces usable content instead of an empty parse. |
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15696](https://github.com/infiniflow/ragflow/pull/15696) | Keep the strongest PageRank score for repeated n-hop GraphRAG edges, so path order can't overwrite the ranking. |
-
-</details>
-<details>
-<summary>All 1 merged Kimi Code PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) | Customize the TUI footer status line via `status_line` config, codex / claude code style |
-
-</details>
-<details>
-<summary>All 1 merged FastMCP PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297) | Keep required discriminator tags when building tool schemas, so union arguments stay valid. |
 
 </details>
 <details>
@@ -1225,14 +1219,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 4 merged LightRAG PRs</summary>
+<summary>All 1 merged Kimi Code PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3031](https://github.com/HKUDS/LightRAG/pull/3031) | Extract Docling async markdown from the response envelope so RAG chunks carry clean document text, not JSON/base64 noise. |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3123](https://github.com/HKUDS/LightRAG/pull/3123) | Sync the API docs colors with the dark theme so endpoint examples stay readable in dark mode. |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3206](https://github.com/HKUDS/LightRAG/pull/3206) | Honor PostgreSQL `search_path` in table-existence checks so a non-public schema is detected before migration or table creation. |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#2796](https://github.com/HKUDS/LightRAG/pull/2796) | Fix `None` file_path propagating as `unknown_source`: fill gaps left by #2793 |
+| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) | Customize the TUI footer status line via `status_line` config, codex / claude code style |
 
 </details>
 <details>
@@ -1245,13 +1236,22 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 3 merged OpenHands SDK PRs</summary>
+<summary>All 4 merged LightRAG PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3248](https://github.com/OpenHands/software-agent-sdk/pull/3248) | Serialize LiteLLM `modify_params` updates with an RLock so concurrent completions do not leak global parameter state |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3247](https://github.com/OpenHands/software-agent-sdk/pull/3247) | Validate git workspaces with `git rev-parse --git-dir`, so a broken nested repo can't crash `/api/git/changes`. |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3225](https://github.com/OpenHands/software-agent-sdk/pull/3225) | Write remote completion logs as UTF-8, so non-ASCII output survives local replay and debugging. |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3031](https://github.com/HKUDS/LightRAG/pull/3031) | Extract Docling async markdown from the response envelope so RAG chunks carry clean document text, not JSON/base64 noise. |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3123](https://github.com/HKUDS/LightRAG/pull/3123) | Sync the API docs colors with the dark theme so endpoint examples stay readable in dark mode. |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3206](https://github.com/HKUDS/LightRAG/pull/3206) | Honor PostgreSQL `search_path` in table-existence checks so a non-public schema is detected before migration or table creation. |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#2796](https://github.com/HKUDS/LightRAG/pull/2796) | Fix `None` file_path propagating as `unknown_source`: fill gaps left by #2793 |
+
+</details>
+<details>
+<summary>All 1 merged OpenHarness PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | [#185](https://github.com/HKUDS/OpenHarness/pull/185) | TUI tab-completion: fix cursor jump, strip trailing space, accept `/quit` alias |
 
 </details>
 <details>
@@ -1271,19 +1271,19 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 1 merged OpenHarness PR</summary>
+<summary>All 9 merged OSWorld PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | [#185](https://github.com/HKUDS/OpenHarness/pull/185) | TUI tab-completion: fix cursor jump, strip trailing space, accept `/quit` alias |
-
-</details>
-<details>
-<summary>All 1 merged Google Gen AI SDK PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | [#2564](https://github.com/googleapis/python-genai/pull/2564) | Keep Live Music API keys out of websocket URLs by relying on request headers instead of duplicating secrets in query strings |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1018](https://github.com/xlang-ai/OSWorld/pull/1018) | Keep harness step-budget stops distinct from explicit FAIL: tag forced stops as `forced_max_steps` in OWL, OWL15, Mano, DART, GTA1, GTA15, and MobileAgent v3, and preserve a terminal action the model already produced at the budget boundary |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#879](https://github.com/xlang-ai/OSWorld/pull/879) | Score malformed Impress submissions zero through one shared presentation loader: missing guest results and corrupt PPTX bytes return 0, while local cache I/O errors and bad rules still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#933](https://github.com/xlang-ai/OSWorld/pull/933) | Score unreadable text, JSON and PDF submissions zero: malformed guest bytes or JSON return 0 while reference and rule errors still raise, and missing local cache files stay errors |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | Keep PDF evaluator errors separate from bad submissions: malformed or missing candidate PDFs score zero while unreadable references and rule errors still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | Score unreadable conference city workbooks zero instead of retrying them as evaluator errors, while expected rule errors still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1000](https://github.com/xlang-ai/OSWorld/pull/1000) | Score malformed Thunderbird submissions zero: invalid UTF-8, malformed preference JSON, type mismatches, and filter fields outside a record return 0 while missing local files still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1016](https://github.com/xlang-ai/OSWorld/pull/1016) | Separate EvoCUA forced and parse failures from explicit infeasible decisions: tag S2 budget stops as `forced_max_steps`, return no action from unparsable S1 replies, and accept structured terminal actions in the runner |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | Score malformed VLC status and vlcrc submissions zero: empty, truncated, non-UTF-8 or `<state>`-less status files and non-UTF-8 vlcrc return 0, while local cache I/O errors and bad rules still raise |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | Score malformed embedded DOCX images zero: corrupt candidate embedded images return 0 while corrupt reference embedded images still raise ValueError, leaving valid image comparisons and resizing unchanged |
 
 </details>
 <details>
@@ -1327,23 +1327,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 5 merged OSWorld PRs</summary>
+<summary>All 1 merged Google Gen AI SDK PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#879](https://github.com/xlang-ai/OSWorld/pull/879) | Score malformed Impress submissions zero through one shared presentation loader: missing guest results and corrupt PPTX bytes return 0, while local cache I/O errors and bad rules still raise |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | Keep PDF evaluator errors separate from bad submissions: malformed or missing candidate PDFs score zero while unreadable references and rule errors still raise |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | Score unreadable conference city workbooks zero instead of retrying them as evaluator errors, while expected rule errors still raise |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | Score malformed VLC status and vlcrc submissions zero: empty, truncated, non-UTF-8 or `<state>`-less status files and non-UTF-8 vlcrc return 0, while local cache I/O errors and bad rules still raise |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | Score malformed embedded DOCX images zero: corrupt candidate embedded images return 0 while corrupt reference embedded images still raise ValueError, leaving valid image comparisons and resizing unchanged |
-
-</details>
-<details>
-<summary>All 1 merged yalantinglibs PR</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | [#1236](https://github.com/alibaba/yalantinglibs/pull/1236) | Preserve compatible fields in variadic serialization: the metainfo check now covers the complete argument type instead of only the first argument, so release builds no longer deserialize present or explicitly empty compatible fields as absent |
+| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | [#2564](https://github.com/googleapis/python-genai/pull/2564) | Keep Live Music API keys out of websocket URLs by relying on request headers instead of duplicating secrets in query strings |
 
 </details>
 <details>
@@ -1355,11 +1343,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 1 merged EvalScope PR</summary>
+<summary>All 1 merged yalantinglibs PR</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | [#1381](https://github.com/modelscope/evalscope/pull/1381) | Read SciCode assistant answers from OpenAI-style text content blocks, so the scorer prompt gets the real answer instead of an empty field. |
+| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | [#1236](https://github.com/alibaba/yalantinglibs/pull/1236) | Preserve compatible fields in variadic serialization: the metainfo check now covers the complete argument type instead of only the first argument, so release builds no longer deserialize present or explicitly empty compatible fields as absent |
 
 </details>
 <details>
@@ -1368,6 +1356,24 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | [#647](https://github.com/qdrant/fastembed/pull/647) | Block unsafe paths in model tar extraction, so a crafted archive can't write outside the cache directory |
+
+</details>
+<details>
+<summary>All 3 merged OpenHands SDK PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3248](https://github.com/OpenHands/software-agent-sdk/pull/3248) | Serialize LiteLLM `modify_params` updates with an RLock so concurrent completions do not leak global parameter state |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3247](https://github.com/OpenHands/software-agent-sdk/pull/3247) | Validate git workspaces with `git rev-parse --git-dir`, so a broken nested repo can't crash `/api/git/changes`. |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3225](https://github.com/OpenHands/software-agent-sdk/pull/3225) | Write remote completion logs as UTF-8, so non-ASCII output survives local replay and debugging. |
+
+</details>
+<details>
+<summary>All 1 merged EvalScope PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | [#1381](https://github.com/modelscope/evalscope/pull/1381) | Read SciCode assistant answers from OpenAI-style text content blocks, so the scorer prompt gets the real answer instead of an empty field. |
 
 </details>
 
@@ -1404,7 +1410,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（72 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（33 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（15 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（18 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（73 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（34 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（15 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（18 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1454,60 +1460,60 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | 项目 | 已合并 / 落地 | 这些 PR 大概修了什么 | 代表性修复 |
 |------|:-----:|------------------|-----------------|
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | **135** | 组合分析与监视器判定流水线；实盘 fail-closed 门禁；回测账务正确性（空头、公司行动、T+1） | [#2210](https://github.com/HKUDS/Vibe-Trading/pull/2210) 五分钟研究回放支持按 bar 时间取消剩余数量，保留已发生的成交和费用；取消计划进入回放指纹，旧输入的结果不变。<br>[#2079](https://github.com/HKUDS/Vibe-Trading/pull/2079) 新增带版本的研究 artifact，让一次运行的输入、证据与结果文档可按明确 revision 回放<br>[#2209](https://github.com/HKUDS/Vibe-Trading/pull/2209) 诊断观测隐含波动率切片，检查价差边界与蝶式凸性，并显式呈现假设、覆盖率和数值可用性<br>[#2100](https://github.com/HKUDS/Vibe-Trading/pull/2100) 持久化后台任务结果并在重启后 reconciling，崩溃窗口无法确定的结果如实标未知而不是编造结局<br>[#2197](https://github.com/HKUDS/Vibe-Trading/pull/2197) 新增独立的模拟交易账本核对器，从账户与结果快照重放成交、费用、现金和持仓，检查账务与净值连续性，不触发真实下单 |
-| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **72** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
+| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | **73** | KV cache 存储与传输引擎正确性：挂起、goroutine 泄漏、竞态、整数溢出 | [#5214](https://github.com/kvcache-ai/Mooncake/pull/5214) 新增统一 Master、Store、Classic TE 的 Grafana 看板，43 个数据面板区分完成传输的字节与延迟、任务终态和心跳缺失<br>[#3806](https://github.com/kvcache-ai/Mooncake/pull/3806) standby 索引容错恢复：歧义重叠副本丢弃并留可持久修复记录，不再让整个 promotion 失败<br>[#3889](https://github.com/kvcache-ai/Mooncake/pull/3889) 读路径自愈悬挂 LOCAL_DISK 副本：batch_get 命中 SSD 底文件已消失的 key 时探测 offload 文件、经条件式防竞态 RPC 在主侧逐出死副本并重试一次，与 #3711 的 Put 侧补成完整自愈对<br>[#3929](https://github.com/kvcache-ai/Mooncake/pull/3929) 批量读里出现重复 key 时，第一次出现的位置原本拿着从未写入的缓冲区返回成功；现在每个唯一 key 只传输一次，验证过的字节经设备感知拷贝扇出到每个重复目标<br>[#5409](https://github.com/kvcache-ai/Mooncake/pull/5409) JIT 进程启动、版本探测和 cubin I/O 的暂时失败不再毒化持久编译缓存；正常编译错误继续缓存，无法辨别的旧失败标记重试一次 |
 | [vLLM](https://github.com/vllm-project/vllm) (95.0k★) | **20** | 在线 serving 正确性：跨轮 API 状态泄漏、CUDA graph 崩溃、工具调用解析 | [#62333](https://github.com/vllm-project/vllm/pull/62333) 没有配置 KV 连接器时也可显式启用已渲染的提示词 token ID 复用，默认行为不变。<br>[#59986](https://github.com/vllm-project/vllm/pull/59986) DSV4.1 sparse prefill 与 mixed batch 不再进入不安全的 FULL cudagraph：五个 sparse metadata builder 改用 UNIFORM_BATCH，uniform varlen decode 在投机宽度内仍保留图捕获<br>[#59859](https://github.com/vllm-project/vllm/pull/59859) Responses API 流式重建最终 harmony 响应时复用 `output_item.*` 事件里已流出的 item id：此前新铸 id 与流事件对不上，严格客户端直接断流<br>[#45807](https://github.com/vllm-project/vllm/pull/45807) Anthropic 兼容流式在 stop_sequence 真正命中时回填 stop_reason，客户端不再靠猜<br>[#37884](https://github.com/vllm-project/vllm/pull/37884) RoBERTa 的 `position_ids` 原地累积串进了 CUDA graph 的 padding，BGE-M3 跑到约 4000 请求就崩。 |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) (28.6k★) | **65** | agent 运行时加固：工具调用与结果相邻、取消语义、权限、TUI 状态 | [#4716](https://github.com/QwenLM/qwen-code/pull/4716) 让 `/bug`、`/docs`、`/insight` 的浏览器打开走安全 launcher，headless 环境不再因为直接 `open` 崩。<br>[#4622](https://github.com/QwenLM/qwen-code/pull/4622) 让 assistant 的 tool call 和它的 result 挨着，修复过的历史不再被 OpenAI 兼容 provider 拒。<br>[#14022](https://github.com/QwenLM/qwen-code/pull/14022) 将 CDP reconnect backoff 持久化到 MV3 service worker 重启之后，live timer 与冷启动共用同一阶梯，并在静默窗口或连接健康 30 秒后复位<br>[#7535](https://github.com/QwenLM/qwen-code/pull/7535) release-notes 生成的模型调用加退避重试和熔断，降级产出可见化，不再静默空窗<br>[#11684](https://github.com/QwenLM/qwen-code/pull/11684) Responses 清理后仍保持 reasoning 与 function_call 相邻 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **34** | 并发与 checkpoint 正确性：建线程竞态、会话池生命周期、fork 恢复、渠道协议上限、批次暂停语义 | [#7334](https://github.com/bytedance/deer-flow/pull/7334) 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) 保留 Codex Responses 的可见拒绝：拒绝响应带 `finish_reason=refusal` 与非空 `additional_kwargs.refusal`，流式路径此前把它当空答案并重试。`CodexRefusalDetector` 现在把拒绝文本作为最终回答展示，审计事件不记录拒绝原文，config 示例的显式 detector 列表也保留它。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | **44** | 发版资源新鲜度、严格 provider 的 reasoning 回合 400、定时任务与 provider 失败如实上抛、退役 embedding 默认值 |  |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | **33** | 并发与 checkpoint 正确性：建线程竞态、会话池生命周期、fork 恢复、渠道协议上限、批次暂停语义 | [#7334](https://github.com/bytedance/deer-flow/pull/7334) 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。<br>[#6208](https://github.com/bytedance/deer-flow/pull/6208) MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文<br>[#5148](https://github.com/bytedance/deer-flow/pull/5148) WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错<br>[#9335](https://github.com/bytedance/deer-flow/pull/9335) 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义<br>[#9473](https://github.com/bytedance/deer-flow/pull/9473) 保留 Codex Responses 的可见拒绝：拒绝响应带 `finish_reason=refusal` 与非空 `additional_kwargs.refusal`，流式路径此前把它当空答案并重试。`CodexRefusalDetector` 现在把拒绝文本作为最终回答展示，审计事件不记录拒绝原文，config 示例的显式 detector 列表也保留它。 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor 正确性、CUDA 索引、autograd 与原生算子安全 | [#196943](https://github.com/pytorch/pytorch/pull/196943) cat/split-with-sizes pattern 匹配接受等价的负维度<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) 修复 spatial softmax backward 的 64 位索引 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **15** | 会话存储失败即关的清扫、鉴权失败可见性、代理对安全文本 | [#119127](https://github.com/openclaw/openclaw/pull/119127) 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建）<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | **40** | agent 循环边界：消息 role 原地改泄漏、每轮钩子、阻塞工具 | [#9890](https://github.com/microsoft/agent-framework/pull/9890) Redis 历史按完整消息组边界裁剪，保留 reasoning、工具调用和 approval 声明，后续 OpenAI 无状态 replay 不再因孤立结果而失败 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | **15** | 会话存储失败即关的清扫、鉴权失败可见性、代理对安全文本 | [#119127](https://github.com/openclaw/openclaw/pull/119127) 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建）<br>[#166720](https://github.com/openclaw/openclaw/pull/166720) 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | **16** | Inductor 正确性、CUDA 索引、autograd 与原生算子安全 | [#196943](https://github.com/pytorch/pytorch/pull/196943) cat/split-with-sizes pattern 匹配接受等价的负维度<br>[#188031](https://github.com/pytorch/pytorch/pull/188031) 修复 spatial softmax backward 的 64 位索引 |
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | 评测打分正确性：百分位校验、无 token GLEU、provider 边界 | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API 健壮性：无超时调用加边界、前置校验、原子窗口 |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth 回调绑定 IPv4 loopback |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor 丢失 hub 参数透传 |  |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | 设置持久化：保留自定义 LLM base URL |  |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
-| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
+| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
-| [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
 | [goose](https://github.com/aaif-goose/goose) (53.3k★) | **3** | 遥测导出可靠性、skill 路径展示、桌面快捷键 |  |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | team reviewer 解析与只读面卫生 |  |
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | autotuner 空输入崩溃与 CUTLASS 头文件编译修复 |  |
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | 依赖声明卫生：直接 import zod 的服务补上运行时依赖声明 |  |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | team reviewer 解析与只读面卫生 |  |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
+| [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | colocated 权重同步的 DP/TP rank 推导 |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | 数据准备快速失败与 vLLM 特殊 token 保留 |  |
-| [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
-| [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | 可观测 UI 状态：prompt diff 过期、游标单调性、启动竞态 |  |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | OpenAI 非流式支持、Gemini 安全元数据、vLLM reasoning 块 |  |
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
 | [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | **8** | SSE writer panic、Looker 入参校验、空查询结果、`allowedDatasets` 白名单强制 |  |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI 动态工具部件接纳、completions penalty 透传 |  |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
-| [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | **1** | 插件索引收录：dsh-tool-reading-map 与 dsh-tool-radar |  |
-| [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | 工具参数空白保留与哨兵值归一化 |  |
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | 流式错误传播：同步迭代器失败不再静默消失 |  |
-| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
+| [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | 工具参数空白保留与哨兵值归一化 |  |
+| [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | agent 流守卫、Docling 回退、GraphRAG 边排序 |  |
-| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | **1** | TUI 底部状态栏自定义 | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) 通过 status_line 配置自定义 TUI 底部状态栏（仿 codex / claude code 的 footer 形态） |
+| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | OpenAI 非流式支持、Gemini 安全元数据、vLLM reasoning 块 |  |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | autotuner 空输入崩溃与 CUTLASS 头文件编译修复 |  |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI 动态工具部件接纳、completions penalty 透传 |  |
+| [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | 可观测 UI 状态：prompt diff 过期、游标单调性、启动竞态 |  |
 | [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | **1** | schema 构建保留必需的 union 判别标签 |  |
+| [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | **1** | 插件索引收录：dsh-tool-reading-map 与 dsh-tool-radar |  |
 | [Pipecat](https://github.com/pipecat-ai/pipecat) (14.6k★) | **2** | 实时语音：DTMF 缓存键、打断帧序列化 |  |
 | [langfuse](https://github.com/langfuse/langfuse) (35.2k★) | **1** | OTel trace 导出：int64 字段按字符串序列化，符合 protobuf JSON 约定 |  |
+| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | **1** | TUI 底部状态栏自定义 | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) 通过 status_line 配置自定义 TUI 底部状态栏（仿 codex / claude code 的 footer 形态） |
 
 <details>
 <!-- profile-main-overflow -->
@@ -1515,22 +1521,22 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 | 项目 | 已合并 / 落地 | 这些 PR 大概修了什么 | 代表性修复 |
 |------|:-----:|------------------|-----------------|
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling 响应解包、文档站深色主题、PostgreSQL search_path 探测 |  |
 | [Graphiti](https://github.com/getzep/graphiti) (30.2k★) | **2** | FalkorDB 批量写入遇 NUL 字节崩溃，MCP server 保住 URI 用户名 |  |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | 并发安全的 LiteLLM 参数、git 工作区校验、UTF-8 日志 |  |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | **4** | Docling 响应解包、文档站深色主题、PostgreSQL search_path 探测 |  |
+| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab 补全修复 |  |
 | [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) (13.7k★) | **1** | Anthropic stop 序列校验 |  |
 | [MCP Registry](https://github.com/modelcontextprotocol/registry) (7.1k★) | **1** | 发布者元数据校验 |  |
-| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | **1** | TUI tab 补全修复 |  |
-| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | 密钥卫生：websocket URL 不再带 secret |  |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **9** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
 | [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) (5.0k★) | **2** | MCP 协议状态：拒绝重复 initialize、description 元数据 |  |
 | [ClawTeam](https://github.com/HKUDS/ClawTeam) (5.5k★) | **4** | 奠基 PR：测试/CI/模板、可插拔 TaskStore、Gemini CLI 支持 |  |
 | [Microsoft Recommenders](https://github.com/recommenders-team/recommenders) (21.8k★) | **5** | 无 CUDA 上下文下的 GPU 探测、基准脚本 top-k 生效 |  |
 | [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) (19.7k★) | **1** | 沙箱执行改为显式开启 |  |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | **5** | 评测正确性：缺失或畸形提交记 0 分，参考文件与规则错误仍然抛出 |  |
-| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | 序列化正确性：变参 RPC 调用不再丢失 compatible 字段 |  |
+| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | **1** | 密钥卫生：websocket URL 不再带 secret |  |
 | [yfinance](https://github.com/ranaroussi/yfinance) (25.0k★) | **1** | 股票筛选器 EPS 字段粘连 |  |
-| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | **1** | 从内容块提取 SciCode 答案 |  |
+| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | **1** | 序列化正确性：变参 RPC 调用不再丢失 compatible 字段 |  |
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | **1** | 模型下载安全：tar 解包拒绝不安全路径 |  |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | **3** | 并发安全的 LiteLLM 参数、git 工作区校验、UTF-8 日志 |  |
+| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | **1** | 从内容块提取 SciCode 答案 |  |
 | [RecBole](https://github.com/RUCAIBox/RecBole) (4.6k★) | **1** | 负采样：用户历史覆盖全部物品时不再无限循环 |  |
 | [Virtual Embryo Community Kit](https://github.com/cadentann/virtual-embryo-community-kit) | **2** | 离线检查器的报告保留与命令退出状态 |  |
 </details>
@@ -1677,7 +1683,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (36.2k★) | [#1831](https://github.com/HKUDS/Vibe-Trading/pull/1831) | 前端测试先等模型列表取回再收窄 effort 档位，消除时序抖动 |
 </details>
 <details>
-<summary>全部 72 个已合并的 Mooncake PR</summary>
+<summary>全部 73 个已合并的 Mooncake PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
@@ -1713,6 +1719,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#5113](https://github.com/kvcache-ai/Mooncake/pull/5113) | 对对齐地址和长度可能让 RDMA 偏移回绕的 DMA-BUF 注册发出警告，给出 4 GiB MR 上限与 nvidia-peermem 两种规避路径，不再让数据损坏静默发生 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2570](https://github.com/kvcache-ai/Mooncake/pull/2570) | 修复 `BatchOffload` 处理 >4 GiB 对象时的整数溢出：用 `uint64_t` 累加各 slice 大小，并拒绝超过 `uint32_t` 记录 `value_len` 的对象，而不是静默截断 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#3146](https://github.com/kvcache-ai/Mooncake/pull/3146) | 修设备选择失败路径上 UB/Barex slice 的双重释放：已入队的 slice 被塞回缓存，而所有权还在 TransferTask 手里（#3125 RDMA 修复的 sibling） |
+| [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#6762](https://github.com/kvcache-ai/Mooncake/pull/6762) | 最后一个订阅者取消订阅后丢弃空 Conductor context，使后续注册可以切换 hash profile，同时保留仍持有引擎、block 或共享数据的 context |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2617](https://github.com/kvcache-ai/Mooncake/pull/2617) | 在 EFA/鲲鹏 `submitTransfer` 里补回 `task.request` 关联（与 RDMA 路径同类漏赋值） |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2500](https://github.com/kvcache-ai/Mooncake/pull/2500) | 单 key remove 重试成功后，不再把整个 bundle cleanup 判为失败 |
 | [Mooncake](https://github.com/kvcache-ai/Mooncake) (7.0k★ · maintainer) | [#2527](https://github.com/kvcache-ai/Mooncake/pull/2527) | Python HTTP 元数据服务器对重复的 rpc_meta key 一律 400，节点重连时重发自己未变的元数据直接失败；现在重发按值比对幂等放行，与 C++ 服务端行为对齐 |
@@ -1855,6 +1862,47 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 34 个已合并的 deer-flow PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7334](https://github.com/bytedance/deer-flow/pull/7334) | 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6208](https://github.com/bytedance/deer-flow/pull/6208) | MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5148](https://github.com/bytedance/deer-flow/pull/5148) | WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9335](https://github.com/bytedance/deer-flow/pull/9335) | 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9473](https://github.com/bytedance/deer-flow/pull/9473) | 保留 Codex Responses 的可见拒绝：拒绝响应带 `finish_reason=refusal` 与非空 `additional_kwargs.refusal`，流式路径此前把它当空答案并重试。`CodexRefusalDetector` 现在把拒绝文本作为最终回答展示，审计事件不记录拒绝原文，config 示例的显式 detector 列表也保留它。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7667](https://github.com/bytedance/deer-flow/pull/7667) | 自定义摘要提示词无法渲染时，自动压缩保留消息历史和既有摘要，手动压缩仍明确返回失败。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3800](https://github.com/bytedance/deer-flow/pull/3800) | 让 `create_thread` 在并发 insert 输掉竞争时保持幂等，避免一个聊天产生重复 thread。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6621](https://github.com/bytedance/deer-flow/pull/6621) | 嵌入式上传先把可转换源快照进私有临时目录，落盘副本和 Markdown companion 始终出自同一次读取：此前两次读取之间的一次保存会让两者版本错位，而响应仍报成功 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4429](https://github.com/bytedance/deer-flow/pull/4429) | fork 恢复的检查点把 sandbox channel 以 langgraph `Overwrite` 包装态送达，sync/async 初始化路径和 sibling readers 统一走一个解包 helper |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6533](https://github.com/bytedance/deer-flow/pull/6533) | 上传列表扫描中途消失的文件现在跳过而不是整个请求 500：并发删除或 staging 清扫回收 `.part` 会在 scandir 与 stat 之间制造 FileNotFoundError；容错限定在竞态预期的 ENOENT/ENOTDIR/ELOOP |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9608](https://github.com/bytedance/deer-flow/pull/9608) | generic knowledge 工具缺省读取配置时改走 `asyncio.to_thread`，把 stat 与哈希的阻塞 I/O 移出 Gateway 事件循环，显式配置快照和 provider 行为不变 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6158](https://github.com/bytedance/deer-flow/pull/6158) | 三个 nginx 配置统一以 localhost 为唯一 loopback 入口：此前在 localhost:2026 建的会话到 127.0.0.1:2026 就消失（cookie 按 host 隔离），新管理员被不明不白弹回 /login |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3778](https://github.com/bytedance/deer-flow/pull/3778) | 同步 skill storage 单例的生命周期 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3797](https://github.com/bytedance/deer-flow/pull/3797) | 同步 MCP session-pool 单例生命周期,避免并发首次使用创建重复池 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3799](https://github.com/bytedance/deer-flow/pull/3799) | 串行化单个聊天的线程创建，并发消息不再给一个聊天建出重复线程。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4839](https://github.com/bytedance/deer-flow/pull/4839) | MCP 来源的工具结果改走与其他外部内容相同的信任管道清洗：恶意 tool server 不再能往模型上下文夹带指令 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6417](https://github.com/bytedance/deer-flow/pull/6417) | 暂停中的 durable subagent 批次里重试单个失败项会把整个批次翻回 queued，未动的 sibling 被调度器一并领走；现在重试只把该项重置为 pending，批次保持暂停直到显式 resume |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4216](https://github.com/bytedance/deer-flow/pull/4216) | `get_memory_config()` 只作为 `get_app_config()` 的副作用刷新，agent factory 这类直接读者在 config.yaml 改完后拿到旧的 `memory.mode`；改走 `get_app_config()` 并加 FileNotFoundError 兜底 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6848](https://github.com/bytedance/deer-flow/pull/6848) | E2B/BoxLite 沙箱里 bash 超时只回裸 `Error:` 且没有退出码标记（BoxLite 的 bridge 超时甚至序列化成空消息），靠 `Exit Code: 124` 标记还原真实 shell 状态的截断与验收工具全断；两个适配器现在先于通用错误处理接住超时并补上该标记，与 local/Tenki 行为一致 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4157](https://github.com/bytedance/deer-flow/pull/4157) | subagent 的 `description` 是 agent 可编辑的(setup_agent / update_agent),却原样渲染进 `<subagent_system>` 块,构造的首行能越界伪造框架标签。转义掉,和 `<soul>` 那个修复同类。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4137](https://github.com/bytedance/deer-flow/pull/4137) | 在 `SOUL.md` 进入 `<soul>` system-prompt 块前 HTML 转义,让可被 agent 编辑的 personality 无法伪造框架标签、越出信任边界 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4253](https://github.com/bytedance/deer-flow/pull/4253) | 工具结果里字面的 `</tool_response>` 能提前闭合 MindIE framing、注入尾随文本;转义 tool-response 内容,和同函数里 tool-call name/arg 的转义保持一致。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9647](https://github.com/bytedance/deer-flow/pull/9647) | 扩展远程文件后缀匹配到常见图片、音频、视频、文档与启用宏的 Office 文件，让持久 artifact registry 捕获远程媒体和文档 URL |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4381](https://github.com/bytedance/deer-flow/pull/4381) | after_agent 钩子里的 sandbox state 被 Overwrite 包了一层，解包后再消费，不再取不到值 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3631](https://github.com/bytedance/deer-flow/pull/3631) | 从 streamed values 事件里剥离 base64 图片数据 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9607](https://github.com/bytedance/deer-flow/pull/9607) | 预热准入改用 sandbox catalog 的 `supports_prewarm` 能力：已注册供应者按 descriptor 判定，未注册自定义供应者保留旧类名 opt-in，`aio`/`vefaas` 短 ID 不再被静默跳过 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3674](https://github.com/bytedance/deer-flow/pull/3674) | 让 UI 运行时 channel 配置优先于 config.yaml |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4130](https://github.com/bytedance/deer-flow/pull/4130) | 把 requests/httpx 剩余 HTTP 方法也识别为网络 sink |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9466](https://github.com/bytedance/deer-flow/pull/9466) | 在 SQLite 批次 lease 更新里用运行中数量标量子查询重验容量，防止并发 claim 者在已达 `max_running_items` 时继续租用下一项，并补充交错 claim 回归。 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9643](https://github.com/bytedance/deer-flow/pull/9643) | 把工具结果里的远程 `.ppt`/`.pptx` 下载 URL 注册为持久文件 artifact，保留 query 与 fragment，并拒绝更长路径里的伪造后缀 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6770](https://github.com/bytedance/deer-flow/pull/6770) | 用户级 skill storage 现在继承解析后的 `skills.container_path`，显式 caller override 仍优先；自定义挂载根下，custom、legacy、integration skills 不再注册和激活到不存在的默认 `/mnt/skills` |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3719](https://github.com/bytedance/deer-flow/pull/3719) | `_apply_updates` 跳过纯空白 facts,避免空白记忆条目堆积 |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3709](https://github.com/bytedance/deer-flow/pull/3709) | 修复同内容 todo 列表耗尽后 positional fallback 误吞不相关 todo |
+| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5476](https://github.com/bytedance/deer-flow/pull/5476) | 把子代理验收指南里复述性的理由削掉约 1 KB，契约 token 一个不动，给真正的规则腾出代理指导预算 |
+
+</details>
+<details>
 <summary>全部 44 个已合并的 AstrBot PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -1905,93 +1953,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) (42.7k★) | [#10393](https://github.com/AstrBotDevs/AstrBot/pull/10393) | 把默认的 gemini-embedding-exp-03-07（已被 Google 下线）换成 gemini-embedding-001，新部署开箱启用 Gemini embedding 不再直接 404 |
 </details>
 <details>
-<summary>全部 33 个已合并的 deer-flow PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7334](https://github.com/bytedance/deer-flow/pull/7334) | 把 prompt cache 锚点绑定到 server-owned durable context，权限合同建立后，后续 replay 和 summary 保留稳定前缀，同时不改 checkpoint 字节或消息 ID；summary 自带的 task notes 标题也保留正文。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6208](https://github.com/bytedance/deer-flow/pull/6208) | MindIE 的结构化工具结果此前在工具和模型轮次之间丢失；现在保留并计入 token 预算，超长结构化负载不会再悄悄撑爆上下文 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5148](https://github.com/bytedance/deer-flow/pull/5148) | WeCom 出站内容封顶在 20480 字节协议上限：主动推送按序分块并给每个聊天配 refcount 发送锁，长推送不再被协议拒绝、并发发送不再交错 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9335](https://github.com/bytedance/deer-flow/pull/9335) | 在最终 workspace 快照之间补读变更文本，让晚到编辑保留真实 diff 而不是空的 modified 事件；只重试合格路径，保留 binary/sensitive 排除与取消语义 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9473](https://github.com/bytedance/deer-flow/pull/9473) | 保留 Codex Responses 的可见拒绝：拒绝响应带 `finish_reason=refusal` 与非空 `additional_kwargs.refusal`，流式路径此前把它当空答案并重试。`CodexRefusalDetector` 现在把拒绝文本作为最终回答展示，审计事件不记录拒绝原文，config 示例的显式 detector 列表也保留它。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#7667](https://github.com/bytedance/deer-flow/pull/7667) | 自定义摘要提示词无法渲染时，自动压缩保留消息历史和既有摘要，手动压缩仍明确返回失败。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3800](https://github.com/bytedance/deer-flow/pull/3800) | 让 `create_thread` 在并发 insert 输掉竞争时保持幂等，避免一个聊天产生重复 thread。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6621](https://github.com/bytedance/deer-flow/pull/6621) | 嵌入式上传先把可转换源快照进私有临时目录，落盘副本和 Markdown companion 始终出自同一次读取：此前两次读取之间的一次保存会让两者版本错位，而响应仍报成功 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4429](https://github.com/bytedance/deer-flow/pull/4429) | fork 恢复的检查点把 sandbox channel 以 langgraph `Overwrite` 包装态送达，sync/async 初始化路径和 sibling readers 统一走一个解包 helper |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6533](https://github.com/bytedance/deer-flow/pull/6533) | 上传列表扫描中途消失的文件现在跳过而不是整个请求 500：并发删除或 staging 清扫回收 `.part` 会在 scandir 与 stat 之间制造 FileNotFoundError；容错限定在竞态预期的 ENOENT/ENOTDIR/ELOOP |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9608](https://github.com/bytedance/deer-flow/pull/9608) | generic knowledge 工具缺省读取配置时改走 `asyncio.to_thread`，把 stat 与哈希的阻塞 I/O 移出 Gateway 事件循环，显式配置快照和 provider 行为不变 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6158](https://github.com/bytedance/deer-flow/pull/6158) | 三个 nginx 配置统一以 localhost 为唯一 loopback 入口：此前在 localhost:2026 建的会话到 127.0.0.1:2026 就消失（cookie 按 host 隔离），新管理员被不明不白弹回 /login |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3778](https://github.com/bytedance/deer-flow/pull/3778) | 同步 skill storage 单例的生命周期 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3797](https://github.com/bytedance/deer-flow/pull/3797) | 同步 MCP session-pool 单例生命周期,避免并发首次使用创建重复池 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3799](https://github.com/bytedance/deer-flow/pull/3799) | 串行化单个聊天的线程创建，并发消息不再给一个聊天建出重复线程。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4839](https://github.com/bytedance/deer-flow/pull/4839) | MCP 来源的工具结果改走与其他外部内容相同的信任管道清洗：恶意 tool server 不再能往模型上下文夹带指令 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6417](https://github.com/bytedance/deer-flow/pull/6417) | 暂停中的 durable subagent 批次里重试单个失败项会把整个批次翻回 queued，未动的 sibling 被调度器一并领走；现在重试只把该项重置为 pending，批次保持暂停直到显式 resume |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4216](https://github.com/bytedance/deer-flow/pull/4216) | `get_memory_config()` 只作为 `get_app_config()` 的副作用刷新，agent factory 这类直接读者在 config.yaml 改完后拿到旧的 `memory.mode`；改走 `get_app_config()` 并加 FileNotFoundError 兜底 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6848](https://github.com/bytedance/deer-flow/pull/6848) | E2B/BoxLite 沙箱里 bash 超时只回裸 `Error:` 且没有退出码标记（BoxLite 的 bridge 超时甚至序列化成空消息），靠 `Exit Code: 124` 标记还原真实 shell 状态的截断与验收工具全断；两个适配器现在先于通用错误处理接住超时并补上该标记，与 local/Tenki 行为一致 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4157](https://github.com/bytedance/deer-flow/pull/4157) | subagent 的 `description` 是 agent 可编辑的(setup_agent / update_agent),却原样渲染进 `<subagent_system>` 块,构造的首行能越界伪造框架标签。转义掉,和 `<soul>` 那个修复同类。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4137](https://github.com/bytedance/deer-flow/pull/4137) | 在 `SOUL.md` 进入 `<soul>` system-prompt 块前 HTML 转义,让可被 agent 编辑的 personality 无法伪造框架标签、越出信任边界 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4253](https://github.com/bytedance/deer-flow/pull/4253) | 工具结果里字面的 `</tool_response>` 能提前闭合 MindIE framing、注入尾随文本;转义 tool-response 内容,和同函数里 tool-call name/arg 的转义保持一致。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4381](https://github.com/bytedance/deer-flow/pull/4381) | after_agent 钩子里的 sandbox state 被 Overwrite 包了一层，解包后再消费，不再取不到值 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3631](https://github.com/bytedance/deer-flow/pull/3631) | 从 streamed values 事件里剥离 base64 图片数据 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9607](https://github.com/bytedance/deer-flow/pull/9607) | 预热准入改用 sandbox catalog 的 `supports_prewarm` 能力：已注册供应者按 descriptor 判定，未注册自定义供应者保留旧类名 opt-in，`aio`/`vefaas` 短 ID 不再被静默跳过 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3674](https://github.com/bytedance/deer-flow/pull/3674) | 让 UI 运行时 channel 配置优先于 config.yaml |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#4130](https://github.com/bytedance/deer-flow/pull/4130) | 把 requests/httpx 剩余 HTTP 方法也识别为网络 sink |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9466](https://github.com/bytedance/deer-flow/pull/9466) | 在 SQLite 批次 lease 更新里用运行中数量标量子查询重验容量，防止并发 claim 者在已达 `max_running_items` 时继续租用下一项，并补充交错 claim 回归。 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#9643](https://github.com/bytedance/deer-flow/pull/9643) | 把工具结果里的远程 `.ppt`/`.pptx` 下载 URL 注册为持久文件 artifact，保留 query 与 fragment，并拒绝更长路径里的伪造后缀 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#6770](https://github.com/bytedance/deer-flow/pull/6770) | 用户级 skill storage 现在继承解析后的 `skills.container_path`，显式 caller override 仍优先；自定义挂载根下，custom、legacy、integration skills 不再注册和激活到不存在的默认 `/mnt/skills` |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3719](https://github.com/bytedance/deer-flow/pull/3719) | `_apply_updates` 跳过纯空白 facts,避免空白记忆条目堆积 |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#3709](https://github.com/bytedance/deer-flow/pull/3709) | 修复同内容 todo 列表耗尽后 positional fallback 误吞不相关 todo |
-| [deer-flow](https://github.com/bytedance/deer-flow) (84.3k★) | [#5476](https://github.com/bytedance/deer-flow/pull/5476) | 把子代理验收指南里复述性的理由削掉约 1 KB，契约 token 一个不动，给真正的规则腾出代理指导预算 |
-
-</details>
-<details>
-<summary>全部 16 个已落地的 PyTorch PR</summary>
-
-经 pytorchmergebot 落地，GitHub 将这些 PR 显示为 Closed。
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#196943](https://github.com/pytorch/pytorch/pull/196943) | cat/split-with-sizes pattern 匹配接受等价的负维度 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188031](https://github.com/pytorch/pytorch/pull/188031) | 修复 spatial softmax backward 的 64 位索引 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#176100](https://github.com/pytorch/pytorch/pull/176100) | 修复 Inductor codegen 对用户定义 Triton 内核的名称改写 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188022](https://github.com/pytorch/pytorch/pull/188022) | 为 CuTeDSL topk override 增加非当前 CUDA 设备保护 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#192025](https://github.com/pytorch/pytorch/pull/192025) | 向量化整数取余时保持 padding 尾部的除数非零 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#191324](https://github.com/pytorch/pytorch/pull/191324) | CPU `bmm` 的乘法求和分解保留输入 dtype |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187720](https://github.com/pytorch/pytorch/pull/187720) | stale-issue 年份截止日期不再把所有月份的日数都截到 28 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#201631](https://github.com/pytorch/pytorch/pull/201631) | MPS 上 linalg.cross 混合 dtype 直接报错，不再按输出 dtype 静默重解释第二个操作数 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188229](https://github.com/pytorch/pytorch/pull/188229) | 修复 `avg_pool3d` backward 原子内核的 64 位索引 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#194031](https://github.com/pytorch/pytorch/pull/194031) | 修复缺少 running statistics 时 `native_batch_norm` 在 eval 模式下崩溃 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#186779](https://github.com/pytorch/pytorch/pull/186779) | 对不支持的 batch norm 三阶导数显式报错 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187731](https://github.com/pytorch/pytorch/pull/187731) | 修复 `extract_scripts` 中 step 索引补零的 off-by-one |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187860](https://github.com/pytorch/pytorch/pull/187860) | 修复 `meta__transformer_encoder_layer_fwd` 的 DDE |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187643](https://github.com/pytorch/pytorch/pull/187643) | stale-issue 日期解析正确处理非闰年的二月 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188027](https://github.com/pytorch/pytorch/pull/188027) | 初始化 Laguerre 和 Legendre 多项式的返回变量，避免返回未初始化值 |
-| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187262](https://github.com/pytorch/pytorch/pull/187262) | 移除 setuptools 版本上界 |
-
-</details>
-<details>
-<summary>全部 15 个已合并的 OpenClaw PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#119127](https://github.com/openclaw/openclaw/pull/119127) | 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建） |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#166720](https://github.com/openclaw/openclaw/pull/166720) | 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#171388](https://github.com/openclaw/openclaw/pull/171388) | doctor 误拒带媒体的导入旧 session：SQLite transcript writer 早已把 legacy `MediaPath`/`MediaType` 字段归一化进 `__openclaw.media`，校验侧却在比对原始 legacy JSON；现在 verifier 先过同一个 canonicalizer 再做精确比对，等价媒体放行、真实差异仍然拒绝 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#191669](https://github.com/openclaw/openclaw/pull/191669) | 将会话观察器的准备超时与模型调用超时分开，主模型超时后后备模型仍能运行。 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#203804](https://github.com/openclaw/openclaw/pull/203804) | 温读会话保留真实模型身份：导航缓存三处统一使用同一个 artifact 判定，自动化结果与 delivery mirror 不再顶替推理模型，同一 transcript 冷读结果保持一致 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#106603](https://github.com/openclaw/openclaw/pull/106603) | sandbox-root 越界错误里改用规范的 `shortenHomePath`,报的路径和界面其余部分一致。 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96456](https://github.com/openclaw/openclaw/pull/96456) | 按码点边界裁剪进度文本，避免落单的 surrogate |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96562](https://github.com/openclaw/openclaw/pull/96562) | 工具路径显示里，共享 home 前缀的同级目录不再被误缩写 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | 目录创建失败时向上传递错误，避免 memory `ensureDir` 静默失败后继续执行 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#230094](https://github.com/openclaw/openclaw/pull/230094) | 任意词回退时按子串统计 Han、平假名与片假名短词，并让短词命中与索引命中一起参与排序，含更多查询词的笔记不再被高频长词挤掉 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` 不再因任务携带调度错误计数而在输出 schema 校验处失败（owner 在真实 Gateway 上对照 main 亲验） |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#232504](https://github.com/openclaw/openclaw/pull/232504) | 忘记已保存的设备登录时清理当前账号缓存的聊天快照，聊天正文不再留在共享浏览器的资料里，同一 Gateway 上其他账号的记录保持不变 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | 认证配置解析失败时记录日志而非静默吞掉 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | 更新与 Git 准备路径改用 `preflight` 已有的 `runsOnBun`，删掉各自重复的 Bun 运行时判断，避免检测逻辑与 preflight 漂移 |
-| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#209969](https://github.com/openclaw/openclaw/pull/209969) | 区分 SQLite 回收路径：只有 update 模式的 Doctor 才会把数据库转成 `auto_vacuum=INCREMENTAL`；2026.12.1 起的 update 只在 Gateway 启动时迁移状态，维护页不再暗示每次 update 都会缩小文件 |
-
-</details>
-<details>
 <summary>全部 40 个已合并的 Microsoft Agent Framework PR</summary>
 
 
@@ -2037,6 +1998,53 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#7130](https://github.com/microsoft/agent-framework/pull/7130) | Python：topic selection 的关键词提取支持非英文文本，中文、日文等非拉丁查询不再空手而归 |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#7124](https://github.com/microsoft/agent-framework/pull/7124) | Python：compaction 估 token 时用 `ensure_ascii=True` 序列化消息，tokenizer 数的是 `\uXXXX` 转义序列而不是真实字符（CJK 约虚高 1.6 倍）；改成按真实文本序列化 |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (0.5k★) | [#6037](https://github.com/microsoft/agent-framework/pull/6037) | 保留 Foundry citation `get_url` 元数据，让检索引用链接经过 response conversion 后仍能出现在 chat response 中 |
+
+</details>
+<details>
+<summary>全部 15 个已合并的 OpenClaw PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#119127](https://github.com/openclaw/openclaw/pull/119127) | 通用 mtime 媒体清扫让出 SQLite managed 的 outgoing 子树，并在会话库不可读时 fail-closed，全域 GC 永不误删用户原件（owner P0 评审后与项目作者共建） |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#166720](https://github.com/openclaw/openclaw/pull/166720) | 工具禁用后的 settled-turn 总结把已完成 toolUse/toolResult 历史转为纯文本，Bedrock 不再因无 toolConfig 却携带工具块而拒绝总结请求 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#171388](https://github.com/openclaw/openclaw/pull/171388) | doctor 误拒带媒体的导入旧 session：SQLite transcript writer 早已把 legacy `MediaPath`/`MediaType` 字段归一化进 `__openclaw.media`，校验侧却在比对原始 legacy JSON；现在 verifier 先过同一个 canonicalizer 再做精确比对，等价媒体放行、真实差异仍然拒绝 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#191669](https://github.com/openclaw/openclaw/pull/191669) | 将会话观察器的准备超时与模型调用超时分开，主模型超时后后备模型仍能运行。 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#203804](https://github.com/openclaw/openclaw/pull/203804) | 温读会话保留真实模型身份：导航缓存三处统一使用同一个 artifact 判定，自动化结果与 delivery mirror 不再顶替推理模型，同一 transcript 冷读结果保持一致 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#106603](https://github.com/openclaw/openclaw/pull/106603) | sandbox-root 越界错误里改用规范的 `shortenHomePath`,报的路径和界面其余部分一致。 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96456](https://github.com/openclaw/openclaw/pull/96456) | 按码点边界裁剪进度文本，避免落单的 surrogate |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#96562](https://github.com/openclaw/openclaw/pull/96562) | 工具路径显示里，共享 home 前缀的同级目录不再被误缩写 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41259](https://github.com/openclaw/openclaw/pull/41259) | 目录创建失败时向上传递错误，避免 memory `ensureDir` 静默失败后继续执行 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#230094](https://github.com/openclaw/openclaw/pull/230094) | 任意词回退时按子串统计 Han、平假名与片假名短词，并让短词命中与索引命中一起参与排序，含更多查询词的笔记不再被高频长词挤掉 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#157497](https://github.com/openclaw/openclaw/pull/157497) | `automations get`/`update` 不再因任务携带调度错误计数而在输出 schema 校验处失败（owner 在真实 Gateway 上对照 main 亲验） |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#232504](https://github.com/openclaw/openclaw/pull/232504) | 忘记已保存的设备登录时清理当前账号缓存的聊天快照，聊天正文不再留在共享浏览器的资料里，同一 Gateway 上其他账号的记录保持不变 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#41271](https://github.com/openclaw/openclaw/pull/41271) | 认证配置解析失败时记录日志而非静默吞掉 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#226908](https://github.com/openclaw/openclaw/pull/226908) | 更新与 Git 准备路径改用 `preflight` 已有的 `runsOnBun`，删掉各自重复的 Bun 运行时判断，避免检测逻辑与 preflight 漂移 |
+| [OpenClaw](https://github.com/openclaw/openclaw) (392.7k★) | [#209969](https://github.com/openclaw/openclaw/pull/209969) | 区分 SQLite 回收路径：只有 update 模式的 Doctor 才会把数据库转成 `auto_vacuum=INCREMENTAL`；2026.12.1 起的 update 只在 Gateway 启动时迁移状态，维护页不再暗示每次 update 都会缩小文件 |
+
+</details>
+<details>
+<summary>全部 16 个已落地的 PyTorch PR</summary>
+
+经 pytorchmergebot 落地，GitHub 将这些 PR 显示为 Closed。
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#196943](https://github.com/pytorch/pytorch/pull/196943) | cat/split-with-sizes pattern 匹配接受等价的负维度 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188031](https://github.com/pytorch/pytorch/pull/188031) | 修复 spatial softmax backward 的 64 位索引 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#176100](https://github.com/pytorch/pytorch/pull/176100) | 修复 Inductor codegen 对用户定义 Triton 内核的名称改写 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188022](https://github.com/pytorch/pytorch/pull/188022) | 为 CuTeDSL topk override 增加非当前 CUDA 设备保护 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#192025](https://github.com/pytorch/pytorch/pull/192025) | 向量化整数取余时保持 padding 尾部的除数非零 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#191324](https://github.com/pytorch/pytorch/pull/191324) | CPU `bmm` 的乘法求和分解保留输入 dtype |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187720](https://github.com/pytorch/pytorch/pull/187720) | stale-issue 年份截止日期不再把所有月份的日数都截到 28 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#201631](https://github.com/pytorch/pytorch/pull/201631) | MPS 上 linalg.cross 混合 dtype 直接报错，不再按输出 dtype 静默重解释第二个操作数 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188229](https://github.com/pytorch/pytorch/pull/188229) | 修复 `avg_pool3d` backward 原子内核的 64 位索引 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#194031](https://github.com/pytorch/pytorch/pull/194031) | 修复缺少 running statistics 时 `native_batch_norm` 在 eval 模式下崩溃 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#186779](https://github.com/pytorch/pytorch/pull/186779) | 对不支持的 batch norm 三阶导数显式报错 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187731](https://github.com/pytorch/pytorch/pull/187731) | 修复 `extract_scripts` 中 step 索引补零的 off-by-one |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187860](https://github.com/pytorch/pytorch/pull/187860) | 修复 `meta__transformer_encoder_layer_fwd` 的 DDE |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187643](https://github.com/pytorch/pytorch/pull/187643) | stale-issue 日期解析正确处理非闰年的二月 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#188027](https://github.com/pytorch/pytorch/pull/188027) | 初始化 Laguerre 和 Legendre 多项式的返回变量，避免返回未初始化值 |
+| [PyTorch](https://github.com/pytorch/pytorch) (105.0k★) | [#187262](https://github.com/pytorch/pytorch/pull/187262) | 移除 setuptools 版本上界 |
 
 </details>
 <details>
@@ -2134,17 +2142,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 4 个已合并的 SGLang PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#21472](https://github.com/sgl-project/sglang/pull/21472) | 修复 `--backend diffusers` 在非 T2I 模型上的 `PicklingError` |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#43544](https://github.com/sgl-project/sglang/pull/43544) | DeepSeek V3/V3.1 流式解析优先匹配缓冲区中的首个 tool call，同一 chunk 含两个完整调用时按顺序发出，不再丢掉第一个或合并名称 |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#41872](https://github.com/sgl-project/sglang/pull/41872) | 运行批次为空且无可调度请求时不再锁存 `batch_is_full`：内存池短暂见底后，空闲引擎的后续 prefill 不再被全部卡死 |
-| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#20739](https://github.com/sgl-project/sglang/pull/20739) | 修复 hybrid_linear_attn_backend 与 ngram 投机采样同时使用时崩溃 |
-
-</details>
-<details>
 <summary>全部 1 个已合并的 OpenHands PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2158,6 +2155,72 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | server 摄入链路拒绝在媒体块内部截断，被切断的图片或音频片段不再冒充完整输入送进模型 |
+
+</details>
+<details>
+<summary>全部 15 个已合并的 AgentScope PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | 重建消息并重放 RequireExternalExecutionEvent 时，把事件中已规范化的工具输入写回回放的工具调用，让重建消息与外部执行使用同一份已验证 JSON，而不是原始流式输入 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | 在 output 解析前拒绝非 completed 的 OpenAI Responses：保留 length 与 content-filter 处理，让 cancelled 响应进入既有 fallback，不再产生部分成功。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | 把 workspace root 加进 permission context，chat run 按 agent 真正能看到的 workspace 去授权文件。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | 汇总所有启用的 tool group 的 skill，prompt instructions 和 Skill viewer 跟当前启用的工具对得上。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | append 和 streaming replace 时刷新 Redis message list 的 TTL，配置的存储 TTL 才真正约束聊天历史。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | 处理没有 id 的 Gemini function call |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | 给内置 Bash tool 增加 cwd 选项，让 shell 命令能在指定 workspace 目录执行 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | 显式设置 Qwen `thinking_enable` 时转发到 OpenAI-compatible `extra_body`，同时不污染普通 OpenAI 请求 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | 创建 Redis session 时保留调用方给的 id，后面的 get/update/list 命中同一个 session，而不是新生成的 UUID。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | 展平工具 schema 时保留字面 example，包括形似 schema 引用的嵌套键。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Windows 上启动 Bash tool 子进程时使用 `CREATE_NO_WINDOW`，避免工具执行弹出控制台窗口 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | 在发出 leader 完成回复事件前重置 TeamPipeline 成员的上下文与摘要，客户端收到 ReplyEndEvent 就停流时下一轮也不再带着旧历史。 |
+
+</details>
+<details>
+<summary>全部 4 个已合并的 SGLang PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#21472](https://github.com/sgl-project/sglang/pull/21472) | 修复 `--backend diffusers` 在非 T2I 模型上的 `PicklingError` |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#43544](https://github.com/sgl-project/sglang/pull/43544) | DeepSeek V3/V3.1 流式解析优先匹配缓冲区中的首个 tool call，同一 chunk 含两个完整调用时按顺序发出，不再丢掉第一个或合并名称 |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#41872](https://github.com/sgl-project/sglang/pull/41872) | 运行批次为空且无可调度请求时不再锁存 `batch_is_full`：内存池短暂见底后，空闲引擎的后续 prefill 不再被全部卡死 |
+| [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | [#20739](https://github.com/sgl-project/sglang/pull/20739) | 修复 hybrid_linear_attn_backend 与 ngram 投机采样同时使用时崩溃 |
+
+</details>
+<details>
+<summary>全部 3 个已合并的 Firecrawl PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | self-host 抓取的 interact 动作明确报错拒绝，而不是隐晦地失败 |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | self-host bypass 路径保留 auth chunk，已认证的 self-host 抓取不再被丢掉。 |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Python SDK 正确处理 async v1 batch scrape 以 dict 形式返回的响应 |
+
+</details>
+<details>
+<summary>全部 8 个已合并的 Triton PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11842](https://github.com/triton-lang/triton/pull/11842) | accumulator 在循环内被读取时跳过 thread-locality 重写，该路径上的布局契约不再被破坏 |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10689](https://github.com/triton-lang/triton/pull/10689) | 分数 `top_k` 向下取整为 0 时至少保留一个 config |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#9613](https://github.com/triton-lang/triton/pull/9613) | 修复 AxisInfo 正确性：有符号常量、未知 shift 和 shift UB 都保守处理 |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#12341](https://github.com/triton-lang/triton/pull/12341) | 在 ODS 验证器层面拒绝元素类型不匹配的 Gluon 异步拷贝，不再让它们在下游被错误编译 |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10883](https://github.com/triton-lang/triton/pull/10883) | 除法和取模先把 fp8 操作数提升精度再算，不再直接按 fp8 精度求值（BC breaking） |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10687](https://github.com/triton-lang/triton/pull/10687) | `is_power_of_two(0)` 误返回了 True。 |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11756](https://github.com/triton-lang/triton/pull/11756) | 在 CallGraph::doWalk 的 visited 集合里标记递归路径，环状调用图报告环而不是无限递归直到栈溢出 |
+| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10930](https://github.com/triton-lang/triton/pull/10930) | 在文档里写清 constexpr 整除的取整语义，用户不用再从编译器行为反推规则 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 DeepSpeed PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | [#8049](https://github.com/deepspeedai/DeepSpeed/pull/8049) | eigenvalue monitor 的值算了却没写日志，接上后才真正落进记录。 |
 
 </details>
 <details>
@@ -2198,67 +2261,17 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 8 个已合并的 Triton PR</summary>
+<summary>全部 7 个已合并的 KTransformers PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11842](https://github.com/triton-lang/triton/pull/11842) | accumulator 在循环内被读取时跳过 thread-locality 重写，该路径上的布局契约不再被破坏 |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10689](https://github.com/triton-lang/triton/pull/10689) | 分数 `top_k` 向下取整为 0 时至少保留一个 config |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#9613](https://github.com/triton-lang/triton/pull/9613) | 修复 AxisInfo 正确性：有符号常量、未知 shift 和 shift UB 都保守处理 |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#12341](https://github.com/triton-lang/triton/pull/12341) | 在 ODS 验证器层面拒绝元素类型不匹配的 Gluon 异步拷贝，不再让它们在下游被错误编译 |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10883](https://github.com/triton-lang/triton/pull/10883) | 除法和取模先把 fp8 操作数提升精度再算，不再直接按 fp8 精度求值（BC breaking） |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10687](https://github.com/triton-lang/triton/pull/10687) | `is_power_of_two(0)` 误返回了 True。 |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#11756](https://github.com/triton-lang/triton/pull/11756) | 在 CallGraph::doWalk 的 visited 集合里标记递归路径，环状调用图报告环而不是无限递归直到栈溢出 |
-| [Triton](https://github.com/triton-lang/triton) (20.4k★) | [#10930](https://github.com/triton-lang/triton/pull/10930) | 在文档里写清 constexpr 整除的取整语义，用户不用再从编译器行为反推规则 |
-
-</details>
-<details>
-<summary>全部 15 个已合并的 AgentScope PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4850](https://github.com/agentscope-ai/agentscope/pull/4850) | 重建消息并重放 RequireExternalExecutionEvent 时，把事件中已规范化的工具输入写回回放的工具调用，让重建消息与外部执行使用同一份已验证 JSON，而不是原始流式输入 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4652](https://github.com/agentscope-ai/agentscope/pull/4652) | 在 output 解析前拒绝非 completed 的 OpenAI Responses：保留 length 与 content-filter 处理，让 cancelled 响应进入既有 fallback，不再产生部分成功。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1823](https://github.com/agentscope-ai/agentscope/pull/1823) | 把 workspace root 加进 permission context，chat run 按 agent 真正能看到的 workspace 去授权文件。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1732](https://github.com/agentscope-ai/agentscope/pull/1732) | 汇总所有启用的 tool group 的 skill，prompt instructions 和 Skill viewer 跟当前启用的工具对得上。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1734](https://github.com/agentscope-ai/agentscope/pull/1734) | append 和 streaming replace 时刷新 Redis message list 的 TTL，配置的存储 TTL 才真正约束聊天历史。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1883](https://github.com/agentscope-ai/agentscope/pull/1883) | 处理没有 id 的 Gemini function call |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1822](https://github.com/agentscope-ai/agentscope/pull/1822) | 给内置 Bash tool 增加 cwd 选项，让 shell 命令能在指定 workspace 目录执行 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1774](https://github.com/agentscope-ai/agentscope/pull/1774) | 显式设置 Qwen `thinking_enable` 时转发到 OpenAI-compatible `extra_body`，同时不污染普通 OpenAI 请求 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1786](https://github.com/agentscope-ai/agentscope/pull/1786) | 创建 Redis session 时保留调用方给的 id，后面的 get/update/list 命中同一个 session，而不是新生成的 UUID。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | 展平工具 schema 时保留字面 example，包括形似 schema 引用的嵌套键。 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Windows 上启动 Bash tool 子进程时使用 `CREATE_NO_WINDOW`，避免工具执行弹出控制台窗口 |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | 在发出 leader 完成回复事件前重置 TeamPipeline 成员的上下文与摘要，客户端收到 ReplyEndEvent 就停流时下一轮也不再带着旧历史。 |
-
-</details>
-<details>
-<summary>全部 3 个已合并的 Firecrawl PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3730](https://github.com/firecrawl/firecrawl/pull/3730) | self-host 抓取的 interact 动作明确报错拒绝，而不是隐晦地失败 |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3729](https://github.com/firecrawl/firecrawl/pull/3729) | self-host bypass 路径保留 auth chunk，已认证的 self-host 抓取不再被丢掉。 |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | [#3713](https://github.com/firecrawl/firecrawl/pull/3713) | Python SDK 正确处理 async v1 batch scrape 以 dict 形式返回的响应 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 LiteLLM PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | 修复 `LITELLM_LOG=INFO` 漏设 `verbose_logger`：proxy INFO 日志不再静默丢失 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 DeepSpeed PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | [#8049](https://github.com/deepspeedai/DeepSpeed/pull/8049) | eigenvalue monitor 的值算了却没写日志，接上后才真正落进记录。 |
-
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
 </details>
 <details>
 <summary>全部 11 个已合并的 cherry-studio PR</summary>
@@ -2279,19 +2292,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 7 个已合并的 KTransformers PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) | 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2282](https://github.com/kvcache-ai/ktransformers/pull/2282) | 独立 `kt-kernel` 不再安装或覆盖 SGLang runtime 文件；协调栈 runtime 改由 `sglang-kt` 携带，并覆盖包根目录与 wheel `.data` 方案的安装后所有权检查 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2310](https://github.com/kvcache-ai/ktransformers/pull/2310) | 无 standalone 入口的注册测试改由 pytest 实际执行，确保测试体运行、失败传播和空收集检查都生效。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2287](https://github.com/kvcache-ai/ktransformers/pull/2287) | 发布前验证独立 serving 包的依赖解析，两条 extras 选择路径得到不同依赖时停止发布准备。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
-| [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
-</details>
-<details>
 <summary>全部 1 个已合并的 Cline PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2300,29 +2300,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 6 个已合并的 vllm-omni PR</summary>
+<summary>全部 1 个已合并的 LiteLLM PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
-
-</details>
-<details>
-<summary>全部 6 个已合并的 ms-swift PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9816](https://github.com/modelscope/ms-swift/pull/9816) | `--torch_dtype` 失效期间用户只能靠 engine_kwargs 传 dtype，flag 修好后两边撞参数直接 TypeError；splat 前 pop 掉并让 flag 恒赢 |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9642](https://github.com/modelscope/ms-swift/pull/9642) | DPO 数据准备阶段遇到空 `rejected_messages` 直接快速失败，不用等训练跑到一半才崩。 |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9750](https://github.com/modelscope/ms-swift/pull/9750) | 视频元数据损坏时 `get_avg_fps()` 返回 0，`range(0, len(vr), 0)` 在读到第一帧前就抛 ValueError；给 MiniCPM-V / mPLUG-Owl3 的采样步长加守卫 |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | 不同格式的图片在临时缓存里撞了键，把 mode 和 size 也纳入 key 才分开。 |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` 把非字符串的 prefix 元素压平了，模板化 system prompt 的结构化内容被抹掉。 |
-| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | CUDA 测试容器里升级老 wandb，其旧 pb2 与 protobuf 7.x 相冲曾致全仓 CI 红 |
+| [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | [#26401](https://github.com/BerriAI/litellm/pull/26401) | 修复 `LITELLM_LOG=INFO` 漏设 `verbose_logger`：proxy INFO 日志不再静默丢失 |
 
 </details>
 <details>
@@ -2343,6 +2325,63 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 3 个已合并的 goose PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9584](https://github.com/aaif-goose/goose/pull/9584) | 显示 skill 支持文件解析后的真实路径，而不是未解析的占位符 |
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | 改用阻塞式的 OTLP HTTP exporter，进程退出时遥测数据不丢。 |
+| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | 恢复 desktop 应用里 new chat 快捷键的导航 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 MCP Servers PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | [#4289](https://github.com/modelcontextprotocol/servers/pull/4289) | 给直接 import zod 的 server 包补上 zod 运行时依赖声明，严格隔离安装不再在启动时炸 ERR_MODULE_NOT_FOUND |
+
+</details>
+<details>
+<summary>全部 2 个已合并的 GitHub MCP Server PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2514](https://github.com/github/github-mcp-server/pull/2514) | PR review 请求支持 team reviewer，把 team slug 解析成 GitHub review subject，而不是直接丢掉。 |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2612](https://github.com/github/github-mcp-server/pull/2612) | read-only 模式下隐藏会写入 GitHub 的 UI resources，同时保留安全的只读资源注册 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 OpenAI Agents SDK PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | [#3643](https://github.com/openai/openai-agents-python/pull/3643) | 上报实际生效的 Blaxel 超时值，而不是未配置的默认值 |
+
+</details>
+<details>
+<summary>全部 2 个已合并的 MarkItDown PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2017](https://github.com/microsoft/markitdown/pull/2017) | DOCX 转换保留下划线文本：补默认 `u` 样式映射，并让下划线标记保留进 Markdown 输出 |
+| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2064](https://github.com/microsoft/markitdown/pull/2064) | 兼容老旧 XLSX 里的 `showZeroes` 视图属性（openpyxl 3.1+ 只认 `showZeros`），老文件不再 TypeError 拒读 |
+
+</details>
+<details>
+<summary>全部 6 个已合并的 ms-swift PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9816](https://github.com/modelscope/ms-swift/pull/9816) | `--torch_dtype` 失效期间用户只能靠 engine_kwargs 传 dtype，flag 修好后两边撞参数直接 TypeError；splat 前 pop 掉并让 flag 恒赢 |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9642](https://github.com/modelscope/ms-swift/pull/9642) | DPO 数据准备阶段遇到空 `rejected_messages` 直接快速失败，不用等训练跑到一半才崩。 |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9750](https://github.com/modelscope/ms-swift/pull/9750) | 视频元数据损坏时 `get_avg_fps()` 返回 0，`range(0, len(vr), 0)` 在读到第一帧前就抛 ValueError；给 MiniCPM-V / mPLUG-Owl3 的采样步长加守卫 |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | 不同格式的图片在临时缓存里撞了键，把 mode 和 size 也纳入 key 才分开。 |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` 把非字符串的 prefix 元素压平了，模板化 system prompt 的结构化内容被抹掉。 |
+| [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | CUDA 测试容器里升级老 wandb，其旧 pb2 与 protobuf 7.x 相冲曾致全仓 CI 红 |
+
+</details>
+<details>
 <summary>全部 9 个已合并的 LiveKit Agents PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2359,47 +2398,26 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 3 个已合并的 goose PR</summary>
+<summary>全部 6 个已合并的 vllm-omni PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9584](https://github.com/aaif-goose/goose/pull/9584) | 显示 skill 支持文件解析后的真实路径，而不是未解析的占位符 |
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9599](https://github.com/aaif-goose/goose/pull/9599) | 改用阻塞式的 OTLP HTTP exporter，进程退出时遥测数据不丢。 |
-| [goose](https://github.com/aaif-goose/goose) (53.3k★) | [#9528](https://github.com/aaif-goose/goose/pull/9528) | 恢复 desktop 应用里 new chat 快捷键的导航 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
 
 </details>
 <details>
-<summary>全部 1 个已合并的 OpenAI Agents SDK PR</summary>
+<summary>全部 3 个已合并的 Mem0 PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | [#3643](https://github.com/openai/openai-agents-python/pull/3643) | 上报实际生效的 Blaxel 超时值，而不是未配置的默认值 |
-
-</details>
-<details>
-<summary>全部 2 个已合并的 GitHub MCP Server PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2514](https://github.com/github/github-mcp-server/pull/2514) | PR review 请求支持 team reviewer，把 team slug 解析成 GitHub review subject，而不是直接丢掉。 |
-| [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | [#2612](https://github.com/github/github-mcp-server/pull/2612) | read-only 模式下隐藏会写入 GitHub 的 UI resources，同时保留安全的只读资源注册 |
-
-</details>
-<details>
-<summary>全部 2 个已合并的 FlashInfer PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2756](https://github.com/flashinfer-ai/flashinfer/pull/2756) | 修复 autotuner 在输入 tensor 为 `None` 时崩溃（fixes #2749） |
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2772](https://github.com/flashinfer-ai/flashinfer/pull/2772) | 修复编译错误：CUTLASS 头文件缺少 `<optional>` include 导致 `std::optional` 未定义 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 MCP Servers PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | [#4289](https://github.com/modelcontextprotocol/servers/pull/4289) | 给直接 import zod 的 server 包补上 zod 运行时依赖声明，严格隔离安装不再在启动时炸 ERR_MODULE_NOT_FOUND |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | 修复 S3 Vectors entity index 命名，避免 agent memory 写入因 AWS index-name 校验失败 |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | OpenClaw CLI metadata 注册时跳过 runtime setup，插件发现阶段不再重复注册运行时副作用。 |
+| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | 暴露 Qdrant 的 `https` 选项，自托管的 HTTP 集群用 API key 认证就行，不用被逼进 TLS client 模式。 |
 
 </details>
 <details>
@@ -2420,11 +2438,120 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 8 个已合并的 MCP Toolbox PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | BigQuery search-catalog 工具现在执行 `allowedDatasets` 白名单，白名单外的目录元数据不再随搜索返回 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | 校验 Looker explore_references 的结构，非法输入不再 panic |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler 遇到不支持 http.Flusher 的 writer 时渲染 500 却没 return，nil flusher 在第一次 Flush 直接 panic；现在渲染完就返回 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | array/map 参数类型报错时带上导致出错的具体值 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | 参数 type 字段不是字符串时返回错误，而不是 panic |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Cassandra 的 RunSQL 和 Neo4j 的 RunQuery 在空结果时返回空切片而不是 nil，序列化为 `[]` 而不是 `null` |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | execute_sql 保留 BigQuery 原生错误分类，模拟服务账号的 403 按客户端错误上报告别笼统 500 |
+| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | 补充 execute_sql 最小权限配置的文档 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 DSPy PR</summary>
+
+| 项目 | PR | 修复内容 |
+| --- | --- | --- |
+| [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | [#9864](https://github.com/stanfordnlp/dspy/pull/9864) | 传播同步流式错误：同步流式迭代器里抛出的异常此前被吞掉，调用方完全看不到，现在正常上抛。 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 Agno PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Agno](https://github.com/agno-agi/agno) (41.8k★) | [#8131](https://github.com/agno-agi/agno/pull/8131) | 保留非哨兵工具参数字符串里的空白，同时继续只对精确的 None / True / False 哨兵做归一化 |
+
+</details>
+<details>
 <summary>全部 1 个已合并的 milvus PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | [#50858](https://github.com/milvus-io/milvus/pull/50858) | `broadcastTaskManager.Close` 先关广播调度器再关 ack 调度器，在途 promote goroutine 仍会调 `AddTask` 命中 panic 分支崩进程；改成返回 on-shutdown 错误（沿用 broadcast_manager.go 同签名先例），附回归测试。 |
+
+</details>
+<details>
+<summary>全部 3 个已合并的 RAGFlow PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15691](https://github.com/infiniflow/ragflow/pull/15691) | 跳过空的 agent switch 条件，空分支判断不会让有效的后续 agent 流程崩掉或卡住。 |
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15601](https://github.com/infiniflow/ragflow/pull/15601) | Docling native 解析没产出 chunk 时降级，文档还能出可用内容，而不是空解析。 |
+| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15696](https://github.com/infiniflow/ragflow/pull/15696) | 重复的 n-hop GraphRAG 边保留最强的 PageRank 分，路径顺序覆盖不了排序。 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 OpenAI Python SDK PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | [#3401](https://github.com/openai/openai-python/pull/3401) | 给 vector-store 文件轮询加上界，卡住的上传不再让客户端永远空转 |
+
+</details>
+<details>
+<summary>全部 9 个已合并的 Strands Agents SDK PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2400](https://github.com/strands-agents/harness-sdk/pull/2400) | 支持非流式 OpenAI chat completions |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2340](https://github.com/strands-agents/harness-sdk/pull/2340) | 并发的 tool result 按请求顺序回填，并行执行不会打乱模型看到的输出顺序。 |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2353](https://github.com/strands-agents/harness-sdk/pull/2353) | 处理 Gemini safety-blocked metadata：缺失 token 计数时安全归零，并把 safety stop 映射为 guardrail intervention |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2823](https://github.com/strands-agents/harness-sdk/pull/2823) | 空 model stream 时避免 `UnboundLocalError` |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2354](https://github.com/strands-agents/harness-sdk/pull/2354) | 读 OpenAI 兼容 vLLM 流里的 `delta.reasoning`，reasoning 输出过了 provider 转换也不丢。 |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2306](https://github.com/strands-agents/harness-sdk/pull/2306) | 规范化 3gp 视频格式 |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | 处理空的 Bedrock content block |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | 传递 structured output 的请求参数 |
+| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | 显式映射 webp 图片 |
+
+</details>
+<details>
+<summary>全部 2 个已合并的 LMCache PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | MP store/retrieve 期间留住 producer 侧的 CUDA IPC event，别让 daemon 拿着已回收的 handle 去恢复。 |
+| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | MP KV transfer 处理 HND 这种 GPU KV layout，之前这种排布会被算错。 |
+
+</details>
+<details>
+<summary>全部 9 个已合并的 AgentENV PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | 优雅交接在 RPC 排干后释放 leader 租约；forced-stop 不证明处理器已返回时改为等待租约过期，避免在途 RPC 观察到提前让渡。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | 在 compose-go 解析出有效 Compose 文件路径后缓冲 stdin，让 `COMPOSE_FILE` 选中的 `-` 条目重放到 unresolved project loader 而不是被丢弃 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | 共享 template、volume 和 image catalog 请求改为 sandbox-agnostic，网关调度不再把它们固定到某个 sandbox 的容量上。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | 选举恢复上下文取消时停止派发排队的节点快照拉取，不发布旧任期的迟到观测，也不中断已进入摄取回调的工作。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | 严格集群列表中先保留触发取消的节点错误，避免兄弟请求的取消错误抢先覆盖，让可操作的 4xx 不再被泛化成 502。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | 在配置校验时拒绝零或负数的网关请求超时，避免普通请求一启动就被取消。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | v2 sandbox 列表与 X-Total-Running 按每个 sandbox 对外上报的状态过滤和计数，覆盖处于过渡状态的 running 与 paused。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | 让 Go 服务 CI 的测试目标覆盖共享控制面包，包括配置回归测试。 |
+
+</details>
+<details>
+<summary>全部 2 个已合并的 FlashInfer PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2756](https://github.com/flashinfer-ai/flashinfer/pull/2756) | 修复 autotuner 在输入 tensor 为 `None` 时崩溃（fixes #2749） |
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | [#2772](https://github.com/flashinfer-ai/flashinfer/pull/2772) | 修复编译错误：CUTLASS 头文件缺少 `<optional>` include 导致 `std::optional` 未定义 |
+
+</details>
+<details>
+<summary>全部 3 个已合并的 Pydantic AI PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5474](https://github.com/pydantic/pydantic-ai/pull/5474) | 接受 Vercel AI dynamic-tool 消息里的 `providerExecuted` 和 `title`，严格校验下也留住 provider 元数据。 |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5694](https://github.com/pydantic/pydantic-ai/pull/5694) | 修复 `MCPToolset(http_client=...)` 与 FastMCP 的兼容问题，避免把 `follow_redirects` 泄漏给调用方提供的 HTTP client factory |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5695](https://github.com/pydantic/pydantic-ai/pull/5695) | 在 completions 里转发 penalties 参数 |
 
 </details>
 <details>
@@ -2446,72 +2573,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 9 个已合并的 Strands Agents SDK PR</summary>
+<summary>全部 1 个已合并的 FastMCP PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2400](https://github.com/strands-agents/harness-sdk/pull/2400) | 支持非流式 OpenAI chat completions |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2340](https://github.com/strands-agents/harness-sdk/pull/2340) | 并发的 tool result 按请求顺序回填，并行执行不会打乱模型看到的输出顺序。 |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2353](https://github.com/strands-agents/harness-sdk/pull/2353) | 处理 Gemini safety-blocked metadata：缺失 token 计数时安全归零，并把 safety stop 映射为 guardrail intervention |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2823](https://github.com/strands-agents/harness-sdk/pull/2823) | 空 model stream 时避免 `UnboundLocalError` |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2354](https://github.com/strands-agents/harness-sdk/pull/2354) | 读 OpenAI 兼容 vLLM 流里的 `delta.reasoning`，reasoning 输出过了 provider 转换也不丢。 |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2306](https://github.com/strands-agents/harness-sdk/pull/2306) | 规范化 3gp 视频格式 |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2656](https://github.com/strands-agents/harness-sdk/pull/2656) | 处理空的 Bedrock content block |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2396](https://github.com/strands-agents/harness-sdk/pull/2396) | 传递 structured output 的请求参数 |
-| [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | [#2304](https://github.com/strands-agents/harness-sdk/pull/2304) | 显式映射 webp 图片 |
-
-</details>
-<details>
-<summary>全部 2 个已合并的 MarkItDown PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2017](https://github.com/microsoft/markitdown/pull/2017) | DOCX 转换保留下划线文本：补默认 `u` 样式映射，并让下划线标记保留进 Markdown 输出 |
-| [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | [#2064](https://github.com/microsoft/markitdown/pull/2064) | 兼容老旧 XLSX 里的 `showZeroes` 视图属性（openpyxl 3.1+ 只认 `showZeros`），老文件不再 TypeError 拒读 |
-
-</details>
-<details>
-<summary>全部 8 个已合并的 MCP Toolbox PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3604](https://github.com/googleapis/mcp-toolbox/pull/3604) | BigQuery search-catalog 工具现在执行 `allowedDatasets` 白名单，白名单外的目录元数据不再随搜索返回 |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3531](https://github.com/googleapis/mcp-toolbox/pull/3531) | 校验 Looker explore_references 的结构，非法输入不再 panic |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3520](https://github.com/googleapis/mcp-toolbox/pull/3520) | SSE handler 遇到不支持 http.Flusher 的 writer 时渲染 500 却没 return，nil flusher 在第一次 Flush 直接 panic；现在渲染完就返回 |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3512](https://github.com/googleapis/mcp-toolbox/pull/3512) | array/map 参数类型报错时带上导致出错的具体值 |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3516](https://github.com/googleapis/mcp-toolbox/pull/3516) | 参数 type 字段不是字符串时返回错误，而不是 panic |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3446](https://github.com/googleapis/mcp-toolbox/pull/3446) | Cassandra 的 RunSQL 和 Neo4j 的 RunQuery 在空结果时返回空切片而不是 nil，序列化为 `[]` 而不是 `null` |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3738](https://github.com/googleapis/mcp-toolbox/pull/3738) | execute_sql 保留 BigQuery 原生错误分类，模拟服务账号的 403 按客户端错误上报告别笼统 500 |
-| [MCP Toolbox](https://github.com/googleapis/mcp-toolbox) (16.2k★) | [#3416](https://github.com/googleapis/mcp-toolbox/pull/3416) | 补充 execute_sql 最小权限配置的文档 |
-
-</details>
-<details>
-<summary>全部 2 个已合并的 LMCache PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | MP store/retrieve 期间留住 producer 侧的 CUDA IPC event，别让 daemon 拿着已回收的 handle 去恢复。 |
-| [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | MP KV transfer 处理 HND 这种 GPU KV layout，之前这种排布会被算错。 |
-
-</details>
-<details>
-<summary>全部 3 个已合并的 Pydantic AI PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5474](https://github.com/pydantic/pydantic-ai/pull/5474) | 接受 Vercel AI dynamic-tool 消息里的 `providerExecuted` 和 `title`，严格校验下也留住 provider 元数据。 |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5694](https://github.com/pydantic/pydantic-ai/pull/5694) | 修复 `MCPToolset(http_client=...)` 与 FastMCP 的兼容问题，避免把 `follow_redirects` 泄漏给调用方提供的 HTTP client factory |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | [#5695](https://github.com/pydantic/pydantic-ai/pull/5695) | 在 completions 里转发 penalties 参数 |
-
-</details>
-<details>
-<summary>全部 3 个已合并的 Mem0 PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5416](https://github.com/mem0ai/mem0/pull/5416) | 修复 S3 Vectors entity index 命名，避免 agent memory 写入因 AWS index-name 校验失败 |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5383](https://github.com/mem0ai/mem0/pull/5383) | OpenClaw CLI metadata 注册时跳过 runtime setup，插件发现阶段不再重复注册运行时副作用。 |
-| [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | [#5380](https://github.com/mem0ai/mem0/pull/5380) | 暴露 Qdrant 的 `https` 选项，自托管的 HTTP 集群用 API key 认证就行，不用被逼进 TLS client 模式。 |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297) | 构建工具 schema 时保留必需的 discriminator tag，union 参数才还有效。 |
 
 </details>
 <details>
@@ -2520,72 +2586,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (17.5k★) | [#5109](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5109) | 把 dsh-tool-reading-map 和 dsh-tool-radar 收录进 DeepSeek Harness 插件索引 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 Agno PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Agno](https://github.com/agno-agi/agno) (41.8k★) | [#8131](https://github.com/agno-agi/agno/pull/8131) | 保留非哨兵工具参数字符串里的空白，同时继续只对精确的 None / True / False 哨兵做归一化 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 DSPy PR</summary>
-
-| 项目 | PR | 修复内容 |
-| --- | --- | --- |
-| [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | [#9864](https://github.com/stanfordnlp/dspy/pull/9864) | 传播同步流式错误：同步流式迭代器里抛出的异常此前被吞掉，调用方完全看不到，现在正常上抛。 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 OpenAI Python SDK PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | [#3401](https://github.com/openai/openai-python/pull/3401) | 给 vector-store 文件轮询加上界，卡住的上传不再让客户端永远空转 |
-
-</details>
-<details>
-<summary>全部 9 个已合并的 AgentENV PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | 优雅交接在 RPC 排干后释放 leader 租约；forced-stop 不证明处理器已返回时改为等待租约过期，避免在途 RPC 观察到提前让渡。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | 在 compose-go 解析出有效 Compose 文件路径后缓冲 stdin，让 `COMPOSE_FILE` 选中的 `-` 条目重放到 unresolved project loader 而不是被丢弃 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | 共享 template、volume 和 image catalog 请求改为 sandbox-agnostic，网关调度不再把它们固定到某个 sandbox 的容量上。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | 选举恢复上下文取消时停止派发排队的节点快照拉取，不发布旧任期的迟到观测，也不中断已进入摄取回调的工作。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | 严格集群列表中先保留触发取消的节点错误，避免兄弟请求的取消错误抢先覆盖，让可操作的 4xx 不再被泛化成 502。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | 在配置校验时拒绝零或负数的网关请求超时，避免普通请求一启动就被取消。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | v2 sandbox 列表与 X-Total-Running 按每个 sandbox 对外上报的状态过滤和计数，覆盖处于过渡状态的 running 与 paused。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | 让 Go 服务 CI 的测试目标覆盖共享控制面包，包括配置回归测试。 |
-
-</details>
-<details>
-<summary>全部 3 个已合并的 RAGFlow PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15691](https://github.com/infiniflow/ragflow/pull/15691) | 跳过空的 agent switch 条件，空分支判断不会让有效的后续 agent 流程崩掉或卡住。 |
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15601](https://github.com/infiniflow/ragflow/pull/15601) | Docling native 解析没产出 chunk 时降级，文档还能出可用内容，而不是空解析。 |
-| [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | [#15696](https://github.com/infiniflow/ragflow/pull/15696) | 重复的 n-hop GraphRAG 边保留最强的 PageRank 分，路径顺序覆盖不了排序。 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 Kimi Code PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) | 通过 status_line 配置自定义 TUI 底部状态栏（仿 codex / claude code 的 footer 形态） |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 FastMCP PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [FastMCP](https://github.com/PrefectHQ/fastmcp) (27.8k★) | [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297) | 构建工具 schema 时保留必需的 discriminator tag，union 参数才还有效。 |
 
 </details>
 <details>
@@ -2606,14 +2606,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 4 个已合并的 LightRAG PR</summary>
+<summary>全部 1 个已合并的 Kimi Code PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3031](https://github.com/HKUDS/LightRAG/pull/3031) | 从 Docling 异步结果 envelope 里抽出 Markdown 正文，RAG chunk 拿到干净文本，不混 JSON/base64 噪声。 |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3123](https://github.com/HKUDS/LightRAG/pull/3123) | 把 API 文档配色和暗色主题同步，endpoint 示例在 dark mode 下也读得清。 |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3206](https://github.com/HKUDS/LightRAG/pull/3206) | PostgreSQL 表存在性检查尊重 `search_path`，非 public schema 在迁移、建表前就能识别对。 |
-| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#2796](https://github.com/HKUDS/LightRAG/pull/2796) | 修复 `None` file_path 传播为 `unknown_source`：补 #2793 遗漏的处理层 |
+| [Kimi Code](https://github.com/MoonshotAI/kimi-code) (7.0k★) | [#2255](https://github.com/MoonshotAI/kimi-code/pull/2255) | 通过 status_line 配置自定义 TUI 底部状态栏（仿 codex / claude code 的 footer 形态） |
 
 </details>
 <details>
@@ -2626,13 +2623,22 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 3 个已合并的 OpenHands SDK PR</summary>
+<summary>全部 4 个已合并的 LightRAG PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3248](https://github.com/OpenHands/software-agent-sdk/pull/3248) | 用 RLock 串行化 LiteLLM `modify_params` 的保存、设置和恢复，避免并发 completion 泄漏全局参数状态 |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3247](https://github.com/OpenHands/software-agent-sdk/pull/3247) | 用 `git rev-parse --git-dir` 校验 git workspace，坏掉的嵌套 repo 打不崩 `/api/git/changes`。 |
-| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3225](https://github.com/OpenHands/software-agent-sdk/pull/3225) | remote completion 日志按 UTF-8 写，中文和非 ASCII 输出在本地回放、排查时不乱码。 |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3031](https://github.com/HKUDS/LightRAG/pull/3031) | 从 Docling 异步结果 envelope 里抽出 Markdown 正文，RAG chunk 拿到干净文本，不混 JSON/base64 噪声。 |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3123](https://github.com/HKUDS/LightRAG/pull/3123) | 把 API 文档配色和暗色主题同步，endpoint 示例在 dark mode 下也读得清。 |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#3206](https://github.com/HKUDS/LightRAG/pull/3206) | PostgreSQL 表存在性检查尊重 `search_path`，非 public schema 在迁移、建表前就能识别对。 |
+| [LightRAG](https://github.com/HKUDS/LightRAG) (39.1k★) | [#2796](https://github.com/HKUDS/LightRAG/pull/2796) | 修复 `None` file_path 传播为 `unknown_source`：补 #2793 遗漏的处理层 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 OpenHarness PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | [#185](https://github.com/HKUDS/OpenHarness/pull/185) | TUI tab 补全三合一修复：光标跳回、去除尾部空格、接受 `/quit` 别名 |
 
 </details>
 <details>
@@ -2652,19 +2658,19 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 1 个已合并的 OpenHarness PR</summary>
+<summary>全部 9 个已合并的 OSWorld PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [OpenHarness](https://github.com/HKUDS/OpenHarness) (15.5k★) | [#185](https://github.com/HKUDS/OpenHarness/pull/185) | TUI tab 补全三合一修复：光标跳回、去除尾部空格、接受 `/quit` 别名 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 Google Gen AI SDK PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | [#2564](https://github.com/googleapis/python-genai/pull/2564) | 让 Live Music API key 不再进入 websocket URL query，改由请求 header 承载，避免密钥出现在日志和代理路径里 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1018](https://github.com/xlang-ai/OSWorld/pull/1018) | 把预算耗尽强制停止与显式 FAIL 分开：为 OWL、OWL15、Mano、DART、GTA1、GTA15 与 MobileAgent v3 的强制停止加 `forced_max_steps` 标记，并在预算边界保留模型已给出的终止动作 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#879](https://github.com/xlang-ai/OSWorld/pull/879) | 用统一的 presentation 加载入口把畸形 Impress 提交记 0 分：guest 结果缺失与损坏 PPTX 字节返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#933](https://github.com/xlang-ai/OSWorld/pull/933) | 不可读的文本、JSON 与 PDF 提交记 0 分：畸形 guest 字节或 JSON 返回 0，参考文件与规则错误仍然抛出，本地缓存缺失仍按错误处理 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | PDF 评测把坏提交与评测错误分开：候选 PDF 缺失或损坏记 0 分，参考文件不可读与规则错误仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | 会议城市工作簿不可读时记 0 分而不是进入可重试评测错误，预期规则错误仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1000](https://github.com/xlang-ai/OSWorld/pull/1000) | 畸形 Thunderbird 提交记 0 分：非法 UTF-8、畸形偏好 JSON、类型不匹配以及记录外的 filter 字段返回 0，本地文件缺失仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#1016](https://github.com/xlang-ai/OSWorld/pull/1016) | 把 EvoCUA 的强制停止与解析失败和显式 infeasible 决定分开：S2 预算停止带 `forced_max_steps` 标记，S1 无代码块时不再生成动作，runner 接受结构化终止动作 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | 畸形 VLC 状态与 vlcrc 提交记 0 分：空、截断、非 UTF-8 或缺 `<state>` 的状态文件与非 UTF-8 vlcrc 返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | 畸形嵌入 DOCX 图片提交记 0 分：候选内损坏图片返回 0，参考图损坏仍抛出 ValueError，正常图片比较与缩放路径不变 |
 
 </details>
 <details>
@@ -2708,23 +2714,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 5 个已合并的 OSWorld PR</summary>
+<summary>全部 1 个已合并的 Google Gen AI SDK PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#879](https://github.com/xlang-ai/OSWorld/pull/879) | 用统一的 presentation 加载入口把畸形 Impress 提交记 0 分：guest 结果缺失与损坏 PPTX 字节返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#874](https://github.com/xlang-ai/OSWorld/pull/874) | PDF 评测把坏提交与评测错误分开：候选 PDF 缺失或损坏记 0 分，参考文件不可读与规则错误仍然抛出 |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#875](https://github.com/xlang-ai/OSWorld/pull/875) | 会议城市工作簿不可读时记 0 分而不是进入可重试评测错误，预期规则错误仍然抛出 |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#935](https://github.com/xlang-ai/OSWorld/pull/935) | 畸形 VLC 状态与 vlcrc 提交记 0 分：空、截断、非 UTF-8 或缺 `<state>` 的状态文件与非 UTF-8 vlcrc 返回 0，本地缓存 I/O 错误与坏规则仍然抛出 |
-| [OSWorld](https://github.com/xlang-ai/OSWorld) (3.3k★) | [#993](https://github.com/xlang-ai/OSWorld/pull/993) | 畸形嵌入 DOCX 图片提交记 0 分：候选内损坏图片返回 0，参考图损坏仍抛出 ValueError，正常图片比较与缩放路径不变 |
-
-</details>
-<details>
-<summary>全部 1 个已合并的 yalantinglibs PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | [#1236](https://github.com/alibaba/yalantinglibs/pull/1236) | 变参序列化的 metainfo 检查改为覆盖完整参数类型，不再只看第一个参数；Release 构建下，已存在以及显式为空的 compatible 字段都不会再被反序列化成 absent |
+| [Google Gen AI SDK](https://github.com/googleapis/python-genai) (3.9k★) | [#2564](https://github.com/googleapis/python-genai/pull/2564) | 让 Live Music API key 不再进入 websocket URL query，改由请求 header 承载，避免密钥出现在日志和代理路径里 |
 
 </details>
 <details>
@@ -2736,11 +2730,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 1 个已合并的 EvalScope PR</summary>
+<summary>全部 1 个已合并的 yalantinglibs PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | [#1381](https://github.com/modelscope/evalscope/pull/1381) | 从 OpenAI 风格的 text content block 里读 SciCode 的 assistant 答案，scorer prompt 拿到真答案而不是空字段。 |
+| [yalantinglibs](https://github.com/alibaba/yalantinglibs) (2.2k★) | [#1236](https://github.com/alibaba/yalantinglibs/pull/1236) | 变参序列化的 metainfo 检查改为覆盖完整参数类型，不再只看第一个参数；Release 构建下，已存在以及显式为空的 compatible 字段都不会再被反序列化成 absent |
 
 </details>
 <details>
@@ -2749,6 +2743,24 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
 | [FastEmbed](https://github.com/qdrant/fastembed) (3.2k★) | [#647](https://github.com/qdrant/fastembed/pull/647) | 模型 tar 包解包拒绝不安全路径，构造过的压缩包不能再写出缓存目录之外 |
+
+</details>
+<details>
+<summary>全部 3 个已合并的 OpenHands SDK PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3248](https://github.com/OpenHands/software-agent-sdk/pull/3248) | 用 RLock 串行化 LiteLLM `modify_params` 的保存、设置和恢复，避免并发 completion 泄漏全局参数状态 |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3247](https://github.com/OpenHands/software-agent-sdk/pull/3247) | 用 `git rev-parse --git-dir` 校验 git workspace，坏掉的嵌套 repo 打不崩 `/api/git/changes`。 |
+| [OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) (1.0k★) | [#3225](https://github.com/OpenHands/software-agent-sdk/pull/3225) | remote completion 日志按 UTF-8 写，中文和非 ASCII 输出在本地回放、排查时不乱码。 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 EvalScope PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [EvalScope](https://github.com/modelscope/evalscope) (3.2k★) | [#1381](https://github.com/modelscope/evalscope/pull/1381) | 从 OpenAI 风格的 text content block 里读 SciCode 的 assistant 答案，scorer prompt 拿到真答案而不是空字段。 |
 
 </details>
 
