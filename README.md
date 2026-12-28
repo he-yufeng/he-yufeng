@@ -87,8 +87,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor hub-kwarg passthrough |  |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | Settings persistence: keep custom LLM base URLs |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **17** | Team-run permission inheritance, Windows subprocess windows, skill sourcing | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) Commit denied and external tool results to the live context before yielding ToolResultEndEvent, so closing the stream at that event leaves the tool call in the correct finished state. |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | Team-run permission inheritance, Windows subprocess windows, skill sourcing |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
@@ -763,18 +763,12 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 1 merged llama.cpp PR</summary>
+<summary>All 17 merged AgentScope PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | Reject partial media truncation in server ingestion instead of letting a cut-off image or audio segment reach the model as if it were whole |
-
-</details>
-<details>
-<summary>All 15 merged AgentScope PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) | Commit denied and external tool results to the live context before yielding ToolResultEndEvent, so closing the stream at that event leaves the tool call in the correct finished state. |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4943](https://github.com/agentscope-ai/agentscope/pull/4943) | Commit the completed model response to agent.state.context before yielding ModelCallEndEvent and block end events, so closing the reply stream at that event keeps the assistant reply in history. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | Hint the agent after repeated identical tool errors instead of letting it loop the same failing call, breaking stuck tool-error cycles |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | Inherit the leader's permission rules in team runs, so delegated agents keep the same workspace and file-access limits. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | Split AG-UI SSE frames on protocol line endings only (CR/LF/CRLF), so literal U+2028/U+2029/U+0085 inside a JSON text delta no longer breaks framing and drops TEXT_MESSAGE_CONTENT |
@@ -790,6 +784,14 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | Keep literal example annotations when flattening tool schemas, including nested keys that look like JSON Schema references. |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Hide Bash tool subprocess windows on Windows with `CREATE_NO_WINDOW`, while leaving non-Windows process creation unchanged |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | Reset each TeamPipeline member's context and summary before yielding the leader's completed reply, so a client stopping at ReplyEndEvent cannot leave previous history for the next assignment. |
+
+</details>
+<details>
+<summary>All 1 merged llama.cpp PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | Reject partial media truncation in server ingestion instead of letting a cut-off image or audio segment reach the model as if it were whole |
 
 </details>
 <details>
@@ -1475,8 +1477,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor 丢失 hub 参数透传 |  |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | 设置持久化：保留自定义 LLM base URL |  |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **17** | 团队运行权限继承、Windows 子进程窗口、skill 来源 | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) 在产生 ToolResultEndEvent 前先把被拒绝和外部执行的工具结果提交到实时上下文，调用方在事件处关闭流后工具调用不再停留在旧的 ASKING/PENDING 状态。 |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
-| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **15** | 团队运行权限继承、Windows 子进程窗口、skill 来源 |  |
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
@@ -2151,18 +2153,12 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 1 个已合并的 llama.cpp PR</summary>
+<summary>全部 17 个已合并的 AgentScope PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | server 摄入链路拒绝在媒体块内部截断，被切断的图片或音频片段不再冒充完整输入送进模型 |
-
-</details>
-<details>
-<summary>全部 15 个已合并的 AgentScope PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) | 在产生 ToolResultEndEvent 前先把被拒绝和外部执行的工具结果提交到实时上下文，调用方在事件处关闭流后工具调用不再停留在旧的 ASKING/PENDING 状态。 |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4943](https://github.com/agentscope-ai/agentscope/pull/4943) | 在产生 ModelCallEndEvent 和块结束事件前先把已完成的模型响应写入 agent.state.context，调用方在此处关闭回复流后历史仍保留助手回复。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1816](https://github.com/agentscope-ai/agentscope/pull/1816) | agent 连续撞同一个工具错误时给出提示而不是放任它循环同一个失败调用，打破卡死的工具错误循环 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1815](https://github.com/agentscope-ai/agentscope/pull/1815) | team run 里继承 leader 的权限规则，delegated agent 守着和 leader 一样的 workspace、文件访问约束。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4802](https://github.com/agentscope-ai/agentscope/pull/4802) | AG-UI SSE 帧只按协议换行符（CR/LF/CRLF）拆分，JSON 文本增量里的 U+2028/U+2029/U+0085 不再截断帧、丢掉 TEXT_MESSAGE_CONTENT |
@@ -2178,6 +2174,14 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4477](https://github.com/agentscope-ai/agentscope/pull/4477) | 展平工具 schema 时保留字面 example，包括形似 schema 引用的嵌套键。 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#1717](https://github.com/agentscope-ai/agentscope/pull/1717) | Windows 上启动 Bash tool 子进程时使用 `CREATE_NO_WINDOW`，避免工具执行弹出控制台窗口 |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | [#4708](https://github.com/agentscope-ai/agentscope/pull/4708) | 在发出 leader 完成回复事件前重置 TeamPipeline 成员的上下文与摘要，客户端收到 ReplyEndEvent 就停流时下一轮也不再带着旧历史。 |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 llama.cpp PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | [#24076](https://github.com/ggml-org/llama.cpp/pull/24076) | server 摄入链路拒绝在媒体块内部截断，被切断的图片或音频片段不再冒充完整输入送进模型 |
 
 </details>
 <details>
