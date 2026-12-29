@@ -93,9 +93,9 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **12** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | File search survives the open-tabs host RPC being down |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | Proxy logging: verbose logger sources missing from INFO output |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK session caching and message-to-tool-call transition ordering |  |
@@ -105,8 +105,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **7** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | Colocated weight-sync rank derivation across DP/TP |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | Dataset-prep fail-fast and vLLM special-token preservation |  |
@@ -841,6 +841,25 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 12 merged cherry-studio PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30549](https://github.com/CherryHQ/cherry-studio/pull/30549) | Resolve known built-in tool labels through a static map and skip i18n lookup for unknown or external MCP tool names, so streaming sessions stop flooding `Missing key:` errors while genuinely missing translations still log |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | Track a monotonic draft revision per session so a stale tab's final unmount flush only writes while the cache still holds that composer's expected revision, instead of overwriting a newer draft saved from another tab |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | Preserve surrogate pairs at truncation boundaries so a multi-byte character isn't split into invalid halves. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | Keep formula copy working in release builds: the markdown styles entry was tree-shaken out of the production bundle, taking KaTeX's copy listener with it. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | Derive Goal Mode turn origin from durable history: locate the latest user or marker entry instead of trusting the nextOrigin side channel, so the first goal round is no longer mislabeled background-work. |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | Keep bare-URL markdown reference lines in citations instead of dropping them |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | Count images nested in `tool_result` blocks when estimating API-gateway token usage, so multimodal tool results are no longer under-counted |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | Expose Delete local files for paused or partially downloaded local models with retained files or pending installs, reusing the existing confirmed removal flow |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
+
+</details>
+<details>
 <summary>All 30 merged Inspect AI PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -889,24 +908,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | Reject conflicting fused LoRA rank or alpha between a ready KT manifest and serving configuration before conversion writes any output. |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | Run standalone kt-kernel CI tests with the suite's interpreter and prepend the suite path to PYTHONPATH so helper imports resolve. |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | Validate V4 LoRA projections and A/B shapes against the base manifest before creating the export directory. |
-</details>
-<details>
-<summary>All 11 merged cherry-studio PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | Track a monotonic draft revision per session so a stale tab's final unmount flush only writes while the cache still holds that composer's expected revision, instead of overwriting a newer draft saved from another tab |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | Preserve surrogate pairs at truncation boundaries so a multi-byte character isn't split into invalid halves. |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | Keep formula copy working in release builds: the markdown styles entry was tree-shaken out of the production bundle, taking KaTeX's copy listener with it. |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | Derive Goal Mode turn origin from durable history: locate the latest user or marker entry instead of trusting the nextOrigin side channel, so the first goal round is no longer mislabeled background-work. |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | Keep bare-URL markdown reference lines in citations instead of dropping them |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | Count images nested in `tool_result` blocks when estimating API-gateway token usage, so multimodal tool results are no longer under-counted |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | Drop Ideogram `data[]` items without a usable URL in the aihubmix path instead of rendering broken images |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | Expose Delete local files for paused or partially downloaded local models with retained files or pending installs, reusing the existing confirmed removal flow |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | Resolve the .d.ts icon for uppercase extensions |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | Roll relative time up at the unit boundary |
-
 </details>
 <details>
 <summary>All 1 merged Cline PR</summary>
@@ -999,6 +1000,20 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 7 merged vllm-omni PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Match `audioop` G.711 fallback encoding on Python 3.13+ with the 14-bit µ-law segment thresholds, bias, and saturation path, and one's-complement negative A-law magnitudes so `-32768` no longer wraps |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
+
+</details>
+<details>
 <summary>All 9 merged LiveKit Agents PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -1012,19 +1027,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#5872](https://github.com/livekit/agents/pull/5872) | Map ElevenLabs server-VAD committed transcripts to `END_OF_SPEECH`, so a realtime turn closes without a manual empty commit. |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#6124](https://github.com/livekit/agents/pull/6124) | Normalize two-digit years in GetDOBTask |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#5887](https://github.com/livekit/agents/pull/5887) | Delete trimmed empty audio items |
-
-</details>
-<details>
-<summary>All 6 merged vllm-omni PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
 
 </details>
 <details>
@@ -1485,9 +1487,9 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **12** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **11** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [Cline](https://github.com/cline/cline) (66.7k★) | **1** | open-tabs 宿主 RPC 挂掉时文件搜索仍可用 |  |
 | [LiteLLM](https://github.com/BerriAI/litellm) (57.1k★) | **1** | 代理日志：INFO 输出丢失 verbose logger 来源 |  |
 | [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (15.5k★) | **10** | ADK 会话缓存与文本到工具调用的过渡顺序 |  |
@@ -1497,8 +1499,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **7** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **6** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | colocated 权重同步的 DP/TP rank 推导 |  |
 | [TRL](https://github.com/huggingface/trl) (19.1k★) | **2** | 数据准备快速失败与 vLLM 特殊 token 保留 |  |
@@ -2233,6 +2235,25 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 12 个已合并的 cherry-studio PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30549](https://github.com/CherryHQ/cherry-studio/pull/30549) | 已知内置工具改为经静态映射解析标签键，未知工具和外部 MCP 工具直接走回退标题，不再每次渲染都查不存在的 locale key；流式会话里的 `Missing key:` 报错刷屏消失，真正缺失的翻译仍会记录 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | 按会话记录单调递增的草稿修订号，旧标签页的卸载收尾只在缓存仍持有该页预期修订号时写回，不再覆盖同一会话另一标签页保存的更新草稿 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | 在截断边界保住 surrogate pair，多字节字符不会被切成半个非法字符。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | 让正式构建的公式复制重新可用：markdown styles 入口被生产构建 tree-shake 掉，连带丢了 KaTeX 的复制监听器。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | 从 durable history 推导 Goal Mode 回合来源：定位最近的 user 或 marker 记录，不再信任 nextOrigin 旁路，避免首个 goal round 被误标为 background-work。 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | 保留 citations 里的纯 URL markdown 引用行,不再丢弃 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | 估算 API 网关 token 用量时把嵌套在 `tool_result` 里的图片计入，多模态工具结果不再被少算 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | 暂停或部分下载的本地模型保留残留文件或处于 pending 安装时，也在 More 菜单提供删除本地文件，复用现有确认删除流程 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
+
+</details>
+<details>
 <summary>全部 30 个已合并的 Inspect AI PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2281,24 +2302,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2290](https://github.com/kvcache-ai/ktransformers/pull/2290) | KT manifest 的融合 LoRA rank/alpha 与服务配置冲突时，转换在写出产物前直接拒绝。 |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2321](https://github.com/kvcache-ai/ktransformers/pull/2321) | 独立运行的 kt-kernel CI 测试改用测试套件解释器，并把套件路径加入 PYTHONPATH 以便导入辅助模块。 |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | [#2315](https://github.com/kvcache-ai/ktransformers/pull/2315) | 导出 V4 LoRA 前按基础 manifest 校验投影与 A/B 形状，失败时不再留下输出目录。 |
-</details>
-<details>
-<summary>全部 11 个已合并的 cherry-studio PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29921](https://github.com/CherryHQ/cherry-studio/pull/29921) | 按会话记录单调递增的草稿修订号，旧标签页的卸载收尾只在缓存仍持有该页预期修订号时写回，不再覆盖同一会话另一标签页保存的更新草稿 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16352](https://github.com/CherryHQ/cherry-studio/pull/16352) | 在截断边界保住 surrogate pair，多字节字符不会被切成半个非法字符。 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#18711](https://github.com/CherryHQ/cherry-studio/pull/18711) | 让正式构建的公式复制重新可用：markdown styles 入口被生产构建 tree-shake 掉，连带丢了 KaTeX 的复制监听器。 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#29231](https://github.com/CherryHQ/cherry-studio/pull/29231) | 从 durable history 推导 Goal Mode 回合来源：定位最近的 user 或 marker 记录，不再信任 nextOrigin 旁路，避免首个 goal round 被误标为 background-work。 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16454](https://github.com/CherryHQ/cherry-studio/pull/16454) | 保留 citations 里的纯 URL markdown 引用行,不再丢弃 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17106](https://github.com/CherryHQ/cherry-studio/pull/17106) | 估算 API 网关 token 用量时把嵌套在 `tool_result` 里的图片计入，多模态工具结果不再被少算 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16358](https://github.com/CherryHQ/cherry-studio/pull/16358) | aihubmix 路径丢弃 Ideogram 里没有可用 URL 的 `data[]` 项,不再渲染坏图 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30345](https://github.com/CherryHQ/cherry-studio/pull/30345) | 暂停或部分下载的本地模型保留残留文件或处于 pending 安装时，也在 More 菜单提供删除本地文件，复用现有确认删除流程 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16361](https://github.com/CherryHQ/cherry-studio/pull/16361) | 为大写扩展名正确解析 `.d.ts` 图标 |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#16217](https://github.com/CherryHQ/cherry-studio/pull/16217) | 相对时间在单位边界正确进位 |
-
 </details>
 <details>
 <summary>全部 1 个已合并的 Cline PR</summary>
@@ -2391,6 +2394,20 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 7 个已合并的 vllm-omni PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Python 3.13+ 没有 `audioop` 时，numpy 回退编码器改用与 `audioop` 一致的 14 位 µ-law 阈值、bias 和饱和规则，A-law 负幅值改走反码，`-32768` 不再回绕 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
+
+</details>
+<details>
 <summary>全部 9 个已合并的 LiveKit Agents PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2404,19 +2421,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#5872](https://github.com/livekit/agents/pull/5872) | 把 ElevenLabs server-VAD 的 committed transcript 映射成 `END_OF_SPEECH`，realtime turn 不用手动空 commit 才结束。 |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#6124](https://github.com/livekit/agents/pull/6124) | `GetDOBTask` 里规范化两位数年份 |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | [#5887](https://github.com/livekit/agents/pull/5887) | 删除裁剪后为空的 audio item |
-
-</details>
-<details>
-<summary>全部 6 个已合并的 vllm-omni PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
 
 </details>
 <details>
