@@ -103,9 +103,9 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | Dependency hygiene: zod declared where servers import it |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | Team-reviewer resolution and read-only surface hygiene |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | Report effective Blaxel timeouts instead of defaults |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **8** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | File-format conversion correctness: DOCX underline preservation, legacy XLSX tolerance |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | Training-prep and sampling robustness: DPO crashes, 0-fps video, CI repair |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **7** | Duplex Realtime scaling, sleep admission, diffusion runtime and engine configuration |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | Realtime voice plumbing: stream-retry recreation, provider status parsing, STT errors | [#6000](https://github.com/livekit/agents/pull/6000) Skip context replay on resumed realtime sessions so a resumed Gemini session stops re-reading its own history back as fresh turns |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | Memory-store backends: S3 Vectors index naming, Qdrant https option |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | Colocated weight-sync rank derivation across DP/TP |  |
@@ -978,6 +978,21 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 8 merged vllm-omni PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#13106](https://github.com/vllm-project/vllm-omni/pull/13106) | Release unread NIXL pending payloads when a finished request leaves the data plane: `cleanup_prefix()` releases only unclaimed keys with a bare numeric chunk suffix through the existing release path, while claimed payloads stay until their completion ACK and live requests keep deferred release |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Match `audioop` G.711 fallback encoding on Python 3.13+ with the 14-bit µ-law segment thresholds, bias, and saturation path, and one's-complement negative A-law magnitudes so `-32768` no longer wraps |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
+
+</details>
+<details>
 <summary>All 2 merged MarkItDown PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -997,20 +1012,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | Different-format images collided in the temp image cache; folded mode and size into the key. |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` was flattening non-string prefix elements, stripping the structured content out of templated system prompts. |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | Refresh wandb in the CUDA test container setup, unbreaking the repo-wide CI an old baked wandb had poisoned against protobuf 7.x |
-
-</details>
-<details>
-<summary>All 7 merged vllm-omni PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | Preserve 45 non-parallel diffusion engine arguments through `OmniEngineArgs.from_cli_args`, so explicitly configured stage settings reach the diffusion engine instead of being silently dropped by the dataclass filter; unset values remain unset |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | Keep duplex Realtime deltas O(1) by appending to response projections and materializing stored history only at retrieval and truncate boundaries, instead of rejoining transcripts and deduplicating the full audio-mark history on every delta; truncate acknowledgements now apply once at a boundary instead of risking a second cut |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Build Qwen3-Omni Thinker PP-capture tensors without dict.update: vLLM's cudagraph guard rejects the update name in Dynamo bytecode, so PP>1 captures failed at compile time |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | Validate sleep stage_ids before blocking admission, so a malformed wake request fails fast instead of hanging the scheduler gate with no way to clear it |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | Drain queued aborts after the batching admission wait and before wave selection, so a cancelled request receives its abort result without dispatch or `request_started`, while compatible peers still run in the same wave |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Match `audioop` G.711 fallback encoding on Python 3.13+ with the 14-bit µ-law segment thresholds, bias, and saturation path, and one's-complement negative A-law magnitudes so `-32768` no longer wraps |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | Keep diffusion LoRA sidecar buffers on the compute device under every offload strategy, including rank-growth reinitialization: adapters registered while base weights are offloaded no longer leave host buffers that later matmul with device activations |
 
 </details>
 <details>
@@ -1497,9 +1498,9 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [MCP Servers](https://github.com/modelcontextprotocol/servers) (90.1k★) | **1** | 依赖声明卫生：直接 import zod 的服务补上运行时依赖声明 |  |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) (32.4k★) | **2** | team reviewer 解析与只读面卫生 |  |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) (28.9k★) | **1** | 上报生效中的 Blaxel 超时而非默认值 |  |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **8** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [MarkItDown](https://github.com/microsoft/markitdown) (178.1k★) | **2** | 文件格式转换正确性：DOCX 下划线保留、老旧 XLSX 兼容 |  |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | **6** | 训练准备与采样健壮性：DPO 崩溃、0 fps 视频、CI 修复 |  |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | **7** | duplex Realtime 扩展性、sleep 准入、diffusion 运行时与引擎配置 |  |
 | [LiveKit Agents](https://github.com/livekit/agents) (13.1k★) | **9** | 实时语音链路：流式重试重建、provider 状态解析、STT 错误透出 | [#6000](https://github.com/livekit/agents/pull/6000) 恢复的 Gemini realtime 会话跳过上下文重放，不再把自己的历史当新对话再读一遍 |
 | [Mem0](https://github.com/mem0ai/mem0) (63.9k★) | **3** | 记忆存储后端：S3 Vectors 索引命名、Qdrant https 选项 |  |
 | [verl](https://github.com/verl-project/verl) (23.1k★) | **1** | colocated 权重同步的 DP/TP rank 推导 |  |
@@ -2372,6 +2373,21 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 8 个已合并的 vllm-omni PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#13106](https://github.com/vllm-project/vllm-omni/pull/13106) | 请求完成退出数据面时释放尚未读取的 NIXL pending payload：`cleanup_prefix()` 只匹配带纯数字分片后缀的未声明 key 并复用现有释放路径，已被认领的 payload 仍等到 completion ACK，仍在运行的请求保持延迟释放 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Python 3.13+ 没有 `audioop` 时，numpy 回退编码器改用与 `audioop` 一致的 14 位 µ-law 阈值、bias 和饱和规则，A-law 负幅值改走反码，`-32768` 不再回绕 |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
+
+</details>
+<details>
 <summary>全部 2 个已合并的 MarkItDown PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2391,20 +2407,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9605](https://github.com/modelscope/ms-swift/pull/9605) | 不同格式的图片在临时缓存里撞了键，把 mode 和 size 也纳入 key 才分开。 |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9612](https://github.com/modelscope/ms-swift/pull/9612) | `_replace_system` 把非字符串的 prefix 元素压平了，模板化 system prompt 的结构化内容被抹掉。 |
 | [ms-swift](https://github.com/modelscope/ms-swift) (15.3k★) | [#9789](https://github.com/modelscope/ms-swift/pull/9789) | CUDA 测试容器里升级老 wandb，其旧 pb2 与 protobuf 7.x 相冲曾致全仓 CI 红 |
-
-</details>
-<details>
-<summary>全部 7 个已合并的 vllm-omni PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8585](https://github.com/vllm-project/vllm-omni/pull/8585) | 让 45 个非并行 diffusion engine 参数完整穿过 `OmniEngineArgs.from_cli_args`：显式配置不再被 dataclass 字段过滤静默丢弃，未配置值仍不向下游传播 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8691](https://github.com/vllm-project/vllm-omni/pull/8691) | duplex Realtime 增量只追加 response projection，stored history 仅在 retrieve 和 truncate 边界物化，不再每个 delta 都重拼 transcript、去重并排序完整 audio-mark 历史；truncate acknowledgement 也改为边界处幂等生效，避免重复截断 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8846](https://github.com/vllm-project/vllm-omni/pull/8846) | Qwen3-Omni Thinker PP capture 张量改绕开 dict.update 构造：vLLM cudagraph 门禁按名字拒绝 update，PP>1 capture 编译期就失败 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8501](https://github.com/vllm-project/vllm-omni/pull/8501) | sleep 在阻塞准入前先校验 stage_ids，非法唤醒请求快速失败，不再把调度闸门永久卡死且无法恢复 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#11853](https://github.com/vllm-project/vllm-omni/pull/11853) | 在有 batching 的准入等待结束后、选择下一波前处理已排队的 abort，取消请求直接收到 abort 结果而不进入 dispatch 或发出 `request_started`，同波其他兼容请求继续执行 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#12585](https://github.com/vllm-project/vllm-omni/pull/12585) | Python 3.13+ 没有 `audioop` 时，numpy 回退编码器改用与 `audioop` 一致的 14 位 µ-law 阈值、bias 和饱和规则，A-law 负幅值改走反码，`-32768` 不再回绕 |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) (7.1k★) | [#8874](https://github.com/vllm-project/vllm-omni/pull/8874) | 所有 offload 策略都把 diffusion LoRA sidecar buffer 固定到计算设备，rank 增长重建也走同一设备；基础权重休眠 offload 时注册的 adapter 不再把 host buffer 留到唤醒后与 device activation 做 matmul |
 
 </details>
 <details>
