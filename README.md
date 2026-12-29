@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng Telecom Eng @ BUPT | Champion, Shanghai AI Global Contest | ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 650+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (73 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (34 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (15 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (18 landed).
+- 650+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (73 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (34 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (15 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (20 landed).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -84,8 +84,8 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | Eval scoring correctness: percentile validation, tokenless GLEU, provider edge cases | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) Harden malformed completion responses in OpenRouter and Snowflake: a missing, empty or unusable first choice now returns a structured provider error instead of throwing or grading a malformed success, and failed partial output is neither graded nor written to conversation history<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) Report redteam targets that omit output or return null/undefined as integration errors instead of scoring them successful; literal "null"/"undefined" strings and genuine refusals stay gradable |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API robustness: unbounded calls get timeouts, up-front validation, atomic windows |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth callback bound to IPv4 loopback |  |
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | **20** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor hub-kwarg passthrough |  |
-| [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent runtime correctness: eval metadata, live streaming, context caching, MCP header auth |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | Settings persistence: keep custom LLM base URLs |  |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **17** | Team-run permission inheritance, Windows subprocess windows, skill sourcing | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) Commit denied and external tool results to the live context before yielding ToolResultEndEvent, so closing the stream at that event leaves the tool call in the correct finished state. |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | Server multimodal ingestion safety |  |
@@ -722,24 +722,18 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 1 merged Transformers PR</summary>
+<summary>All 20 landed Google ADK PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
-| [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` was silently dropping hub kwargs like `revision` and `token`. |
-
-</details>
-<details>
-<summary>All 18 landed Google ADK PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#8791](https://github.com/google/adk-python/pull/8791) | Accept `file_data` artifacts in `FileArtifactService` by storing URI metadata and resolving `artifact://` references within the caller's app/user/session scope with bounded recursion (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6106](https://github.com/google/adk-python/pull/6106) | Single-flight Discovery Engine mode detection so concurrent lookups stop racing the probe (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5834](https://github.com/google/adk-python/pull/5834) | Include grounding metadata in the rubric judge prompt so grounded answers are scored with their evidence (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6105](https://github.com/google/adk-python/pull/6105) | Await async MCP header providers so authed MCP servers stop seeing missing headers (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5878](https://github.com/google/adk-python/pull/5878) | Handle failed inference results without invocations instead of crashing the eval runner (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6009](https://github.com/google/adk-python/pull/6009) | Keep streaming tool yields from completing turns early in live sessions (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5905](https://github.com/google/adk-python/pull/5905) | Forward thinking config to live sessions so reasoning settings stop being dropped on the live path (landed via copybara) |
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#8865](https://github.com/google/adk-python/pull/8865) | Skip events removed by `Runner.rewind_async()` when `LangGraphAgent` builds graph history instead of resending rewound turns (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6100](https://github.com/google/adk-python/pull/6100) | Preserve single-turn structured output instead of dropping it on the final response path (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5698](https://github.com/google/adk-python/pull/5698) | Include intermediate responses in `final_response_match_v2` judging when the criterion opts in |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5885](https://github.com/google/adk-python/pull/5885) | Add the skill script dir to sys.path so bundled skill scripts import cleanly (landed via copybara) |
@@ -752,6 +746,14 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5922](https://github.com/google/adk-python/pull/5922) | Preserve custom eval metadata through the eval pipeline (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6008](https://github.com/google/adk-python/pull/6008) | Scope single-turn node inputs to their workflow branch so sibling branches no longer see each other's input (landed via copybara) |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5956](https://github.com/google/adk-python/pull/5956) | Serialize LiteLlm graph models safely in the CLI (landed via copybara) |
+
+</details>
+<details>
+<summary>All 1 merged Transformers PR</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` was silently dropping hub kwargs like `revision` and `token`. |
 
 </details>
 <details>
@@ -1413,7 +1415,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 650+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（73 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（34 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（15 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（18 个）。
+- 650+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（73 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（34 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（15 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（20 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1474,8 +1476,8 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [promptfoo](https://github.com/promptfoo/promptfoo) (26.3k★) | **31** | 评测打分正确性：百分位校验、无 token GLEU、provider 边界 | [#9872](https://github.com/promptfoo/promptfoo/pull/9872) OpenRouter 与 Snowflake 的畸形补全响应加固：首个 choice 缺失、为空或不可用时返回结构化 provider 错误，不再抛异常或把畸形结果当成功评分；失败的部分输出既不评分也不写入对话历史<br>[#11445](https://github.com/promptfoo/promptfoo/pull/11445) redteam 目标缺 output 或返回 null/undefined 时记为集成错误，不再判成功；字面 "null"/"undefined" 字符串与真实拒答仍正常评分 |
 | [dify](https://github.com/langgenius/dify) (153.3k★) | **8** | API 健壮性：无超时调用加边界、前置校验、原子窗口 |  |
 | [opencode](https://github.com/anomalyco/opencode) (204.9k★) | **1** | MCP OAuth 回调绑定 IPv4 loopback |  |
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | **20** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
 | [Transformers](https://github.com/huggingface/transformers) (164.3k★) | **1** | AutoProcessor 丢失 hub 参数透传 |  |
-| [Google ADK](https://github.com/google/adk-python) (22.0k★) | **18** | Agent 运行时正确性：eval 元数据、live 流式、上下文缓存、MCP header 鉴权 |  |
 | [OpenHands](https://github.com/OpenHands/OpenHands) (84.9k★) | **1** | 设置持久化：保留自定义 LLM base URL |  |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) (29.4k★) | **17** | 团队运行权限继承、Windows 子进程窗口、skill 来源 | [#4914](https://github.com/agentscope-ai/agentscope/pull/4914) 在产生 ToolResultEndEvent 前先把被拒绝和外部执行的工具结果提交到实时上下文，调用方在事件处关闭流后工具调用不再停留在旧的 ASKING/PENDING 状态。 |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (130.4k★) | **1** | server 多模态摄入安全 |  |
@@ -2112,24 +2114,18 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 1 个已合并的 Transformers PR</summary>
+<summary>全部 20 个已落地的 Google ADK PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
-| [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` 静默丢掉了 `revision`、`token` 这些 hub kwargs。 |
-
-</details>
-<details>
-<summary>全部 18 个已落地的 Google ADK PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#8791](https://github.com/google/adk-python/pull/8791) | `FileArtifactService` 接受 `file_data` 产物，保存 URI 元数据，并按调用方的 app/user/session 范围解析 `artifact://` 引用且限制递归深度（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6106](https://github.com/google/adk-python/pull/6106) | Discovery Engine 模式探测改为 single-flight，并发查询不再竞争同一探针（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5834](https://github.com/google/adk-python/pull/5834) | rubric judge 提示词纳入 grounding metadata，带证据的回答按证据评分（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6105](https://github.com/google/adk-python/pull/6105) | await 异步 MCP header provider，带鉴权的 MCP 服务不再收到缺 header 的请求（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5878](https://github.com/google/adk-python/pull/5878) | 没有 invocation 的失败推理结果不再让 eval runner 崩溃（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6009](https://github.com/google/adk-python/pull/6009) | 阻止 live 会话里流式 tool yield 过早终结当前 turn（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5905](https://github.com/google/adk-python/pull/5905) | thinking config 透传到 live 会话，推理档位不再在 live 路径被丢（经 copybara 落地） |
+| [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#8865](https://github.com/google/adk-python/pull/8865) | `LangGraphAgent` 构建图历史时跳过 `Runner.rewind_async()` 移除的事件，已撤销的轮次不再被重发（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6100](https://github.com/google/adk-python/pull/6100) | 保住单轮 structured output，不再在最终响应路径上丢失（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5698](https://github.com/google/adk-python/pull/5698) | 让 `final_response_match_v2` 在 criterion 选择开启时把 intermediate responses 纳入最终回答评判 |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5885](https://github.com/google/adk-python/pull/5885) | skill 脚本目录加进 sys.path，内置 skill 脚本正常 import（经 copybara 落地） |
@@ -2142,6 +2138,14 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5922](https://github.com/google/adk-python/pull/5922) | 自定义 eval 元数据穿过整条 eval 管线保留下来（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#6008](https://github.com/google/adk-python/pull/6008) | 单轮节点输入限定在本 workflow 分支，兄弟分支不再互相看见（经 copybara 落地） |
 | [Google ADK](https://github.com/google/adk-python) (22.0k★) | [#5956](https://github.com/google/adk-python/pull/5956) | CLI 里 LiteLlm graph 模型安全序列化（经 copybara 落地） |
+
+</details>
+<details>
+<summary>全部 1 个已合并的 Transformers PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [Transformers](https://github.com/huggingface/transformers) (164.3k★) | [#44710](https://github.com/huggingface/transformers/pull/44710) | `AutoProcessor.from_pretrained` 静默丢掉了 `revision`、`token` 这些 hub kwargs。 |
 
 </details>
 <details>
