@@ -13,7 +13,7 @@
 
 AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng Telecom Eng @ BUPT | Champion, Shanghai AI Global Contest | ACM ICPC Silver Medalist | Former Intern @ Baidu, Kuaishou
 
-- 730+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (73 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (35 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (18 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (20 landed).
+- 740+ merged or landed upstream PRs, with fixes in [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (135 merged or landed), [Mooncake](https://github.com/kvcache-ai/Mooncake) (73 merged · maintainer), [vLLM](https://github.com/vllm-project/vllm) (20 merged), [Qwen Code](https://github.com/QwenLM/qwen-code) (65 merged), [AstrBot](https://github.com/AstrBotDevs/AstrBot) (44 merged), [deer-flow](https://github.com/bytedance/deer-flow) (35 merged), [PyTorch](https://github.com/pytorch/pytorch) (16 landed), [openclaw](https://github.com/openclaw/openclaw) (18 merged), [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (40 merged), [promptfoo](https://github.com/promptfoo/promptfoo) (31 merged), [Dify](https://github.com/langgenius/dify) (8 merged), and [Google ADK](https://github.com/google/adk-python) (20 landed).
 - Selected public projects led by [CoreCoder](https://github.com/he-yufeng/CoreCoder) and [RepoWiki](https://github.com/he-yufeng/RepoWiki).
 
 <p align="center">
@@ -114,11 +114,11 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | Streaming error propagation: sync iterator failures no longer vanish |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | Tool-argument whitespace preservation with sentinel normalization |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | Scheduler shutdown safety: in-flight broadcast tasks no longer panic a closing scheduler |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **10** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | Agent-flow guards, Docling fallback, GraphRAG edge ranking |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | Bounded vector-store polling and client lifecycle edges |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | Non-streaming OpenAI support, Gemini safety metadata, vLLM reasoning chunks |  |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | Cross-process KV transfer: CUDA IPC event lifetimes, HND layout handling |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | Scheduler recovery cancellation and leader-lease safety: stop queued snapshot pulls, discard late results, and avoid releasing leases while forced-stop handlers may still run | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | Autotuner None-input crash and CUTLASS header compile fix |  |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI dynamic-tool part acceptance, completions penalties forwarding |  |
 | [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | Observability UI state: prompt-diff expiry, cursor monotonicity, startup races |  |
@@ -1101,6 +1101,23 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
+<summary>All 10 merged AgentENV PRs</summary>
+
+| Project | PR | What I Fixed |
+|---------|:--:|-------------|
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#742](https://github.com/kvcache-ai/AgentENV/pull/742) | Ask a restarted node's scheduler to resend its host CPU configuration until the current service instance reports it, so cluster CPU intersections recompute after a cold restart while snapshot pulls still bootstrap without counting as the node's configuration. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | Release a drained leader lease during graceful handoff, but leave it to expire on forced stop so in-flight RPC handlers cannot observe an early lease transfer. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | Replay stdin buffered after compose-go resolves the effective Compose file paths, so a `-` entry selected through `COMPOSE_FILE` reaches the unresolved project loader instead of being dropped |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | Classify shared template, volume, and image catalog requests as sandbox-agnostic, so gateway scheduling does not pin them to one sandbox's capacity. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | Stop queued node-snapshot pulls when election recovery is cancelled, without publishing late observations or interrupting callbacks already ingesting. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | Keep the node failure that cancels a strict cluster list ahead of sibling cancellation errors, preserving actionable 4xx responses instead of replacing them with a generic 502. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | Reject zero or negative gateway request timeouts during configuration validation instead of cancelling ordinary requests immediately. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | Filter v2 sandboxes and count X-Total-Running by the public state each sandbox reports, including transitional running and paused states. |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | Run tests for shared control plane packages in the Go service CI target, including configuration regression coverage. |
+
+</details>
+<details>
 <summary>All 3 merged RAGFlow PRs</summary>
 
 | Project | PR | What I Fixed |
@@ -1141,22 +1158,6 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 |---------|:--:|-------------|
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | Retain producer-side CUDA IPC events across MP store/retrieve so daemon IPC handles don't dereference collected events. |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | Handle HND GPU KV layouts in MP KV transfer, which previously mishandled that tensor format. |
-
-</details>
-<details>
-<summary>All 9 merged AgentENV PRs</summary>
-
-| Project | PR | What I Fixed |
-|---------|:--:|-------------|
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | Apply the P2P artifact lookup limit only after eligibility filtering, so self-exclusion, stale nodes, and backend changes cannot hide other ready providers. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | Release a drained leader lease during graceful handoff, but leave it to expire on forced stop so in-flight RPC handlers cannot observe an early lease transfer. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | Replay stdin buffered after compose-go resolves the effective Compose file paths, so a `-` entry selected through `COMPOSE_FILE` reaches the unresolved project loader instead of being dropped |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | Classify shared template, volume, and image catalog requests as sandbox-agnostic, so gateway scheduling does not pin them to one sandbox's capacity. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | Stop queued node-snapshot pulls when election recovery is cancelled, without publishing late observations or interrupting callbacks already ingesting. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | Keep the node failure that cancels a strict cluster list ahead of sibling cancellation errors, preserving actionable 4xx responses instead of replacing them with a generic 502. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | Reject zero or negative gateway request timeouts during configuration validation instead of cancelling ordinary requests immediately. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | Filter v2 sandboxes and count X-Total-Running by the public state each sandbox reports, including transitional running and paused states. |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | Run tests for shared control plane packages in the Go service CI target, including configuration regression coverage. |
 
 </details>
 <details>
@@ -1422,7 +1423,7 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) (Kimi) | 港大计算机硕士 | 上海AI全球大赛冠军 | 三次获ACM ICPC银牌 | 曾在百度、脉脉、快手的AI 研发岗实习
 
-- 730+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（73 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（35 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（18 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（20 个）。
+- 740+ 个上游 PR 已合并或落地，其中 [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)（135 个已合并或落地）、[Mooncake](https://github.com/kvcache-ai/Mooncake)（73 个 · maintainer）、[vLLM](https://github.com/vllm-project/vllm)（20 个）、[Qwen Code](https://github.com/QwenLM/qwen-code)（65 个）、[AstrBot](https://github.com/AstrBotDevs/AstrBot)（44 个）、[deer-flow](https://github.com/bytedance/deer-flow)（35 个）、[PyTorch](https://github.com/pytorch/pytorch)（16 个）、[openclaw](https://github.com/openclaw/openclaw)（18 个）、[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)（40 个）、[promptfoo](https://github.com/promptfoo/promptfoo)（31 个）、[Dify](https://github.com/langgenius/dify)（8 个）、[Google ADK](https://github.com/google/adk-python)（20 个）。
 - 代表性公开项目：[CoreCoder](https://github.com/he-yufeng/CoreCoder)、[RepoWiki](https://github.com/he-yufeng/RepoWiki)。
 
 ### 项目
@@ -1513,11 +1514,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [DSPy](https://github.com/stanfordnlp/dspy) (37.8k★) | **1** | 流式错误传播：同步迭代器失败不再静默消失 |  |
 | [Agno](https://github.com/agno-agi/agno) (41.8k★) | **1** | 工具参数空白保留与哨兵值归一化 |  |
 | [milvus](https://github.com/milvus-io/milvus) (45.8k★) | **1** | 调度器关停安全：在途广播任务不再把正在关闭的调度器打崩 |  |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **10** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
 | [RAGFlow](https://github.com/infiniflow/ragflow) (89.1k★) | **3** | agent 流守卫、Docling 回退、GraphRAG 边排序 |  |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) (31.6k★) | **1** | 有界的 vector-store 轮询与客户端生命周期边界 |  |
 | [Strands Agents SDK](https://github.com/strands-agents/harness-sdk) (6.9k★) | **9** | OpenAI 非流式支持、Gemini 安全元数据、vLLM reasoning 块 |  |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | **2** | 跨进程 KV 传输：CUDA IPC 事件生命周期、HND 布局处理 |  |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | **9** | 调度恢复取消与 leader 租约安全：停发排队快照拉取并丢弃迟到结果，forced-stop 处理器仍可能运行时不过早释放租约 | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) (6.2k★) | **2** | autotuner 空输入崩溃与 CUTLASS 头文件编译修复 |  |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) (19.4k★) | **3** | Vercel AI 动态工具部件接纳、completions penalty 透传 |  |
 | [Phoenix](https://github.com/Arize-ai/phoenix) (11.1k★) | **11** | 可观测 UI 状态：prompt diff 过期、游标单调性、启动竞态 |  |
@@ -2500,6 +2501,23 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
+<summary>全部 10 个已合并的 AgentENV PR</summary>
+
+| 项目 | PR | 修了啥 |
+|------|:--:|--------|
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#742](https://github.com/kvcache-ai/AgentENV/pull/742) | 冷重启后调度器按当前服务实例向节点请求重发主机 CPU 配置，直到收到节点自报的真实配置才会重算并下发集群交集；快照拉取仅用于引导缓存，不会被当作节点自身配置。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | 优雅交接在 RPC 排干后释放 leader 租约；forced-stop 不证明处理器已返回时改为等待租约过期，避免在途 RPC 观察到提前让渡。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | 在 compose-go 解析出有效 Compose 文件路径后缓冲 stdin，让 `COMPOSE_FILE` 选中的 `-` 条目重放到 unresolved project loader 而不是被丢弃 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | 共享 template、volume 和 image catalog 请求改为 sandbox-agnostic，网关调度不再把它们固定到某个 sandbox 的容量上。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | 选举恢复上下文取消时停止派发排队的节点快照拉取，不发布旧任期的迟到观测，也不中断已进入摄取回调的工作。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | 严格集群列表中先保留触发取消的节点错误，避免兄弟请求的取消错误抢先覆盖，让可操作的 4xx 不再被泛化成 502。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | 在配置校验时拒绝零或负数的网关请求超时，避免普通请求一启动就被取消。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | v2 sandbox 列表与 X-Total-Running 按每个 sandbox 对外上报的状态过滤和计数，覆盖处于过渡状态的 running 与 paused。 |
+| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | 让 Go 服务 CI 的测试目标覆盖共享控制面包，包括配置回归测试。 |
+
+</details>
+<details>
 <summary>全部 3 个已合并的 RAGFlow PR</summary>
 
 | 项目 | PR | 修了啥 |
@@ -2540,22 +2558,6 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 |------|:--:|--------|
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3245](https://github.com/LMCache/LMCache/pull/3245) | MP store/retrieve 期间留住 producer 侧的 CUDA IPC event，别让 daemon 拿着已回收的 handle 去恢复。 |
 | [LMCache](https://github.com/LMCache/LMCache) (11.3k★) | [#3282](https://github.com/LMCache/LMCache/pull/3282) | MP KV transfer 处理 HND 这种 GPU KV layout，之前这种排布会被算错。 |
-
-</details>
-<details>
-<summary>全部 9 个已合并的 AgentENV PR</summary>
-
-| 项目 | PR | 修了啥 |
-|------|:--:|--------|
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#587](https://github.com/kvcache-ai/AgentENV/pull/587) | P2P artifact 查找在资格过滤后才计入结果上限，自身排除、过期节点和后端变化不会再遮住其他就绪提供者。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#535](https://github.com/kvcache-ai/AgentENV/pull/535) | 优雅交接在 RPC 排干后释放 leader 租约；forced-stop 不证明处理器已返回时改为等待租约过期，避免在途 RPC 观察到提前让渡。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#699](https://github.com/kvcache-ai/AgentENV/pull/699) | 在 compose-go 解析出有效 Compose 文件路径后缓冲 stdin，让 `COMPOSE_FILE` 选中的 `-` 条目重放到 unresolved project loader 而不是被丢弃 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#668](https://github.com/kvcache-ai/AgentENV/pull/668) | 共享 template、volume 和 image catalog 请求改为 sandbox-agnostic，网关调度不再把它们固定到某个 sandbox 的容量上。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#531](https://github.com/kvcache-ai/AgentENV/pull/531) | 选举恢复上下文取消时停止派发排队的节点快照拉取，不发布旧任期的迟到观测，也不中断已进入摄取回调的工作。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#583](https://github.com/kvcache-ai/AgentENV/pull/583) | 严格集群列表中先保留触发取消的节点错误，避免兄弟请求的取消错误抢先覆盖，让可操作的 4xx 不再被泛化成 502。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#574](https://github.com/kvcache-ai/AgentENV/pull/574) | 在配置校验时拒绝零或负数的网关请求超时，避免普通请求一启动就被取消。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#637](https://github.com/kvcache-ai/AgentENV/pull/637) | v2 sandbox 列表与 X-Total-Running 按每个 sandbox 对外上报的状态过滤和计数，覆盖处于过渡状态的 running 与 paused。 |
-| [AgentENV](https://github.com/kvcache-ai/AgentENV) (3.8k★) | [#580](https://github.com/kvcache-ai/AgentENV/pull/580) | 让 Go 服务 CI 的测试目标覆盖共享控制面包，包括配置回归测试。 |
 
 </details>
 <details>
