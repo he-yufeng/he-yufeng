@@ -92,7 +92,7 @@ AI Researcher @ DeepSeek AI | Formerly @ Moonshot AI (Kimi) | MS CS @ HKU | BEng
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | Streaming tool-call ordering, hybrid attention with speculative decoding, diffusers pickling, scheduler full-batch latch |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | Self-host scrape paths: interact errors, auth chunk retention, batch dict responses |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | Compiler semantics: fp8 arithmetic promotion, top_k edge cases, AxisInfo correctness, call-graph cycle safety, Gluon async-copy type checking |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **13** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **14** | Renderer correctness: tree-shaken markdown styles, streamed translate rendering, surrogate-safe truncation |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | Monitor wiring: eigenvalue records never landed in logs |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | Provider parsing and eval integrity: reasoning blocks, perplexity sample loss, streaming writer crash |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | Heterogeneous LLM inference, checkpoint-scoped weight loading and standalone wheel ownership | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) Scope shared legacy Safetensor loader indexes by resolved checkpoint path, so AMX and general MoE wrappers reuse an index only for the same checkpoint; weak references preserve lifetime and serialized publication prevents duplicate indexes |
@@ -842,10 +842,11 @@ Landed through pytorchmergebot; GitHub displays these PRs as Closed.
 
 </details>
 <details>
-<summary>All 13 merged cherry-studio PRs</summary>
+<summary>All 14 merged cherry-studio PRs</summary>
 
 | Project | PR | What I Fixed |
 |---------|:--:|-------------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#31765](https://github.com/CherryHQ/cherry-studio/pull/31765) | Keep explicit reasoning off for supported providers and catalog models during automatic topic naming, and retry translated reasoning-parameter rejections once with a bounded per-endpoint/model/value cache |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30997](https://github.com/CherryHQ/cherry-studio/pull/30997) | Preserve Chromium transport provenance through the internal gateway's synthetic 500 envelope so denied provider requests keep their network diagnosis and recovery link instead of being reported as application or server failures |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30549](https://github.com/CherryHQ/cherry-studio/pull/30549) | Resolve known built-in tool labels through a static map and skip i18n lookup for unknown or external MCP tool names, so streaming sessions stop flooding `Missing key:` errors while genuinely missing translations still log |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | Render streamed translate output with the shared StreamingMarkdown component, so live translations get the same markdown rendering as settled messages |
@@ -1498,7 +1499,7 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 | [SGLang](https://github.com/sgl-project/sglang) (32.3k★) | **4** | 流式 tool call 顺序、混合注意力撞投机解码、diffusers 序列化、调度器满载锁存 |  |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) (171.6k★) | **3** | 自托管抓取链路：interact 报错、auth 块保留、批量 dict 响应 |  |
 | [Triton](https://github.com/triton-lang/triton) (20.4k★) | **8** | 编译器语义：fp8 算术提升、top_k 边界、AxisInfo 正确性、调用图环安全、Gluon 异步拷贝类型检查 |  |
-| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **13** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | **14** | 渲染正确性：markdown 样式被 tree-shake、流式翻译渲染、代理对安全截断 |  |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) (42.9k★) | **1** | 监控接线：特征值记录从未落日志 |  |
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (3.1k★) | **30** | provider 解析与评测完整性：reasoning 块、perplexity 丢样本、流式写盘崩溃 |  |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) (19.7k★) | **7** | 异构 LLM 推理、checkpoint 权重加载与独立 wheel 包所有权 | [#2280](https://github.com/kvcache-ai/ktransformers/pull/2280) 按解析后的 checkpoint 路径共享旧版 Safetensor loader 索引，AMX 与通用 MoE wrapper 只在同一 checkpoint 内复用；弱引用保留生命周期，串行发布避免重复索引 |
@@ -2248,10 +2249,11 @@ AI Agent 研究员 & 工程师 | 曾任 [Moonshot AI](https://www.moonshot.ai/) 
 
 </details>
 <details>
-<summary>全部 13 个已合并的 cherry-studio PR</summary>
+<summary>全部 14 个已合并的 cherry-studio PR</summary>
 
 | 项目 | PR | 修了啥 |
 |------|:--:|--------|
+| [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#31765](https://github.com/CherryHQ/cherry-studio/pull/31765) | 自动标题命名只在 provider/模型支持时发送显式 reasoning off；网关把 reasoning_effort 改写为 output_config.effort 后拒绝的 400 会重试一次，并按 endpoint/model/value 有界缓存 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30997](https://github.com/CherryHQ/cherry-studio/pull/30997) | 让内部网关合成的 500 响应保留 Chromium 传输来源，Electron 拒绝的 provider 请求继续显示网络诊断和恢复入口，不再被归类为应用或服务器故障 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#30549](https://github.com/CherryHQ/cherry-studio/pull/30549) | 已知内置工具改为经静态映射解析标签键，未知工具和外部 MCP 工具直接走回退标题，不再每次渲染都查不存在的 locale key；流式会话里的 `Missing key:` 报错刷屏消失，真正缺失的翻译仍会记录 |
 | [cherry-studio](https://github.com/CherryHQ/cherry-studio) (52.3k★) | [#17627](https://github.com/CherryHQ/cherry-studio/pull/17627) | 流式翻译输出改用共享的 StreamingMarkdown 组件渲染，实时翻译拿到和成稿消息一致的 markdown 渲染 |
